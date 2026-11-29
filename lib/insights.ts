@@ -32,6 +32,115 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-property-access-readiness",
+    "category": "Operations",
+    "title": "How to prevent failed property access before real estate photography shoots",
+    "description": "Use a pre-shoot access readiness check to prevent wasted photographer trips, protect appointment capacity and coordinate property-media delivery.",
+    "answer": "Separate a booked appointment from a shoot that is ready to dispatch. Confirm authorized access, property readiness, the assigned photographer and a fallback contact before departure; escalate missing confirmations to a coordinator.",
+    "intro": "Your photographer has a full afternoon of appointments. The first property is booked, but the person responsible for opening it is unavailable. While the photographer waits, the next appointment and the editor's expected file arrival move out of sync. For studios managing several photographers, a calendar reservation alone is not evidence that a property is ready to shoot.",
+    "image": "/images/insights/complete-property-shoot-job-instructions.webp",
+    "imageAlt": "A property photographer reviewing job instructions before a scheduled shoot",
+    "readingMinutes": 5,
+    "publishedAt": "2026-11-29T13:35:00Z",
+    "sections": [
+      {
+        "heading": "Add a dispatch-readiness gate to the booking",
+        "paragraphs": [
+          "A booking records an agreement to perform work at a planned time. Dispatch readiness answers a different question: can this assigned photographer complete the authorized work when they arrive? The coordinator should check this before committing travel time, using a configurable cutoff appropriate to the studio's schedule.",
+          "Asteroom's capture-service guidance asks customers to arrange access when scheduling and remain reachable during the appointment. Australian provider Front Door Media describes unattended access as acceptable when arranged in advance. These are examples of actual provider practices, not universal rules or advice to enter a property without permission."
+        ],
+        "bullets": [
+          "Confirm the property and unit, appointment window, agreed services and authorized access arrangement.",
+          "Confirm who is responsible for obtaining any necessary occupant permission and which areas may be photographed.",
+          "Record a reachable contact, any building restrictions and whether the property is ready for the agreed work.",
+          "Keep sensitive access information restricted to authorized staff and the relevant appointment; never place it in a public gallery or shared listing."
+        ]
+      },
+      {
+        "heading": "Use a decision rule that protects the rest of the day",
+        "paragraphs": [
+          "Imagine a fictional studio with a 10:00 appointment, a 60-minute capture slot and 30 minutes of travel before the next booking at 11:30. A 20-minute wait at the first property would delay the next arrival by 20 minutes if capture and travel cannot be shortened. The owner should not assume the photographer can recover that time by rushing the work or driving faster.",
+          "At a chosen checkpoint, classify each appointment as ready, awaiting confirmation or blocked. Ask a coordinator to resolve missing details, not the photographer while driving. If authorized access is unavailable, defer dispatch or agree a new appointment. If a problem arises on site, follow the studio's agreed waiting and escalation policy; never enter without authorization."
+        ],
+        "table": {
+          "headers": [
+            "Readiness",
+            "Coordinator action",
+            "Production action"
+          ],
+          "rows": [
+            [
+              "Ready",
+              "Confirm assigned crew and approved scope",
+              "Keep expected file arrival"
+            ],
+            [
+              "Awaiting confirmation",
+              "Contact authorized booking representative",
+              "Flag estimated timing as uncertain"
+            ],
+            [
+              "Blocked",
+              "Agree revised appointment or cancellation",
+              "Move editing expectation and update delivery promise"
+            ],
+            [
+              "Partially accessible",
+              "Confirm revised scope with client",
+              "Track only authorized completed work"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Record the outcome and learn from failed trips",
+        "paragraphs": [
+          "Make the coordinator responsible for updating the job when an access issue affects the route. Record the reason category, the agreed decision, actual waiting or travel time and any revised production deadline. Keep a separate count of failed dispatches and minutes lost per week, without retaining unnecessary access credentials in analytics or incident reports.",
+          "Some Australian providers, including Melbourne Property Photography, publish terms covering unavailable access at arrival. This shows that failed access has a commercial consequence for individual providers; their policies are not recommended universal fees. Review your own agreed terms and applicable local requirements before charging or rescheduling."
+        ],
+        "bullets": [
+          "Review the next day's bookings for unresolved access arrangements.",
+          "Confirm any changed appointment with the client and assigned photographer.",
+          "Update the editor's expected file arrival and communicate the revised delivery timeline.",
+          "Review repeat causes weekly and improve booking questions or handoff ownership."
+        ]
+      },
+      {
+        "heading": "Connect readiness to the original property job",
+        "paragraphs": [
+          "Before: the coordinator has an appointment in the calendar, an access update in a message thread and an editor expecting images that afternoon. When the appointment cannot proceed, the photographer contacts the owner, who must reconstruct the job and tell everyone what changed.",
+          "After: the coordinator maintains one job record with the agreed services, authorized access arrangement, assigned photographer and current operational status. If dispatch is blocked, they record the decision, update the shoot timing and communicate revised expectations to production and the client. This can be practiced today with a restricted shared checklist and calendar.",
+          "PhotoTrackly is being built for this connected shoot-to-delivery workflow. Planned job instructions, scheduling, manual photographer assignment, production tracking and delivery are intended to help teams keep the same job context together. Dedicated automated access checks, credential storage and notification features are not being promised. If your studio regularly loses appointment capacity to unclear handoffs, express interest in early access and share which part of the workflow causes the most coordination work."
+        ]
+      }
+    ],
+    "closing": "Try a dispatch-readiness review on tomorrow's appointments before changing software. PhotoTrackly early-access registration is free, requires no meeting or payment and does not guarantee immediate access.",
+    "sources": [
+      {
+        "label": "Asteroom — Access arrangements for capture services",
+        "url": "https://asteroomhelp.zendesk.com/hc/en-us/articles/360057617411-Do-I-need-to-be-at-the-property-with-the-photographer-during-the-capture-service"
+      },
+      {
+        "label": "Front Door Media — Property photography FAQ",
+        "url": "https://frontdoormedia.com.au/faq/"
+      },
+      {
+        "label": "Melbourne Property Photography — Terms and conditions",
+        "url": "https://www.melbournepropertyphotography.com/terms-and-conditions"
+      }
+    ],
+    "related": [
+      {
+        "href": "/insights/complete-property-shoot-job-instructions",
+        "label": "Build a complete property shoot brief"
+      },
+      {
+        "href": "/insights/reschedule-property-shoot-without-breaking-day",
+        "label": "Reschedule a property shoot without breaking the day"
+      }
+    ]
+  },
+  {
     "slug": "manage-real-estate-photography-order-changes",
     "category": "Operations",
     "title": "How to manage real estate photography order changes after booking",
