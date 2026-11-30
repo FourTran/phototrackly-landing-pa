@@ -32,6 +32,109 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-rush-delivery",
+    "category": "Operations",
+    "title": "How to offer rush delivery for real estate photography without missing other deadlines",
+    "description": "Build a rush delivery approval process for property-media studios that protects editor capacity, quality review and existing client commitments.",
+    "answer": "Offer rush delivery only after confirming the exact deliverables, file arrival cutoff, reserved editing and review capacity, and existing deadlines. Quote the revised scope and fee before committing, then track the rush job through the same production checks as standard work.",
+    "intro": "An agent wants listing photos tonight, but your editors already have tomorrow morning’s deliveries lined up. Saying yes without checking the entire production queue can turn one urgent order into several late ones. For a growing real estate photography studio, rush delivery is a capacity decision, not just an extra item on a price list.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Camera and property-media equipment prepared for a scheduled shoot",
+    "readingMinutes": 5,
+    "publishedAt": "2026-11-30T14:07:00Z",
+    "sections": [
+      {
+        "heading": "Define a rush offer that your team can actually deliver",
+        "paragraphs": [
+          "Start with the client’s deadline, time zone and exact outputs. Distinguish an expedited target from a guaranteed deadline. A photo-only rush order should not silently accelerate a video, floor plan or virtual tour that has a different production process.",
+          "KONAH, a US property-media provider, publishes a noon shoot-completion cutoff for its guaranteed same-day photo service and distinguishes it from a priority edit. Brisbane-based Impact Media lists expedited photo delivery and video editing as separate add-ons. These are examples of provider policies, not recommended market prices or universal turnaround standards."
+        ],
+        "bullets": [
+          "Define when the delivery clock starts: shoot completion or receipt of complete source files.",
+          "Specify eligible services, file counts, time zones, cutoff times and review requirements.",
+          "Name the coordinator who can approve an exception; confirm the fee and deadline with the client before acceptance."
+        ]
+      },
+      {
+        "heading": "Reserve editing and review time before promising the deadline",
+        "paragraphs": [
+          "Use the actual queue rather than the number of photographers available. In a fictional studio, the rush photos must reach the agent by 18:00. Complete source files are expected at 14:00. One editor is available from 15:00 to 17:00, and a reviewer has a 17:00 to 18:00 slot. The rush edit is estimated at 90 minutes, with 30 minutes for review, 15 minutes for upload and 15 minutes for contingency.",
+          "The coordinator can reserve editing from 15:00 to 16:30 and review from 17:00 to 17:30, then upload by 17:45 and preserve 15 minutes of contingency. The gap before review is intentional. If files arrive after 15:30, or the reviewer is no longer available, recheck the plan rather than promising the same deadline automatically. These figures are a worked planning example, not a PhotoTrackly customer result."
+        ],
+        "table": {
+          "headers": [
+            "Stage",
+            "Reserved time",
+            "Acceptance evidence"
+          ],
+          "rows": [
+            [
+              "Source intake",
+              "14:00–15:00",
+              "Complete files and instructions"
+            ],
+            [
+              "Editing",
+              "15:00–16:30",
+              "Named editor and available slot"
+            ],
+            [
+              "Human QC",
+              "17:00–17:30",
+              "Named reviewer and approved files"
+            ],
+            [
+              "Release and buffer",
+              "17:30–18:00",
+              "Upload, verify and contingency"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Protect normal orders and quote the real cost",
+        "paragraphs": [
+          "Do not move another promised job out of its reserved slot without checking the consequence. If rush work requires overtime or an external editor, estimate the additional labor, supplier costs and coordination before quoting. For example, a fictional 80-unit surcharge against 50 units of incremental costs leaves 30 units of contribution before any additional overhead or displaced work; use your own currency and costs, not this example as a price recommendation.",
+          "Record acceptance, deadline, actual delivery time, rework and displaced work. Review rush jobs weekly to learn which requests are profitable and reliable. Never skip human quality review merely to meet an expedited deadline."
+        ],
+        "bullets": [
+          "Accept only when capture, transfer, editing, review and delivery capacity fit.",
+          "Offer a later deadline or narrower approved scope when capacity is insufficient.",
+          "Communicate changes early and follow the agreed service terms if the promise cannot be met."
+        ]
+      },
+      {
+        "heading": "Keep the rush commitment connected to the property job",
+        "paragraphs": [
+          "Before: an agent requests urgent photos in a message thread, the photographer uploads files to a shared folder, and the owner calls editors to find someone free. The deadline and approval are disconnected from the actual work.",
+          "After: a coordinator records the client-approved deadline and scope on the job, reserves an editor and reviewer, checks source readiness and records the final delivery. A shared checklist and calendar can implement this process today, even without a dedicated application.",
+          "PhotoTrackly is being developed to connect property job instructions, scheduling, manual assignments, editing, review and delivery. That planned workspace is intended to help teams keep the same operational context through handoffs; automated rush pricing, capacity forecasting and deadline guarantees are not promised features. If urgent requests regularly disrupt your studio, register your early-access interest and tell us which handoff is hardest to coordinate."
+        ]
+      }
+    ],
+    "closing": "Try this approval process on the next urgent order and compare the agreed deadline with actual delivery and its effect on other jobs. PhotoTrackly early-access registration is free and does not require payment or a meeting.",
+    "sources": [
+      {
+        "label": "KONAH — Same-day real estate photography options and cutoff",
+        "url": "https://konahmedia.com/same-day-real-estate-photography"
+      },
+      {
+        "label": "Impact Media — Real estate photography and video add-ons",
+        "url": "https://www.impact-media.com.au/real-estate"
+      }
+    ],
+    "related": [
+      {
+        "href": "/insights/prioritize-property-media-production",
+        "label": "Prioritize the property-media production queue"
+      },
+      {
+        "href": "/insights/real-estate-photography-job-profitability",
+        "label": "Calculate profitability per photography job"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-property-access-readiness",
     "category": "Operations",
     "title": "How to prevent failed property access before real estate photography shoots",
