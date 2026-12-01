@@ -32,6 +32,113 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-weather-rescheduling",
+    "category": "Operations",
+    "title": "How to manage weather-related real estate photography rescheduling without losing track of orders",
+    "description": "Create a weather decision workflow for real estate photography teams that protects safe capture, photographer capacity, editing queues and client deadlines.",
+    "answer": "Review weather-dependent services before dispatch, let the responsible capture professional make the safety decision, confirm any revised scope and delivery dates with the client, and track incomplete exterior or aerial work separately within the original property job until it is approved and delivered.",
+    "intro": "Your photographer can safely capture the interior at 10 am, but the drone pilot cannot fly. The agent still expects a complete listing package tomorrow, the editor is expecting files tonight, and the calendar shows the appointment as finished. A weather delay becomes an operations problem when the team loses track of which services are still owed.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Photography equipment prepared for a property media appointment",
+    "readingMinutes": 5,
+    "publishedAt": "2026-12-01T13:23:00Z",
+    "sections": [
+      {
+        "heading": "Make weather decisions by service, not just by appointment",
+        "paragraphs": [
+          "A property order may include interior and exterior photos, floor plans, video and aerial images. Each has different dependencies. Decide whether to proceed, split the visit or postpone the whole order only after considering safe access, equipment limits, the client's needs and the actual conditions. Never assume interiors are safe just because they are indoors.",
+          "US provider Atlantic Exposure publishes a policy that separates weather-sensitive photography and aerial work from other services. Australian studio Meldon Media offers clients the option of completing interiors and returning for exteriors on a clearer day. These are examples of operating policies, not universal contract terms.",
+          "For aerial work, the responsible pilot must follow applicable rules, approvals, manufacturer limits and local conditions. The FAA's Part 107 overview addresses visibility and visual line of sight; Australia's CASA drone rules also require visual line of sight under standard conditions and warn against flight through cloud, fog or smoke. A coordinator cannot override a pilot's safety decision."
+        ],
+        "bullets": [
+          "Review the forecast and service dependencies before dispatch; reassess actual conditions on site.",
+          "Record the decision, reason, responsible person and affected deliverables.",
+          "Confirm whether the client accepts a split visit, revised scope or full reschedule; document any agreed fees."
+        ]
+      },
+      {
+        "heading": "Reserve a return visit without disrupting the rest of the calendar",
+        "paragraphs": [
+          "Consider a fictional studio with a 90-minute mixed-service appointment: 60 minutes of interior photography and floor-plan capture, then 30 minutes of exterior and aerial work. Weather makes the latter unsuitable. The team completes the indoor work with client approval and reserves another visit rather than marking the entire order captured.",
+          "If the return requires 30 minutes on site and 40 minutes of additional round-trip travel, reserve 70 minutes of field capacity before accepting another appointment in that slot. The editor can start the available files while the coordinator confirms the remaining capture date. These are illustrative estimates, not customer results or a rule for shoot durations."
+        ],
+        "table": {
+          "headers": [
+            "Service",
+            "Current state",
+            "Next action"
+          ],
+          "rows": [
+            [
+              "Interior photos and floor plan",
+              "Captured",
+              "Check source files and assign editing"
+            ],
+            [
+              "Exterior and aerial work",
+              "Deferred",
+              "Confirm safe return slot and responsible photographer/pilot"
+            ],
+            [
+              "Complete package",
+              "Not ready",
+              "Confirm client release plan and revised due date"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Keep deferred work visible through production and delivery",
+        "paragraphs": [
+          "A completed appointment is not the same as a completed order. Keep a separate checklist for each ordered service, with a named owner, capture status, expected source arrival, production deadline and review status. Use an explicit deferred state so missing files are not mistaken for an editor error.",
+          "If the client needs available photos for a listing launch, agree which reviewed outputs may be delivered first and communicate what is still outstanding. Keep the original job reference on the return visit and verify the outstanding deliverables before final release. Do not promise a weather-dependent date before the team can reasonably confirm it."
+        ],
+        "bullets": [
+          "Update assignments and editing expectations whenever a capture decision changes.",
+          "Record partial delivery separately from complete delivery.",
+          "Review extra travel, return visits and outstanding commitments weekly to improve capacity planning and weather terms."
+        ]
+      },
+      {
+        "heading": "Connect weather exceptions to the same property job",
+        "paragraphs": [
+          "Before: a weather cancellation is recorded in the calendar, an agent receives a text message, and the editor sees a folder containing only interior images. Nobody owns the return visit until the agent asks where the drone images are.",
+          "After: the coordinator records the approved split visit on the original job, assigns the remaining capture work, updates the editing queue and marks each approved deliverable as released. A shared spreadsheet and calendar can implement these controls today.",
+          "PhotoTrackly is being developed to connect job instructions, scheduling, photographer assignments, editing, review and delivery. The planned workflow is intended to keep the original job context visible when an appointment changes; automated weather decisions, drone compliance checks and guaranteed rescheduling are not promised capabilities. If weather exceptions are consuming your studio's coordination time, express early-access interest and tell us how you track outstanding services."
+        ]
+      }
+    ],
+    "closing": "Test this process on the next weather-affected booking: can your team identify the remaining deliverables, owner, next appointment and revised client promise without asking the business owner? PhotoTrackly early access is free and does not require a payment or meeting.",
+    "sources": [
+      {
+        "label": "Atlantic Exposure — Weather and service terms (US)",
+        "url": "https://atlanticexposure.com/terms-conditions"
+      },
+      {
+        "label": "Meldon Media — Weather and rescheduling FAQ (Australia)",
+        "url": "https://www.meldonmedia.com.au/faq"
+      },
+      {
+        "label": "FAA — Small UAS Part 107 regulations overview",
+        "url": "https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107"
+      },
+      {
+        "label": "CASA — Drone rules",
+        "url": "https://www.casa.gov.au/knowyourdrone/drone-rules"
+      }
+    ],
+    "related": [
+      {
+        "href": "/insights/manage-real-estate-photography-order-changes",
+        "label": "Manage changes to a property-media order"
+      },
+      {
+        "href": "/insights/partial-delivery-photos-before-video",
+        "label": "Plan partial delivery without losing outstanding work"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-rush-delivery",
     "category": "Operations",
     "title": "How to offer rush delivery for real estate photography without missing other deadlines",
