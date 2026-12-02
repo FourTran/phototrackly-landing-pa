@@ -32,6 +32,112 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-cancellation-recovery",
+    "category": "Operations",
+    "title": "How to recover photographer capacity after real estate photography cancellations",
+    "description": "A practical cancellation and no-show workflow for property-media studios: release capacity, coordinate editors, document fee decisions and safely fill open shoot slots.",
+    "answer": "Record the cancellation against the original property job, confirm which services are no longer required, release only the affected field and editing capacity, review any agreed charges separately, and offer the vacant slot to a suitable client only after checking travel, access and production readiness.",
+    "intro": "A client cancels a 1 pm property shoot at 11 am. Your photographer has already reserved the afternoon, an outsourced editor expects another batch tonight, and a different agent is waiting for an appointment. Removing the calendar event does not resolve the lost capacity or the promises attached to that job. A growing studio needs a cancellation workflow that closes the old commitments and makes the available time useful again.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Photography equipment prepared for a property media appointment",
+    "readingMinutes": 5,
+    "publishedAt": "2026-12-02T13:45:57Z",
+    "sections": [
+      {
+        "heading": "Separate cancellation decisions from calendar changes",
+        "paragraphs": [
+          "Record the time the request arrived, the original appointment, the affected services and whether travel or production has started. A cancellation of the entire order differs from an agent dropping one service or requesting a new appointment. The coordinator should confirm the client's instruction before releasing a reserved slot.",
+          "US provider SHINE Photography publishes distinct late-cancellation and no-show categories, with exceptions and a rule against stacking the two fees. Australia's Key Real Estate Photography publishes a short-notice fee and a separate approach to work that can still be completed on site. These examples demonstrate why the decision must preserve the circumstances of the original job, not just a cancelled calendar entry.",
+          "Apply the terms actually agreed with your client and any applicable legal requirements. Do not copy another studio's fee schedule, automatically charge a saved card, or treat a safety-related cancellation as a client no-show. Record authorized exceptions, refunds or fee waivers separately from the operational status."
+        ],
+        "bullets": [
+          "Confirm the cancellation or scope reduction in writing and preserve the original booking record.",
+          "Notify the assigned photographer, coordinator and affected editor; obtain acknowledgment where necessary.",
+          "Assign one person to review contractual charges and communicate any agreed revised invoice."
+        ]
+      },
+      {
+        "heading": "Calculate the capacity that can genuinely be reused",
+        "paragraphs": [
+          "In a fictional studio, a 90-minute shoot and 30 minutes of reserved travel are cancelled before departure. That releases a two-hour field block. A waiting client needs a 60-minute shoot, 35 minutes of incremental travel and a 15-minute buffer: 110 minutes in total. The replacement fits with ten minutes remaining, provided access, skills, service equipment and the next appointment are confirmed.",
+          "If a different replacement needs 135 minutes, decline that slot or offer another appointment. Do not treat the entire released calendar block as revenue: contractor commitments, cancellation charges, travel and editing costs can differ. Calculate actual contribution separately using your normal job-costing method.",
+          "If the original photographer has already departed, recalculate from their actual location and next assignment rather than assuming the original travel allocation is recoverable. These figures are hypothetical planning inputs, not industry averages or customer outcomes."
+        ],
+        "table": {
+          "headers": [
+            "Capacity item",
+            "Illustrative minutes",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "Released shoot and travel",
+              "120",
+              "Confirm photographer availability"
+            ],
+            [
+              "Replacement shoot and travel",
+              "95",
+              "Confirm job scope and route"
+            ],
+            [
+              "Contingency buffer",
+              "15",
+              "Protect next appointment"
+            ],
+            [
+              "Unallocated time",
+              "10",
+              "Do not promise another shoot"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Close the abandoned production commitments",
+        "paragraphs": [
+          "A cancelled shoot may still appear in the editor's queue, especially when the studio uses a separate calendar and file-sharing system. Remove only tasks that are truly no longer required. If some media was already captured, retain the correct source files and confirm what the client has authorized for editing and delivery before closing the job.",
+          "Maintain a small exception register with the reason category, notice period, field minutes lost, minutes recovered, outstanding costs and next owner. Review it weekly to distinguish repeated client-side issues from internal scheduling errors or unavoidable disruption. This is more useful than judging coordinators solely by the number of cancellations.",
+          "For replacement jobs, check the property brief, service requirements, approved access arrangements and editing capacity before offering a revised deadline. Never send a replacement client's details to the wrong photographer or editor."
+        ],
+        "bullets": [
+          "Mark cancelled deliverables as no longer owed only after scope confirmation.",
+          "Confirm remaining work and costs with external editors or contractors.",
+          "Track whether a vacant slot was filled, not simply whether it was deleted."
+        ]
+      },
+      {
+        "heading": "Keep the job history and the replacement decision connected",
+        "paragraphs": [
+          "Before: a coordinator deletes the calendar event, messages the photographer, and later discovers the editor is still expecting files. The owner must reconstruct the cancellation and decide whether a waiting client can fit.",
+          "After: the coordinator records the client's decision on the original job, releases confirmed capacity, reviews any agreed charge with the authorized person, updates affected production tasks and creates a separate replacement job only after readiness checks. A spreadsheet and calendar can support this process today.",
+          "PhotoTrackly is being developed to connect property job instructions, services, scheduling, manual photographer assignments, editing, review and delivery. The planned workspace is intended to help teams keep context visible when commitments change. Automatic waitlist filling, payments and fee calculation are not promised features. If cancelled appointments routinely consume your coordination time, express early-access interest and describe how your studio handles them."
+        ]
+      }
+    ],
+    "closing": "Test the workflow on your next cancellation: can a coordinator account for the original job, released capacity, outstanding costs and the replacement commitment without asking the owner? PhotoTrackly early access is free and does not require payment or a meeting.",
+    "sources": [
+      {
+        "label": "SHINE Photography — Appointment cancellation and no-show terms (US)",
+        "url": "https://shinephotograph.com/terms-conditions/"
+      },
+      {
+        "label": "Key Real Estate Photography — Cancellation and rescheduling terms (Australia)",
+        "url": "https://keyphotography.com.au/terms"
+      }
+    ],
+    "related": [
+      {
+        "href": "/insights/real-estate-photography-job-profitability",
+        "label": "Calculate profitability per property-media job"
+      },
+      {
+        "href": "/insights/real-estate-photography-property-access-readiness",
+        "label": "Confirm property access before dispatch"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-weather-rescheduling",
     "category": "Operations",
     "title": "How to manage weather-related real estate photography rescheduling without losing track of orders",
