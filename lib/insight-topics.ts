@@ -21,13 +21,44 @@ export function commercialOwnerForInsight(article: Insight) {
   const topic = topicFor(article);
   return topic ? commercialOwnerByTopic[topic.id] ?? null : null;
 }
+// Editorially selected next steps from verified indexed guides. Keep links
+// useful to readers; the generic topical ranking still fills unused slots.
+export const editorialNextSteps: Record<string, readonly string[]> = {
+  'real-estate-photography-editing-workflow': [
+    'in-house-versus-outsourced-property-photo-editing',
+    'prevent-property-editor-bottlenecks-busy-season',
+    'overnight-real-estate-photo-editing-workflow',
+    'real-estate-photo-editing-mistakes-pre-delivery',
+  ],
+  'files-to-send-real-estate-photo-editor': [
+    'organize-raw-property-media-files',
+    'keep-source-files-with-correct-property',
+    'write-property-photo-editing-instructions',
+  ],
+  'real-estate-photography-property-access-readiness': [
+    'property-media-job-information-checklist',
+    'photographer-daily-shoot-capacity',
+  ],
+  'real-estate-photo-editing-mistakes-pre-delivery': [
+    'real-estate-video-qc-checklist',
+    'best-way-deliver-real-estate-photos-agents',
+    'deliver-floor-plans-with-property-photography',
+  ],
+  'property-media-job-information-checklist': [
+    'folders-not-production-management',
+    'property-media-operations-dashboard',
+  ],
+};
 export function relatedInsights(article: Insight): Insight[] {
   const topic = topicFor(article);
   const words = new Set(article.slug.split('-'));
-  return insights.filter(other => other.slug !== article.slug && topicFor(other)?.id === topic?.id)
+  const selected = (editorialNextSteps[article.slug] ?? []).flatMap(slug => insights.filter(other => other.slug === slug && other.slug !== article.slug));
+  const selectedSlugs = new Set(selected.map(other => other.slug));
+  const fallback = insights.filter(other => other.slug !== article.slug && !selectedSlugs.has(other.slug) && topicFor(other)?.id === topic?.id)
     .map(other => ({ article: other, score: other.slug.split('-').filter(word => words.has(word)).length }))
     .sort((a, b) => b.score - a.score || a.article.slug.localeCompare(b.article.slug))
-    .slice(0, 4).map(item => item.article);
+    .map(item => item.article);
+  return [...selected, ...fallback].slice(0, 4);
 }
 export function publicationLabel(value: string): string {
   return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(value));
