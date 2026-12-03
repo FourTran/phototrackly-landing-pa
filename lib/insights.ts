@@ -32,6 +32,81 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-brokerage-package-workflow",
+    "category": "Operations",
+    "title": "How to manage recurring brokerage photography packages without missed deliverables",
+    "description": "Standardize recurring real estate agency media packages, preserve approved exceptions and hand off the correct services to photographers, editors and reviewers.",
+    "answer": "Create a versioned service template for each recurring agency account, confirm the actual property-specific order before dispatch, assign field and production tasks from that confirmed scope, and check the final delivery against the booked version rather than the latest account defaults.",
+    "intro": "A brokerage books ten listings this week. Its standard package includes photos and a floor plan, but two agents have added aerial coverage and one has negotiated a different delivery deadline. The owner knows the agreement, the photographer has a calendar entry, and the editor receives a generic folder. When the wrong files arrive, the studio pays for rework and risks losing a repeat client. A repeat-account workflow should make the agreed scope visible to everyone without requiring the owner to explain it on every shoot.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Camera equipment prepared for a property media appointment",
+    "readingMinutes": 5,
+    "publishedAt": "2026-12-03T13:10:00Z",
+    "sections": [
+      {
+        "heading": "Separate the account template from the actual property order",
+        "paragraphs": [
+          "A recurring client template is a starting point, not proof that every property has the same requirements. Tonomo's published documentation describes brokerage-specific packages with negotiated service combinations and prices; Australian provider Vue Digital exposes client-specific package options in its real estate booking flow. These are examples of real commercial practices, not evidence that any particular software eliminates missed deliverables.",
+          "Create a named template with a version, effective date, included services, optional extras, turnaround expectations, approved delivery formats and an account owner. Keep pricing authorization and contractual exceptions with the people entitled to see them. Capture the selected template version and explicit deviations on each confirmed job. Do not retroactively apply a template edit to already agreed orders."
+        ],
+        "bullets": [
+          "Name the responsible account coordinator and backup.",
+          "Record service quantities, capture requirements, editing instructions and expected delivery format.",
+          "Confirm property-specific details and client-approved changes before assigning work."
+        ]
+      },
+      {
+        "heading": "Translate the confirmed scope into field and production tasks",
+        "paragraphs": [
+          "A coordinator should check property size, travel, access and photographer skill before reserving capacity. A booking labelled 'Agency standard' is not an adequate shot list. Give the photographer the actual capture requirements and the editor the expected outputs, reference style and due date. The review owner needs the same confirmed scope, not a separate list reconstructed from messages.",
+          "For each service, identify the responsible person, required input, acceptance criteria and dependency. An aerial add-on may require a suitably authorized photographer and suitable conditions; do not assume it can be completed simply because it appears in the package. Record an approved change or defer the affected work if it cannot be completed safely."
+        ],
+        "bullets": [
+          "Capture: confirmed photo count, floor plan, aerial or video scope.",
+          "Production: expected files, editor assignment, delivery deadline and review owner.",
+          "Delivery: correct approved asset versions, permitted recipients and client-specific format."
+        ]
+      },
+      {
+        "heading": "Work through a repeat-account exception before it becomes rework",
+        "paragraphs": [
+          "Consider a fictional studio handling six orders for one agency. The usual package contains 20 photos and one floor plan; five jobs use that scope. One agent approves six additional aerial photos. Across the six jobs, the expected output is 120 standard photos, six floor plans and six aerial images. If the extra service remains in an email thread, the team may release the standard package and need another visit to complete the missing aerial work.",
+          "Before: the owner forwards the email, the photographer sees only a generic booking and the editor checks a standard delivery folder. After: the coordinator records the approved exception on the affected job, assigns the additional capture and editing work, adjusts capacity and asks the reviewer to confirm all three deliverable types before release. The other five jobs retain their original scope.",
+          "If the agency changes its default package next week, apply that version to newly confirmed work only unless existing clients explicitly agree to a change. This makes disputes easier to resolve and prevents accidental scope creep."
+        ]
+      },
+      {
+        "heading": "Make recurring account quality measurable without micromanagement",
+        "paragraphs": [
+          "Review missed deliverables, scope-related rework, late deliveries and owner interventions by account each month. For example, divide jobs requiring scope-related rework by completed jobs for that account; compare the rate over successive periods, using consistent definitions. Do not confuse a client-requested new service with a production error.",
+          "PhotoTrackly is being developed around a connected property job, with planned coordination of scheduling, photographer assignments, production tasks, review and delivery. A useful future workflow would let the team work from the same confirmed job requirements rather than copying instructions into unrelated tools. Automated brokerage contract pricing or template versioning is not a promised live capability.",
+          "If your studio manages recurring agency accounts and repeatedly resolves package exceptions through chat, express your interest in PhotoTrackly's early access and tell us how many jobs your team handles, which tools you use and where the handoff breaks. That helps shape the planned workflow around real operating needs."
+        ]
+      }
+    ],
+    "closing": "Start with one repeat client, write down the agreed package and its exceptions, and run the next five orders through a single confirmed scope and review checklist. Keep the template useful, but always deliver against the actual approved property order.",
+    "sources": [
+      {
+        "label": "Tonomo — Custom packages and negotiated client combinations",
+        "url": "https://support.tonomo.io/articles/4264279077-how-do-i-create-packages-and-custom-packages"
+      },
+      {
+        "label": "Vue Digital — Australian real estate booking and custom packages",
+        "url": "https://www.vuedigital.com.au/real-estate-booking"
+      }
+    ],
+    "related": [
+      {
+        "href": "/insights/manage-real-estate-photography-order-changes",
+        "label": "Manage approved order changes after booking"
+      },
+      {
+        "href": "/insights/real-estate-media-delivery-readiness",
+        "label": "Check property media delivery readiness"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-cancellation-recovery",
     "category": "Operations",
     "title": "How to recover photographer capacity after real estate photography cancellations",
