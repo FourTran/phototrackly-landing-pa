@@ -32,6 +32,125 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-contractor-payout-reconciliation",
+    "category": "Operations",
+    "title": "How to reconcile real estate photographer contractor payouts by job",
+    "description": "Build a weekly contractor payout reconciliation workflow for real estate photography teams, including split-service assignments, approved extras and payment evidence.",
+    "answer": "Reconcile contractor invoices against confirmed service assignments, agreed rates, verified work and approved exceptions before releasing payments. Keep the operational record separate from the accounting payment status.",
+    "intro": "Friday arrives and your photographers send invoices for the week's shoots. One property had two shooters, another included an approved return visit, and an editor was reassigned after the original booking. Your calendar says the jobs are finished, but it cannot tell you which person earned which amount. The studio owner must reconstruct the week from messages and folders before paying the team. A job-level reconciliation routine can make that work repeatable without turning a scheduling board into a payroll system.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Photography equipment prepared for a property media assignment",
+    "readingMinutes": 5,
+    "publishedAt": "2026-12-04T13:10:00Z",
+    "sections": [
+      {
+        "heading": "Keep the agreed compensation separate from the client order",
+        "paragraphs": [
+          "A client's package price is revenue, not necessarily the amount owed to a photographer. Maintain a written rate agreement and record the applicable version for each assignment. Spiro's photographer payout documentation describes service-, area- and photographer-specific rates, while its payment tracking is separate from the actual transfer. Tonomo's service setup documentation also describes contractor payouts by service tier. These examples show why a calendar entry alone cannot establish the amount owed.",
+          "For a US or Australian property-media studio, define the compensation basis in your own applicable agreement: per service, per visit, hourly or another agreed basis. Confirm whether travel, approved extras or return visits are included. This guide assumes legitimate contractor arrangements; it does not determine worker classification, wages, tax, superannuation or payment obligations. Obtain local professional guidance where needed."
+        ],
+        "bullets": [
+          "Record job ID, service, assignee and agreed rate version.",
+          "Record currency and invoice or payment period; do not combine different currencies.",
+          "Separate the original agreed amount from approved adjustments and the actual payment record."
+        ]
+      },
+      {
+        "heading": "Reconcile delivered work and exceptions before approving an invoice",
+        "paragraphs": [
+          "Assign a coordinator to confirm work performed for each service. A photographer may finish capture while the editor or reviewer still has work outstanding. The contractor agreement, not a generic job status, determines when compensation is due. In Australia, realestate.com.au's published Photography Panel terms distinguish an agreed package from separately approved additional services and specify invoice requirements for that particular commercial arrangement. That is an example of explicit scope and invoice rules, not a universal contractor payment policy.",
+          "At each reconciliation cutoff, compare the contractor invoice lines to assignments, confirmed capture or other agreed completion evidence, and approved changes. Flag duplicate invoice numbers and unmatched service lines. Record the reason and responsible person for discrepancies; pay undisputed amounts according to applicable terms rather than using an unrelated client delivery delay as an automatic reason to withhold payment."
+        ],
+        "bullets": [
+          "Confirm each service was assigned to the person claiming it.",
+          "Check whether a multi-person assignment uses separate rates or an explicitly agreed split.",
+          "Match approved expenses and adjustments to a dated decision.",
+          "Keep private rate and invoice details limited to authorized staff."
+        ]
+      },
+      {
+        "heading": "Worked example: two photographers and an approved return visit",
+        "paragraphs": [
+          "Imagine a fictional studio with one property job. Photographer A is owed $90 for still photography and photographer B $60 for aerial capture under their agreed rates. A later approved return visit adds $35 for A. An external editor earns $25 under a separate agreement. All amounts in this example are in the same hypothetical currency and exclude any applicable taxes.",
+          "The expected total is $210: $125 for A, $60 for B and $25 for the editor. If the studio mistakenly credits both photographers with the combined $150 capture amount, plus the return visit and editing, the total becomes $360. The $150 discrepancy requires reconciliation before payment; it is not a suggested rate or a measured customer saving.",
+          "Before: the owner sees two names on one calendar event and has to reconstruct the split from chats. After: the coordinator uses the confirmed service assignments and return-visit approval to reconcile each invoice line, while the finance owner records actual payment references separately. A correction is documented rather than silently overwriting the agreed scope."
+        ],
+        "table": {
+          "headers": [
+            "Line item",
+            "Agreed amount",
+            "Evidence"
+          ],
+          "rows": [
+            [
+              "Photographer A — stills",
+              "$90",
+              "Assigned service and capture confirmation"
+            ],
+            [
+              "Photographer B — aerial",
+              "$60",
+              "Assigned aerial service and confirmation"
+            ],
+            [
+              "Photographer A — return",
+              "$35",
+              "Approved extra visit"
+            ],
+            [
+              "Editor — production",
+              "$25",
+              "Agreed editing task and acceptance"
+            ],
+            [
+              "Total",
+              "$210",
+              "Reconciled invoice lines"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Create a repeatable weekly close and test your workflow software",
+        "paragraphs": [
+          "At the end of each period, export or review the completed assignments, compare them to invoices, resolve exceptions with the coordinator and hand the approved totals to finance. Record the payment reference and date in the accounting system. A payment marked approved in an operations tracker is not proof that funds were transferred.",
+          "PhotoTrackly is in development for property-media studios. Its planned connected job workflow brings confirmed services, manual photographer assignments, editing and human review together. That operational evidence could help a coordinator prepare a reconciliation, but automated contractor payouts, payroll, tax calculations and accounting integrations are not promised first-release capabilities. Keep rates, payment approval and transfers in your existing authorized finance process.",
+          "When comparing real estate photography workflow software, ask a vendor to demonstrate one property with two photographers, an approved extra and a later reassignment. Can your team identify who performed each service and preserve the changed scope without double-counting? Test the actual export and access restrictions rather than assuming they exist."
+        ],
+        "bullets": [
+          "Track unmatched invoice lines, unresolved adjustments and reconciliation time.",
+          "Keep a reviewed record of who approved each change.",
+          "If your team needs to reconstruct assignments every week, express interest in PhotoTrackly's planned connected workflow. Share your order volume, team size and current tools through the early-access form."
+        ]
+      }
+    ],
+    "closing": "Start with one weekly reconciliation worksheet and a single property job identifier. Connect the work performed to the agreed compensation, while keeping financial approvals and actual transfers separate. If assignment handoffs are your bottleneck, register your interest in PhotoTrackly's planned workflow; registration is free and does not create an account or guarantee immediate access.",
+    "sources": [
+      {
+        "label": "Spiro Help Center — Setting photographer payout",
+        "url": "https://support.spiro.media/en/articles/9318483-setting-photographer-payout-in-spiro"
+      },
+      {
+        "label": "Tonomo Help Center — Setting up services and contractor payouts",
+        "url": "https://support.tonomo.io/articles/4626978536-how-do-i-set-up-the-services-i-offer"
+      },
+      {
+        "label": "realestate.com.au — Photography Panel terms of service",
+        "url": "https://about.realestate.com.au/photography-panel-terms-of-service/"
+      }
+    ],
+    "related": [
+      {
+        "href": "/insights/real-estate-photography-job-profitability",
+        "label": "Calculate profitability per property-media job"
+      },
+      {
+        "href": "/real-estate-photography-business-software",
+        "label": "Explore PhotoTrackly's planned workflow"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-brokerage-package-workflow",
     "category": "Operations",
     "title": "How to manage recurring brokerage photography packages without missed deliverables",
