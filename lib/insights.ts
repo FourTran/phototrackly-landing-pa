@@ -32,6 +32,118 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-team-offboarding",
+    "category": "Operations",
+    "title": "How to offboard a real estate photographer or editor without losing active jobs",
+    "description": "A practical offboarding checklist for property-media studios: reassign active jobs, secure source files, revoke access and protect client delivery deadlines.",
+    "answer": "Inventory the departing team member’s open assignments, transfer business-owned files and responsibilities, remove unnecessary access promptly, and verify each replacement handoff against the confirmed property job and delivery commitment.",
+    "intro": "A contract photographer finishes on Friday, but three shoots next week are still assigned to them. Their editor has a folder link, a client is waiting for a video revision, and nobody knows whether the latest raw files have reached the studio. Removing a user from one booking tool does not necessarily remove their access to shared folders or move their work to another person. For a growing US or Australian property-media studio, offboarding is both a delivery-continuity problem and an access-control problem.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Photography equipment prepared for a property media assignment",
+    "readingMinutes": 5,
+    "publishedAt": "2026-12-05T13:15:00Z",
+    "sections": [
+      {
+        "heading": "Start with a job inventory and an access inventory",
+        "paragraphs": [
+          "Assign a coordinator to list future appointments, captured-but-not-uploaded media, editing tasks, revisions and client deliveries for the departing photographer or editor. Use the property job identifier, confirmed service, due time, current evidence and next responsible person for each line. Do not treat a completed shoot as proof that the source files have been transferred.",
+          "Build a separate inventory of the person’s accounts and shared resources: booking platform, cloud storage, editing tools, delivery galleries, team communication and any property-access information. HDPhotoHub documents configurable team permissions, while Spiro describes separate active status for different roles and removal from scheduling and task assignment when a role is deactivated. These are documented vendor behaviours to test, not guarantees that your entire offboarding workflow is automated."
+        ],
+        "bullets": [
+          "Identify a coordinator and an authorized administrator before the departure.",
+          "Keep property access codes and client details out of broadly shared checklists.",
+          "Agree how business-owned files and records will be transferred under the applicable contract."
+        ]
+      },
+      {
+        "heading": "Transfer responsibilities without keeping unnecessary access alive",
+        "paragraphs": [
+          "For a planned departure, arrange a controlled transfer of business-owned files before the authorized access cutoff. If access must be revoked immediately, have an authorized administrator recover business-controlled material through approved channels. Never prolong unnecessary access just because a delivery is late. The Australian Signals Directorate’s small business cybersecurity guidance recommends individual accounts, access limited to job requirements and prompt removal when staff leave.",
+          "Reassign future appointments only after checking the replacement’s availability, service skills, travel and client requirements. For captured jobs, ask the new editor or reviewer to confirm the correct source files and latest instructions. If a file is missing, assign a named recovery owner and communicate a revised delivery estimate when necessary. Keep the original assignment history and any agreed compensation separate from the new assignment."
+        ],
+        "bullets": [
+          "Disable or remove access in every relevant system at the appropriate cutoff; verify sessions and shared links separately.",
+          "Rotate shared credentials where necessary, and arrange changes to property access credentials with the authorized party.",
+          "Confirm the new owner has acknowledged the work, not merely received a notification."
+        ]
+      },
+      {
+        "heading": "Worked example: a Friday departure with five unfinished jobs",
+        "paragraphs": [
+          "Consider a fictional studio with three future property shoots, one captured job awaiting source-file intake, and one video revision due Monday. The coordinator assigns two still-photo appointments to a qualified replacement and moves the aerial appointment only after confirming a suitable photographer and conditions. The production lead verifies the captured files are in business-controlled storage and assigns the video revision using the latest approved edit.",
+          "Before: deleting a team member from the booking platform leaves the owner reconstructing five jobs from calendar entries and messages, with separate storage permissions still to check. After: each of the five jobs has a new owner or an explicit exception, a delivery commitment and a recorded completion signal. The administrator independently verifies that unnecessary account and folder access has been removed. The numbers are illustrative, not a customer outcome."
+        ],
+        "table": {
+          "headers": [
+            "Open work",
+            "Replacement action",
+            "Proof to close handoff"
+          ],
+          "rows": [
+            [
+              "2 still-photo shoots",
+              "Confirm replacement capacity",
+              "Accepted appointments and briefs"
+            ],
+            [
+              "1 aerial shoot",
+              "Confirm qualified replacement",
+              "Accepted scope or approved reschedule"
+            ],
+            [
+              "1 captured property",
+              "Verify source-file intake",
+              "Correct files available to assigned editor"
+            ],
+            [
+              "1 video revision",
+              "Assign latest edit and feedback",
+              "Reviewer accepts revised version"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Test the departure scenario before buying team workflow software",
+        "paragraphs": [
+          "Ask every shortlisted vendor to demonstrate a fictional departing user with more than one role and an active property job. Can you identify all open work, assign a replacement, preserve the prior activity and restrict access to unrelated clients? Confirm how the tool handles existing sessions, shared file links, externally hosted storage and export. Do not assume removing a user in one system removes access elsewhere.",
+          "PhotoTrackly is in development for growing property-media teams. Its planned connected workflow links confirmed services, manual assignments, editing, human review and delivery to a property job. That could make unfinished work easier to identify and hand over. Automated offboarding, centralized identity management, session revocation and cloud-storage integrations are not promised initial capabilities; your authorized administrators must manage access in each actual system.",
+          "If the studio owner still has to reconstruct every open job whenever a contractor changes, express interest in PhotoTrackly. Describe your team size, monthly order volume and current handoff tools in the early-access form so the planned workflow can be evaluated against a real operational need."
+        ],
+        "bullets": [
+          "Record the cutoff, responsible administrator and verification result for each system.",
+          "Review remaining jobs and unresolved file exceptions at the next production meeting.",
+          "Use a fictional job and test account in vendor demonstrations, never live customer access details."
+        ]
+      }
+    ],
+    "closing": "A successful departure leaves no unowned jobs and no unnecessary access. Keep the operational handoff and the security checklist separate but coordinated. PhotoTrackly is pre-launch; registering interest is free and does not create an account or guarantee immediate access.",
+    "sources": [
+      {
+        "label": "HDPhotoHub — Team member permissions",
+        "url": "https://support.hdphotohub.com/hc/en-us/articles/37651439945748-Team-Member-Permissions"
+      },
+      {
+        "label": "Spiro — Team member login and role status",
+        "url": "https://support.spiro.media/en/articles/17173756-why-can-t-my-team-member-log-in"
+      },
+      {
+        "label": "Australian Signals Directorate — Securing accounts and identities",
+        "url": "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/securing-accounts-and-identities"
+      }
+    ],
+    "related": [
+      {
+        "href": "/insights/onboard-real-estate-photographer",
+        "label": "Build a photographer onboarding checklist"
+      },
+      {
+        "href": "/real-estate-photography-business-software",
+        "label": "Explore PhotoTrackly’s planned workflow"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-contractor-payout-reconciliation",
     "category": "Operations",
     "title": "How to reconcile real estate photographer contractor payouts by job",
