@@ -32,6 +32,129 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-media-archive-workflow",
+    "category": "Operations",
+    "title": "How to manage real estate photography media archives and client re-delivery",
+    "description": "Build a property-media archive workflow that separates download expiry, source-file retention, approved deliverables and authorized client re-delivery.",
+    "answer": "Record retention and download terms against each property job, preserve a verified inventory of approved deliverables, and assign an owner to review archive and re-delivery requests before sharing or deleting files.",
+    "intro": "An agent asks for the floor plan and edited photos from a shoot completed six months ago. Your coordinator finds an expired gallery, a folder containing two versions of the floor plan and a photographer who no longer works with you. The owner has to stop scheduling today's shoots to investigate. For growing real estate photography studios in the US and Australia, an archive is not just a storage problem: it is a handoff and customer-service problem that starts before the original delivery.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Photography equipment prepared for a property media assignment",
+    "readingMinutes": 5,
+    "publishedAt": "2026-12-06T13:58:00Z",
+    "sections": [
+      {
+        "heading": "Separate three commitments before you close a job",
+        "paragraphs": [
+          "A client download window, the studio’s retention of finished media and the retention of source material are different commitments. A property website or virtual tour may have a separate hosting term. Record each applicable agreement rather than assuming a live gallery means every source file is recoverable.",
+          "Published provider policies illustrate why the distinctions matter. California Real Estate Media describes listing-related hosting and possible archive retrieval charges. In Brisbane, RealScope describes archiving edited JPEGs after one month while deleting RAW files at that point. Property Shoots Australia describes a limited download window and does not guarantee archival storage. These are individual business policies, not industry-wide rules or recommended durations."
+        ],
+        "bullets": [
+          "Record the download expiry and client notification date.",
+          "Record separate retention review dates for final exports, RAW files, project files and hosted tours.",
+          "Keep the agreed license and permitted recipient details attached to the job. Confirm contractual, privacy and legal obligations before disposing of files."
+        ]
+      },
+      {
+        "heading": "Make an archive manifest part of the delivery handoff",
+        "paragraphs": [
+          "Before closing an order, have a coordinator record the property ID, client, approved file versions, delivery date, storage locations and the next retention review. A manifest can be a small table in your existing job tracker. The reviewer should verify the approved files can actually be opened, not simply that a folder exists.",
+          "Retain only the files and records justified by your agreed policy and applicable obligations. Use controlled storage and tested backups for material you have committed to retain; a folder sync alone is not a verified restore. Keep sensitive access instructions and unnecessary personal information out of the archive manifest."
+        ],
+        "bullets": [
+          "Separate final web and print images, video exports, floor plans and other contracted deliverables.",
+          "Record the final approved revision and any delivery exceptions.",
+          "Assign an archive owner and periodically test recovery using a representative closed job."
+        ]
+      },
+      {
+        "heading": "Handle archive requests as a small service workflow",
+        "paragraphs": [
+          "When a request arrives, confirm the requester is authorized and locate the original property job. Check what was delivered, what remains available, and whether the requested use is covered by the existing agreement. If an agent requests a new edit or a new license, distinguish that from simply re-sending existing files. Confirm any agreed fee and realistic turnaround before promising retrieval.",
+          "If an asset is missing, do not substitute an earlier draft or another property’s files. Explain the limitation, assign any approved recovery work, and record what was actually sent. Use an access-controlled delivery link appropriate to the authorized recipient."
+        ],
+        "table": {
+          "headers": [
+            "Request",
+            "Evidence to check",
+            "Next action"
+          ],
+          "rows": [
+            [
+              "Expired photo link",
+              "Approved JPEG set and recipient",
+              "Re-deliver verified files"
+            ],
+            [
+              "Floor plan from older job",
+              "Approved revision and archive location",
+              "Verify and send exact version"
+            ],
+            [
+              "New video edit",
+              "Source retention and agreed scope",
+              "Confirm feasibility and quote if appropriate"
+            ],
+            [
+              "Tour link renewal",
+              "Hosting term and provider status",
+              "Confirm renewal options"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example: recover an old package without interrupting today's shoots",
+        "paragraphs": [
+          "Imagine a studio that delivered 25 photos, one floor plan and one video for a property. Six months later the original authorized client asks for all three services. The download link has expired. The manifest identifies the approved JPEG set and floor plan revision 2 in retained storage, but the video export has reached its documented retention limit and is no longer available.",
+          "Before: the owner searches three inboxes and asks two contractors to locate files. The coordinator cannot tell whether floor plan revision 1 or 2 was delivered. After: the coordinator checks the manifest, verifies 26 available approved files (25 photos plus one floor plan), confirms the client's entitlement to receive them and explains that the video cannot be retrieved. The client can decide whether to commission new work. This fictional example is a process illustration, not a measured customer outcome."
+        ],
+        "bullets": [
+          "Confirm the original job ID and requester.",
+          "Check the final approved version of each available asset.",
+          "Record the 26 files sent and the unavailable video separately.",
+          "Close the request with the actual outcome, not an assumption that the entire package was restored."
+        ]
+      },
+      {
+        "heading": "How PhotoTrackly fits into a connected property-job workflow",
+        "paragraphs": [
+          "PhotoTrackly is in development for property-media teams coordinating bookings, photographer assignments, editing, human quality review and delivery. Its planned connected job workflow is intended to make the relationship between a service, its responsible person and approved deliverable clearer. A studio could use that job context to maintain its own archive manifest and make a more informed re-delivery decision.",
+          "This is a proposed workflow, not a claim that PhotoTrackly currently hosts archives, automatically enforces retention periods, restores deleted files or integrates with your storage provider. When evaluating any workflow software, test whether a coordinator can find the correct approved version and delivery history for an old job without relying on the owner's memory."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "California Real Estate Media — Terms and Conditions",
+        "url": "https://www.calrealestatemedia.com/terms-conditions/"
+      },
+      {
+        "label": "RealScope — Terms and Conditions, storage of files",
+        "url": "https://realscope.com.au/terms-and-conditions/"
+      },
+      {
+        "label": "Property Shoots Australia — Terms and Conditions",
+        "url": "https://www.propertyshoots.com.au/terms-and-conditions/"
+      }
+    ],
+    "closing": "If your studio handles recurring property orders and archive requests keep interrupting your owner or production manager, express interest in PhotoTrackly’s early access. Tell us how many jobs you handle, where approved deliverables are stored and which handoffs create the most manual work. Registration is free and does not promise immediate access.",
+    "related": [
+      {
+        "href": "/insights/track-property-media-client-delivery-event",
+        "label": "Track the original property-media delivery event"
+      },
+      {
+        "href": "/insights/track-property-media-revisions-and-versions",
+        "label": "Keep approved media versions connected to the job"
+      },
+      {
+        "href": "/real-estate-photography-business-software",
+        "label": "Explore the planned PhotoTrackly workflow"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-team-offboarding",
     "category": "Operations",
     "title": "How to offboard a real estate photographer or editor without losing active jobs",
