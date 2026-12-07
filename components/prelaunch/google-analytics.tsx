@@ -46,6 +46,7 @@ export default function GoogleAnalytics() {
       const el = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-track]') : null;
       if (el?.dataset.track === 'cta_click') track('cta_click', { location: el.dataset.location });
       if (el?.dataset.track === 'early_access_cta_click') track('early_access_cta_click', { location: el.dataset.location });
+      if (el?.dataset.track === 'article_cta_click') track('article_cta_click', { location: el.dataset.location });
     };
     document.addEventListener('click', click);
     return () => document.removeEventListener('click', click);
