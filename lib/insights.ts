@@ -32,6 +32,124 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-virtual-staging-handoff",
+    "category": "Operations",
+    "title": "How to manage virtual staging handoffs in real estate photography",
+    "description": "Keep original and virtually staged property photos paired, review edits against the real property, and deliver disclosure-ready files to listing teams.",
+    "answer": "Treat each virtual staging request as a separate production task linked to its original image. Confirm the intended listing channel, preserve the original, review the edited version against the actual property, and send the agent a paired delivery manifest with disclosure instructions.",
+    "intro": "Your editor sends six beautifully staged rooms just as the agent is preparing to publish a listing. Two originals are buried in a different folder, one staged image shows a window that does not exist, and nobody knows which photos need a disclosure. The owner must stop managing tomorrow’s shoots to reconstruct the package. For property-media studios selling virtual staging alongside photography, a fast edit is not a finished job: the original, the approved variant and the listing handoff must remain connected.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Photography equipment prepared for a property media assignment",
+    "readingMinutes": 5,
+    "publishedAt": "2026-12-07T13:29:00Z",
+    "sections": [
+      {
+        "heading": "Capture the listing destination before assigning the editor",
+        "paragraphs": [
+          "Ask the client where the finished media will be published and what changes they want. An MLS, property portal, social advertisement and printed brochure may have different rules. Do not assume that a disclosure accepted by one destination is sufficient for another.",
+          "In the US, CRMLS guidance updated December 1, 2026 describes pairing the original image immediately adjacent to the digitally altered one and identifying the alteration in the listing photo description. It also prohibits certain changes to actual property features. In Australia, NSW Government advertising guidance warns against editing property photos so they no longer fairly represent the property, including adding or removing features. These are jurisdiction- and channel-specific examples, not a universal permission to stage a room. Confirm current requirements with the agent or broker before accepting an edit."
+        ],
+        "bullets": [
+          "Record the listing channel, intended use and client-approved brief.",
+          "Identify the unchanged physical features that must remain visible.",
+          "Escalate ambiguous or potentially misleading requests before editing; a label alone does not make a deceptive image acceptable."
+        ]
+      },
+      {
+        "heading": "Create a paired image task, not a replacement file",
+        "paragraphs": [
+          "Give every selected photo a stable image identifier within its property job. Preserve the original unaltered capture and produce a separately named staged variant. If a channel requires an unaltered version for publication, agree with the client what export meets that requirement; do not overwrite it with a staged image or assume that a RAW file is usable in the listing.",
+          "The editor receives the original reference, the permitted changes, the requested output sizes and the deadline. The coordinator records who owns the next action and which variant is awaiting review. Revisions should retain the same original reference but receive a new version number."
+        ],
+        "bullets": [
+          "Example original: JOB-104_LIVING-01_ORIGINAL.jpg.",
+          "Example staged version: JOB-104_LIVING-01_STAGED_v2.jpg.",
+          "Record whether the original and approved variant are both available; do not mark the task ready merely because the editor uploaded a file."
+        ]
+      },
+      {
+        "heading": "Give human quality review a property-accuracy gate",
+        "paragraphs": [
+          "Compare each proposed staged output with its source side by side. Verify the room layout, windows, doors, fixtures, visible condition and perspective. Check that furniture does not obscure material conditions or imply changes beyond the brief. If the image cannot be used truthfully under the relevant channel requirements, withhold it or return it for correction.",
+          "Ordinary exposure or white-balance correction is not the same decision as adding furniture or changing a physical feature. Ask the reviewer to classify the change, confirm the relevant policy and record the outcome rather than relying on an AI tool’s output label."
+        ],
+        "table": {
+          "headers": [
+            "Review item",
+            "Evidence",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "Source pairing",
+              "Original image ID and file",
+              "Hold if missing"
+            ],
+            [
+              "Physical accuracy",
+              "Side-by-side comparison",
+              "Return misleading edits"
+            ],
+            [
+              "Channel requirements",
+              "Current agent/MLS instructions",
+              "Escalate unclear use"
+            ],
+            [
+              "Release",
+              "Approved variant and disclosure handoff",
+              "Deliver only approved files"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example: six staged rooms, one delivery deadline",
+        "paragraphs": [
+          "Imagine a studio photographing a vacant house and receiving six staging requests for the same listing. Four variants pass review, one lacks its original export and one changes a window. Before: the editor marks all six complete and sends a folder link; the coordinator cannot tell which files are safe to release. The agent then has to chase the studio for missing originals.",
+          "After: the coordinator marks four pairs ready, assigns the missing original to the photographer and sends the inaccurate window edit back to the editor. The client receives a clear status update. If the client agrees to partial delivery and the channel permits the approved material, the four complete pairs can be sent with their disclosure notes while the two unresolved pairs remain on hold. The final manifest records what was actually delivered. This is a fictional operational example, not a measured customer outcome."
+        ],
+        "bullets": [
+          "Six tasks requested; four pairs approved and two held.",
+          "Record the approved revision and corresponding original for each released pair.",
+          "Give the listing team the intended image order and accurate disclosure wording for its channel, and ask it to confirm the listing was published appropriately."
+        ]
+      },
+      {
+        "heading": "Evaluate the workflow before buying another staging tool",
+        "paragraphs": [
+          "A staging tool may create an attractive variant, but it does not necessarily coordinate photographers, external editors, human reviewers and client commitments. PhotoTrackly is in development for studios managing bookings, assignments, editing, human quality review and delivery in a connected property-job workflow. The planned job context could help a coordinator keep the original reference, editing task, approval and outstanding deliverables visible together.",
+          "When evaluating software, ask a vendor to demonstrate the six-room scenario with two blocked tasks and a partial release. Can the team identify the approved version and responsible person without asking the owner? This is an intended workflow direction, not a claim that PhotoTrackly generates staging images, enforces MLS rules, detects alterations automatically or publishes listings. The client remains responsible for confirming applicable listing requirements; seek qualified guidance when uncertain."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "CRMLS — Digitally Altered Image Guidance & FAQs",
+        "url": "https://kb.crmls.org/knowledgebase/digitally-altered-image-guidance-faqs/"
+      },
+      {
+        "label": "NSW Government — Advertising guidelines for property agents",
+        "url": "https://www.nsw.gov.au/housing-and-construction/property-professionals/working-as-an-agent/advertising-guidelines"
+      }
+    ],
+    "closing": "If your studio handles photography and virtual staging across multiple photographers or editors, express interest in PhotoTrackly’s early access. Tell us your monthly order volume, how you track staged-image approvals and which handoffs consume the most coordinator time. Registration is free and does not guarantee immediate access.",
+    "related": [
+      {
+        "href": "/insights/track-property-media-revisions-and-versions",
+        "label": "Track property-media revisions and versions"
+      },
+      {
+        "href": "/insights/real-estate-media-delivery-readiness",
+        "label": "Check delivery readiness across services"
+      },
+      {
+        "href": "/real-estate-photography-business-software",
+        "label": "Explore PhotoTrackly’s planned workflow"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-media-archive-workflow",
     "category": "Operations",
     "title": "How to manage real estate photography media archives and client re-delivery",
