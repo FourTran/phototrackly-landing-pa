@@ -30,22 +30,20 @@ export default function GoogleAnalytics() {
   }, [publicPage]);
 
   useEffect(() => {
-    try {
-      setEnabled(
-        publicPage
-        && isProductionAnalyticsHost(window.location.hostname)
-        && !isInternalQaSession()
-      );
-    } catch {
-      setEnabled(false);
-    }
-  }, [publicPage]);
+    // Persist the explicit QA flag even on non-production hosts.
+    const qa = isInternalQaSession();
+    const frame = requestAnimationFrame(() => {
+      setEnabled(publicPage && !qa && isProductionAnalyticsHost(window.location.hostname));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [publicPage, pathname]);
 
   useEffect(() => {
     const click = (event: MouseEvent) => {
       const el = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-track]') : null;
       if (el?.dataset.track === 'cta_click') track('cta_click', { location: el.dataset.location });
       if (el?.dataset.track === 'early_access_cta_click') track('early_access_cta_click', { location: el.dataset.location });
+      if (el?.dataset.track === 'article_cta_click') track('article_cta_click', { location: el.dataset.location });
     };
     document.addEventListener('click', click);
     return () => document.removeEventListener('click', click);

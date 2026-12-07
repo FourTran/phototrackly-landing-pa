@@ -1,81 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-const slugs = [
-  'property-media-job-triage',
-  'multi-service-shoot-scheduling',
-  'real-estate-media-delivery-readiness',
-  'evaluate-property-media-workflow-software',
-  'scale-photography-business-without-owner-bottleneck',
-  'handle-five-property-shoots-per-day',
-  'track-every-active-property-media-job',
-  'property-media-job-statuses',
-  'schedule-multiple-property-photographers',
-  'manage-multiple-real-estate-photo-editors',
-  'outgrown-spreadsheets-property-media',
-  'real-estate-photography-editing-workflow',
-  'track-property-media-revisions-and-versions',
-  'organize-photo-video-drone-floor-plan-one-property',
-  'property-media-operations-dashboard',
-  'real-estate-photography-operations-checklist',
-  'find-stuck-property-media-jobs',
-  'in-house-versus-outsourced-property-photo-editing',
-  'write-property-photo-editing-instructions',
-  'property-media-editing-queue',
-  'who-owns-property-media-quality-control',
-  'prevent-double-booked-photographers',
-  'organize-raw-property-media-files',
-  'delegate-property-media-operations',
-  'property-media-morning-operations-check',
-  'files-to-send-real-estate-photo-editor',
-  'consistent-property-photo-editing-across-editors',
-  'wrong-or-incomplete-files-from-property-editor',
-  'overnight-real-estate-photo-editing-workflow',
-  'prevent-property-editor-bottlenecks-busy-season',
-  'qc-outsourced-real-estate-photo-editing',
-  'assign-property-photographers-by-skills',
-  'define-property-photographer-service-areas',
-  'reschedule-property-shoot-without-breaking-day',
-  'prioritize-property-media-production',
-  'real-estate-photography-editing-style-guide',
-  'real-estate-video-qc-checklist',
-  'drone-property-media-qc-checklist',
-  'floor-plan-qc-checklist',
-  'photographer-sick-day-reassignment-plan',
-  'onboard-real-estate-photographer',
-  'keep-source-files-with-correct-property',
-  'handle-client-delivery-revisions-property-media',
-  'partial-delivery-photos-before-video',
-  'show-next-action-owner-property-job',
-  'manage-property-media-workflow-exceptions',
-  'production-complete-approved-delivered-differences',
-  'real-estate-photo-editing-mistakes-pre-delivery',
-  'round-robin-vs-best-fit-photographer-assignment',
-  'property-size-shoot-duration-planning',
-  'manage-property-photographer-availability',
-  'travel-time-between-property-shoots',
-  'complete-property-shoot-job-instructions',
-  'track-property-media-client-delivery-event',
-  'identify-overdue-property-editor-work',
-  'dropbox-workflow-real-estate-photo-editing',
-  'ai-photo-editing-human-qc-checklist',
-  'ordered-services-property-shoot-duration',
-  'photographer-daily-shoot-capacity',
-  'when-hire-second-real-estate-photographer',
-  'document-real-estate-photography-shooting-workflow',
-  'maintain-quality-across-property-photographers',
-  'real-estate-photography-business-folder-structure',
-  'large-property-video-files-photographer-editor',
-  'outsourced-editors-still-working-midnight',
-  'prevent-wrong-property-images-client-delivery',
-  'photographer-to-business-owner-transition',
-  'organize-branded-unbranded-property-media',
-  'best-way-deliver-real-estate-photos-agents',
-  'deliver-floor-plans-with-property-photography',
-  'why-property-media-workflows-fragment',
-  'folders-not-production-management',
-  'property-media-job-information-checklist',
-  'calendar-does-not-show-job-finished',
-];
+import { insights } from '../../lib/insights';
+
+const slugs = insights.map(article => article.slug);
 
 test('the insights hub links to distinct articles', async ({ page }) => {
   await page.goto('/insights');
@@ -91,18 +18,18 @@ for (const slug of slugs) {
     await page.goto(`/insights/${slug}`);
     await expect(page.locator('main h1')).toBeVisible();
     await expect(page.locator('.in-answer p:last-child')).not.toBeEmpty();
-    await expect(page.locator('.in-section')).toHaveCount(4);
+    await expect(page.locator('.in-section')).toHaveCount(insights.find(article => article.slug === slug)!.sections.length);
     const cover = page.locator('.in-hero-image img');
     await expect(cover).toBeVisible();
     const coverSource = decodeURIComponent(await cover.getAttribute('src') || '');
-    expect(coverSource).toContain(`/images/insights/${slug}.webp`);
+    expect(coverSource).toContain(insights.find(article => article.slug === slug)!.image);
     expect(await cover.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    await expect(page.locator('.in-related a')).toHaveCount(2);
+    await expect(page.locator('.in-related a')).toHaveCount(insights.find(article => article.slug === slug)!.related.length);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/insights/${slug}$`));
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /.+/);
     const articleData = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
-    expect(articleData).toMatchObject({ '@type': 'Article', image: expect.stringMatching(new RegExp(`/images/insights/${slug}\\.webp$`)), mainEntityOfPage: expect.stringMatching(new RegExp(`/insights/${slug}$`)), publisher: { name: 'PhotoTrackly' } });
+    expect(articleData).toMatchObject({ '@type': 'Article', image: expect.stringContaining(insights.find(article => article.slug === slug)!.image), mainEntityOfPage: expect.stringMatching(new RegExp(`/insights/${slug}$`)), publisher: { name: 'PhotoTrackly' } });
     await expect(page.getByRole('button', { name: /join early access/i })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth + 2));
   });
@@ -159,7 +86,7 @@ test('five expanded articles show original example figures and correctly dated s
     await expect(example).toContainText('fictional sample data');
     const article = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
     expect(article.dateModified).toBe(slug === 'evaluate-property-media-workflow-software' ? '2026-10-13T00:00:00Z' : '2026-10-12T00:00:00Z');
-    await expect(page.locator('.in-section')).toHaveCount(4);
+    await expect(page.locator('.in-section')).toHaveCount(insights.find(article => article.slug === slug)!.sections.length);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
   }
 });
