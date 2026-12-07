@@ -30,16 +30,13 @@ export default function GoogleAnalytics() {
   }, [publicPage]);
 
   useEffect(() => {
-    try {
-      setEnabled(
-        publicPage
-        && isProductionAnalyticsHost(window.location.hostname)
-        && !isInternalQaSession()
-      );
-    } catch {
-      setEnabled(false);
-    }
-  }, [publicPage]);
+    // Persist the explicit QA flag even on non-production hosts.
+    const qa = isInternalQaSession();
+    const frame = requestAnimationFrame(() => {
+      setEnabled(publicPage && !qa && isProductionAnalyticsHost(window.location.hostname));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [publicPage, pathname]);
 
   useEffect(() => {
     const click = (event: MouseEvent) => {
