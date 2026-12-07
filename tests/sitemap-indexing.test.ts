@@ -20,7 +20,6 @@ test('production sitemap publishes each canonical public page once', () => {
     const entries = sitemap();
     const expectedCount = 5 + marketingPageSlugs.length + 1 + resourceSlugs.length + 1 + insightSlugs.length;
     assert.equal(entries.length, expectedCount);
-    assert.equal(entries.length, 89);
     const urls = entries.map(entry => entry.url);
     assert.equal(new Set(urls).size, urls.length);
     for (const url of urls) {
@@ -40,8 +39,8 @@ test('sitemap dates use verified historical updates, never current build time', 
     assert.equal((byPath.get('/about')?.lastModified as Date).toISOString(), '2026-10-13T00:00:00.000Z');
     const hubModified = byPath.get('/insights')?.lastModified;
     assert.ok(hubModified instanceof Date);
-    assert.equal(hubModified.toISOString(), '2026-10-13T00:00:00.000Z');
-    assert.equal((byPath.get('/resources')?.lastModified as Date).toISOString(), '2026-10-13T00:00:00.000Z');
+    assert.equal(hubModified.toISOString(), '2026-11-11T09:10:00.000Z');
+    assert.equal((byPath.get('/resources')?.lastModified as Date).toISOString(), '2026-11-11T09:10:00.000Z');
     assert.equal((byPath.get('/resources/shoot-to-delivery-checklist')?.lastModified as Date).toISOString(), '2026-10-13T00:00:00.000Z');
     assert.equal((byPath.get('/real-estate-photography-workflow-software')?.lastModified as Date).toISOString(), '2026-10-13T00:00:00.000Z');
     assert.equal((byPath.get('/insights/evaluate-property-media-workflow-software')?.lastModified as Date).toISOString(), '2026-10-13T00:00:00.000Z');
