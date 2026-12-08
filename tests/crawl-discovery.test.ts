@@ -34,3 +34,20 @@ test('homepage contains direct links to priority discovery pages', () => {
     if (path.startsWith('/insights/')) assert.ok(insights.some(article => '/insights/' + article.slug === path), path);
   }
 });
+
+test('recently recrawled pages link to both priority workflow guides', () => {
+  const targets = ['overnight-real-estate-photo-editing-workflow', 'property-media-operations-dashboard'];
+  const sources = [
+    { path: '../components/marketing/seo-page.tsx', condition: "page.slug === 'real-estate-photography-workflow-software'" },
+    { path: '../app/resources/[slug]/page.tsx', condition: "slug === 'media-editing-review-checklist'" },
+  ];
+  for (const source of sources) {
+    const content = readFileSync(new URL(source.path, import.meta.url), 'utf8');
+    const scopedLinks = content.split(source.condition)[1]?.split('</>}')[0];
+    assert.ok(scopedLinks, source.path);
+    for (const slug of targets) {
+      assert.ok(insights.some(article => article.slug === slug), slug);
+      assert.ok(scopedLinks.includes('href="/insights/' + slug + '"'), slug);
+    }
+  }
+});
