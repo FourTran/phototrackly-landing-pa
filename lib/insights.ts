@@ -33,6 +33,108 @@ export type Insight = {
 
 const originalInsights: Insight[] = [
   {
+    "slug": "real-estate-photography-client-proof-approval",
+    "category": "Operations",
+    "title": "How to manage client proof approvals in real estate photography",
+    "description": "Build a property-media proof approval workflow with named approvers, version-specific decisions, review deadlines and a controlled final handoff.",
+    "answer": "Separate the studio's internal quality check from the client's proof approval. Agree on an authorized approver, review deadline and proof scope before editing begins; record each decision against the exact version, and release final files only after the agreed approval and delivery conditions are met.",
+    "intro": "Your video editor finishes a listing film on Thursday, but the agent forwards the proof to the seller and receives conflicting comments. The photographer has already moved to another job. On Friday morning, the owner is chasing three message threads instead of assigning next week's shoots. For property-media studios that offer client proofing, this is a production ownership problem: internal QC, client decisions, extra work and release must stay separate.",
+    "image": "/images/insights/multi-service-shoot-scheduling.webp",
+    "imageAlt": "Photography equipment prepared for a property media assignment",
+    "readingMinutes": 5,
+    "publishedAt": "2026-12-08T13:22:00Z",
+    "sections": [
+      {
+        "heading": "Agree on the approval gate before production",
+        "paragraphs": [
+          "Not every real estate photography order needs proofs. Routine photo packages may be delivered after internal QC under the agreed service terms, while a custom property film or architectural shoot may include client review. Decide at booking which services require approval, which person has authority to give it, and when the review must be returned. Keep the deadline in the job record rather than relying on a forwarded email.",
+          "Published provider terms illustrate why this matters. US provider Snyder Real Estate Media describes a proof and revision process for video production before final payment and high-resolution delivery. Australian provider Real Estate Pics explains that delays in required client input can delay media delivery. These are examples of individual businesses' terms, not standard rules for the industry. Use your own agreed conditions and applicable obligations."
+        ],
+        "bullets": [
+          "Record the service, proof scope, named approver and backup contact.",
+          "Agree on the review window, included revision scope and final release conditions.",
+          "Tell the client how an overdue decision affects the committed delivery time."
+        ]
+      },
+      {
+        "heading": "Give each proof a version and a decision owner",
+        "paragraphs": [
+          "An internally approved file is ready for client review, not necessarily approved for release. Assign a coordinator to send the correct proof, record its identifier and due time, and consolidate feedback into one actionable request. An editor should never have to infer which version a comment refers to.",
+          "If comments arrive from several people, ask the authorized approver to reconcile them before assigning new work. A request that corrects a studio error, a change within scope and an additional service are different decisions. Confirm any scope or price change before scheduling extra work; don't treat silence as approval unless the agreed terms actually support that procedure."
+        ],
+        "table": {
+          "headers": [
+            "State",
+            "Evidence",
+            "Next owner"
+          ],
+          "rows": [
+            [
+              "Internal QC passed",
+              "Version and reviewer recorded",
+              "Coordinator sends proof"
+            ],
+            [
+              "Awaiting client",
+              "Proof reference and deadline",
+              "Authorized client approver"
+            ],
+            [
+              "Changes requested",
+              "Consolidated version-specific notes",
+              "Coordinator assigns editor"
+            ],
+            [
+              "Client approved",
+              "Approval of exact version",
+              "Delivery owner checks release conditions"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example: a video proof blocks one service, not every job",
+        "paragraphs": [
+          "Imagine a studio with eight orders in production. One property has 25 edited photos, an approved floor plan and a 60-second listing video requiring client proof approval. The photos and floor plan are ready; the video is waiting for the agent to reconcile two conflicting requests. Before: all three services show 'editing complete', and the owner discovers the video is blocked only when the client asks about delivery.",
+          "After: the coordinator records the video proof as v1, sets Friday noon as the agreed response deadline, and leaves the editor unassigned until a consolidated decision arrives. At 11:30 the agent requests a revised opening sequence within scope. The editor produces v2, the internal reviewer checks it, and the agent approves v2. The delivery owner confirms the agreed release conditions. If the client explicitly agrees to receive the other services first, the coordinator records that partial handoff while the video stays open. This is a fictional example, not actual customer performance."
+        ],
+        "bullets": [
+          "Keep seven other orders moving without reopening the blocked job repeatedly.",
+          "Do not mark the property fully delivered while an agreed service remains outstanding.",
+          "Record the approved version, decision time, recipient and actual release."
+        ]
+      },
+      {
+        "heading": "Evaluate approval ownership when choosing workflow software",
+        "paragraphs": [
+          "Run the example in your current tools before buying anything. Can a coordinator see which proofs need attention, who may approve them, what the editor should do next and whether the release conditions have been satisfied? Test a late approval and a rejected version without losing the audit trail. If the only answer is to ask the owner, the tool is not resolving that handoff.",
+          "PhotoTrackly is in development for studios coordinating bookings, manual photographer assignments, editing, human quality review and delivery around a property job. Its planned connected workflow could make the responsible person, current version and outstanding approval visible together. This is a direction for job coordination, not a promise of a live client proof portal, automatic reminders, payment processing or contractual enforcement. Keep client approval and delivery decisions under human control."
+        ]
+      }
+    ],
+    "closing": "If your studio manages several photographers or editors and client proof approvals are interrupting production, express interest in PhotoTrackly early access. Share your approximate monthly job volume, the tools you use and which approval handoff takes the most coordinator time. Registration is free and does not guarantee immediate access.",
+    "sources": [
+      {
+        "label": "Snyder Real Estate Media — Legal terms, proof review and final delivery",
+        "url": "https://www.snyderrealestatemedia.com/legal"
+      },
+      {
+        "label": "Real Estate Pics and Floor Plans — Terms and conditions, client approval",
+        "url": "https://www.realestatepics.com.au/t-c/"
+      }
+    ],
+    "related": [
+      {
+        "href": "/insights/handle-client-delivery-revisions-property-media",
+        "label": "Manage revisions after client delivery"
+      },
+      {
+        "href": "/real-estate-photography-business-software",
+        "label": "Explore the planned PhotoTrackly workflow"
+      }
+    ]
+  },
+  {
     "slug": "real-estate-photography-virtual-staging-handoff",
     "category": "Operations",
     "title": "How to manage virtual staging handoffs in real estate photography",
