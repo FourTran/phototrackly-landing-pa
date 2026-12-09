@@ -207,22 +207,17 @@ const originalInsights: Insight[] = [
         }
       },
       {
-        "heading": "Worked example: six staged rooms, one delivery deadline",
+        "heading": "Worked example: six staged rooms and how to evaluate the workflow",
         "paragraphs": [
           "Imagine a studio photographing a vacant house and receiving six staging requests for the same listing. Four variants pass review, one lacks its original export and one changes a window. Before: the editor marks all six complete and sends a folder link; the coordinator cannot tell which files are safe to release. The agent then has to chase the studio for missing originals.",
-          "After: the coordinator marks four pairs ready, assigns the missing original to the photographer and sends the inaccurate window edit back to the editor. The client receives a clear status update. If the client agrees to partial delivery and the channel permits the approved material, the four complete pairs can be sent with their disclosure notes while the two unresolved pairs remain on hold. The final manifest records what was actually delivered. This is a fictional operational example, not a measured customer outcome."
+          "After: the coordinator marks four pairs ready, assigns the missing original to the photographer and sends the inaccurate window edit back to the editor. The client receives a clear status update. If the client agrees to partial delivery and the channel permits the approved material, the four complete pairs can be sent with their disclosure notes while the two unresolved pairs remain on hold. The final manifest records what was actually delivered. This is a fictional operational example, not a measured customer outcome.",
+          "A staging tool may create an attractive variant, but it does not necessarily coordinate photographers, external editors, human reviewers and client commitments. PhotoTrackly is in development for studios managing bookings, assignments, editing, human quality review and delivery in a connected property-job workflow. The planned job context could help a coordinator keep the original reference, editing task, approval and outstanding deliverables visible together.",
+          "When evaluating software, ask a vendor to demonstrate the six-room scenario with two blocked tasks and a partial release. Can the team identify the approved version and responsible person without asking the owner? This is an intended workflow direction, not a claim that PhotoTrackly generates staging images, enforces MLS rules, detects alterations automatically or publishes listings. The client remains responsible for confirming applicable listing requirements; seek qualified guidance when uncertain."
         ],
         "bullets": [
           "Six tasks requested; four pairs approved and two held.",
           "Record the approved revision and corresponding original for each released pair.",
           "Give the listing team the intended image order and accurate disclosure wording for its channel, and ask it to confirm the listing was published appropriately."
-        ]
-      },
-      {
-        "heading": "Evaluate the workflow before buying another staging tool",
-        "paragraphs": [
-          "A staging tool may create an attractive variant, but it does not necessarily coordinate photographers, external editors, human reviewers and client commitments. PhotoTrackly is in development for studios managing bookings, assignments, editing, human quality review and delivery in a connected property-job workflow. The planned job context could help a coordinator keep the original reference, editing task, approval and outstanding deliverables visible together.",
-          "When evaluating software, ask a vendor to demonstrate the six-room scenario with two blocked tasks and a partial release. Can the team identify the approved version and responsible person without asking the owner? This is an intended workflow direction, not a claim that PhotoTrackly generates staging images, enforces MLS rules, detects alterations automatically or publishes listings. The client remains responsible for confirming applicable listing requirements; seek qualified guidance when uncertain."
         ]
       }
     ],
@@ -245,10 +240,6 @@ const originalInsights: Insight[] = [
       {
         "href": "/insights/real-estate-media-delivery-readiness",
         "label": "Check delivery readiness across services"
-      },
-      {
-        "href": "/real-estate-photography-business-software",
-        "label": "Explore PhotoTrackly’s planned workflow"
       }
     ]
   },
@@ -325,23 +316,18 @@ const originalInsights: Insight[] = [
         }
       },
       {
-        "heading": "Worked example: recover an old package without interrupting today's shoots",
+        "heading": "Worked example: recover an old package and evaluate the workflow",
         "paragraphs": [
           "Imagine a studio that delivered 25 photos, one floor plan and one video for a property. Six months later the original authorized client asks for all three services. The download link has expired. The manifest identifies the approved JPEG set and floor plan revision 2 in retained storage, but the video export has reached its documented retention limit and is no longer available.",
-          "Before: the owner searches three inboxes and asks two contractors to locate files. The coordinator cannot tell whether floor plan revision 1 or 2 was delivered. After: the coordinator checks the manifest, verifies 26 available approved files (25 photos plus one floor plan), confirms the client's entitlement to receive them and explains that the video cannot be retrieved. The client can decide whether to commission new work. This fictional example is a process illustration, not a measured customer outcome."
+          "Before: the owner searches three inboxes and asks two contractors to locate files. The coordinator cannot tell whether floor plan revision 1 or 2 was delivered. After: the coordinator checks the manifest, verifies 26 available approved files (25 photos plus one floor plan), confirms the client's entitlement to receive them and explains that the video cannot be retrieved. The client can decide whether to commission new work. This fictional example is a process illustration, not a measured customer outcome.",
+          "PhotoTrackly is in development for property-media teams coordinating bookings, photographer assignments, editing, human quality review and delivery. Its planned connected job workflow is intended to make the relationship between a service, its responsible person and approved deliverable clearer. A studio could use that job context to maintain its own archive manifest and make a more informed re-delivery decision.",
+          "This is a proposed workflow, not a claim that PhotoTrackly currently hosts archives, automatically enforces retention periods, restores deleted files or integrates with your storage provider. When evaluating any workflow software, test whether a coordinator can find the correct approved version and delivery history for an old job without relying on the owner's memory."
         ],
         "bullets": [
           "Confirm the original job ID and requester.",
           "Check the final approved version of each available asset.",
           "Record the 26 files sent and the unavailable video separately.",
           "Close the request with the actual outcome, not an assumption that the entire package was restored."
-        ]
-      },
-      {
-        "heading": "How PhotoTrackly fits into a connected property-job workflow",
-        "paragraphs": [
-          "PhotoTrackly is in development for property-media teams coordinating bookings, photographer assignments, editing, human quality review and delivery. Its planned connected job workflow is intended to make the relationship between a service, its responsible person and approved deliverable clearer. A studio could use that job context to maintain its own archive manifest and make a more informed re-delivery decision.",
-          "This is a proposed workflow, not a claim that PhotoTrackly currently hosts archives, automatically enforces retention periods, restores deleted files or integrates with your storage provider. When evaluating any workflow software, test whether a coordinator can find the correct approved version and delivery history for an old job without relying on the owner's memory."
         ]
       }
     ],
@@ -368,10 +354,6 @@ const originalInsights: Insight[] = [
       {
         "href": "/insights/track-property-media-revisions-and-versions",
         "label": "Keep approved media versions connected to the job"
-      },
-      {
-        "href": "/real-estate-photography-business-software",
-        "label": "Explore the planned PhotoTrackly workflow"
       }
     ]
   },
@@ -1426,7 +1408,6 @@ const originalInsights: Insight[] = [
     closing: 'The appointment is ready when the people doing the work can see the same scope and current instructions.',
     related: [
       { href: '/resources/photographer-handoff-template', label: 'Use the photographer handoff template' },
-      { href: '/real-estate-photography-scheduling-software', label: 'Explore the planned scheduling workspace' },
       { href: '/insights/deliver-floor-plans-with-property-photography', label: 'Plan the floor-plan review and client delivery handoff' },
     ],
   },
@@ -1522,10 +1503,13 @@ const originalInsights: Insight[] = [
         ],
       },
       {
-        heading: 'Ten workflows to test before you buy project-management software',
+        heading: 'Ten workflows to test and how to make a decision with known gaps',
         paragraphs: [
           'A buyer-intent demo should reproduce the moments where property-media work actually breaks. Use the same fictional job in every product so the comparison measures handoffs rather than presentation quality.',
           'For each test, record whether the workflow is demonstrated in the product, documented only by the vendor, requires a workaround, or remains unknown. This makes the evaluation useful to an operations buyer and keeps marketing claims separate from observed evidence.',
+          'Record which problems the tool solves now, which require a workaround, and which are only planned. Set a short trial outcome such as “a coordinator can answer the next owner and readiness for every test job.” Do not choose solely on a generic AI label or a promised automation.',
+          'Keep a source-and-status ledger for each comparison claim. Separate (1) vendor documentation checked on a recorded date, (2) a feature actually observed by your team in a working trial, (3) functionality only on a provider roadmap, and (4) anything still unknown. Do not promote a third-party marketing description to a demonstrated result.',
+          'Use the same fictional photos-plus-drone-plus-floor-plan job to compare checkpoints. For example, note whether a missing floor-plan file blocks only that deliverable or whether the whole job appears ready: record who noticed, who owned the fix and which final version the reviewer approved. The result is a reusable evaluation method, not measured PhotoTrackly customer performance.',
         ],
         bullets: [
           '1. New order: create one property with photos, drone and a floor plan without duplicating the job.',
@@ -1538,14 +1522,6 @@ const originalInsights: Insight[] = [
           '8. Version recovery: locate the exact version that was previously approved and delivered.',
           '9. Exception handling: surface a blocked or overdue job without manually opening every project.',
           '10. Final handoff: verify the client-facing package, record what was sent and preserve the delivery event.',
-        ],
-      },
-      {
-        heading: 'Make a decision with known gaps',
-        paragraphs: [
-          'Record which problems the tool solves now, which require a workaround, and which are only planned. Set a short trial outcome such as “a coordinator can answer the next owner and readiness for every test job.” Do not choose solely on a generic AI label or a promised automation.',
-          'Keep a source-and-status ledger for each comparison claim. Separate (1) vendor documentation checked on a recorded date, (2) a feature actually observed by your team in a working trial, (3) functionality only on a provider roadmap, and (4) anything still unknown. Do not promote a third-party marketing description to a demonstrated result.',
-          'Use the same fictional photos-plus-drone-plus-floor-plan job to compare checkpoints. For example, note whether a missing floor-plan file blocks only that deliverable or whether the whole job appears ready: record who noticed, who owned the fix and which final version the reviewer approved. The result is a reusable evaluation method, not measured PhotoTrackly customer performance.',
         ],
       },
     ],
