@@ -51,10 +51,12 @@ export const commercialGrowthInsights: Insight[] = [
         ],
       },
       {
-        heading: 'How should you compare real estate photography software?',
+        heading: 'How to compare software and where PhotoTrackly fits',
         paragraphs: [
           'Do not compare products with a generic feature checklist. Run the same fictional property job through every candidate and record where the team still needs a separate message, spreadsheet or folder to finish the work.',
           'Ask vendors to demonstrate the exact stages you care about. Tonomo documents integrated booking and order management; HDPhotoHub documents workflow tasks; Aryeo documents centralized media management; Spiro documents a human QC and delivery process. Those published capabilities are useful starting evidence, but your own trial should verify the current product tier, region and workflow.',
+          'PhotoTrackly is being developed around the operational record that connects the property job, people, production handoffs, review and delivery. It should not be treated as a released CRM, booking platform or production replacement today.',
+          'The intended differentiation is the job-level coordination problem: make the next action, owner, blocker and readiness state visible across the shoot-to-delivery workflow. A growing studio may still use dedicated CRM, accounting, storage or booking tools alongside that workflow.',
         ],
         bullets: [
           'Create the client and property job.',
@@ -64,13 +66,6 @@ export const commercialGrowthInsights: Insight[] = [
           'Request and resolve one revision.',
           'Approve only part of a multi-service order.',
           'Prepare and verify the client delivery.',
-        ],
-      },
-      {
-        heading: 'Where does PhotoTrackly fit?',
-        paragraphs: [
-          'PhotoTrackly is being developed around the operational record that connects the property job, people, production handoffs, review and delivery. It should not be treated as a released CRM, booking platform or production replacement today.',
-          'The intended differentiation is the job-level coordination problem: make the next action, owner, blocker and readiness state visible across the shoot-to-delivery workflow. A growing studio may still use dedicated CRM, accounting, storage or booking tools alongside that workflow.',
         ],
       },
     ],
@@ -135,10 +130,12 @@ export const commercialGrowthInsights: Insight[] = [
         ],
       },
       {
-        heading: 'What should you test before buying?',
+        heading: 'What to test before buying a booking and workflow system',
         paragraphs: [
           'Use one fictional job with photos, drone and a floor plan. Book it, reschedule it, change one service, complete the shoot, send one deliverable back for revision and approve the others. Then ask whether the system still makes the current scope and next owner obvious.',
           'Test the same workflow in your current stack and in each candidate tool. The best option is the one that removes the handoff you actually struggle with, not the one with the longest feature list.',
+          'Yes, some platforms intentionally span booking, scheduling, project management and delivery. Tonomo currently markets that broad model. Other teams may prefer specialized tools connected by process and integrations.',
+          'Do not assume “all-in-one” is automatically better or worse. Verify whether the system gives the people doing the actual work enough context at each handoff. A booking feature is valuable only if the production team can still see the current job after the appointment is created.',
         ],
         bullets: [
           'Late reschedule without stale instructions.',
@@ -147,13 +144,6 @@ export const commercialGrowthInsights: Insight[] = [
           'One deliverable in revision while others are approved.',
           'Partial delivery versus full-order readiness.',
           'Final client handoff with an auditable record.',
-        ],
-      },
-      {
-        heading: 'Can one product handle booking and workflow?',
-        paragraphs: [
-          'Yes, some platforms intentionally span booking, scheduling, project management and delivery. Tonomo currently markets that broad model. Other teams may prefer specialized tools connected by process and integrations.',
-          'Do not assume “all-in-one” is automatically better or worse. Verify whether the system gives the people doing the actual work enough context at each handoff. A booking feature is valuable only if the production team can still see the current job after the appointment is created.',
         ],
       },
     ],
@@ -222,15 +212,10 @@ export const commercialGrowthInsights: Insight[] = [
         ],
       },
       {
-        heading: 'Keep Dropbox and chat, but change their role',
+        heading: 'Change the role of Dropbox and chat and measure the migration',
         paragraphs: [
           'You may still want Dropbox for large file transfer and chat for alerts. The goal is not to ban useful tools. The goal is to stop treating a folder name or message thread as the authoritative state of the job.',
           'A message can say “floor plan needs revision,” but the job record should show the floor plan in revision, the person responsible and the next review point. A folder can hold the corrected file, but the job record should identify which version was approved.',
-        ],
-      },
-      {
-        heading: 'Measure whether the migration reduces owner dependency',
-        paragraphs: [
           'Track how often the team must ask the owner for status, missing context or a decision that should already be visible. Group those interruptions by root cause and fix the data field, role boundary or handoff rule that caused them.',
           'The migration is working when a coordinator can answer the next owner, blocker and delivery readiness for each active property without reconstructing several tools.',
         ],
@@ -296,15 +281,10 @@ export const commercialGrowthInsights: Insight[] = [
         ],
       },
       {
-        heading: 'What should a growing studio add first?',
+        heading: 'What to add first and how AI fits into the stack',
         paragraphs: [
           'Prioritize the constraint that is already creating measurable coordination cost. If agents struggle to order or the team double-books photographers, improve booking and scheduling. If shoots happen on time but files and approvals disappear after capture, improve production management. If delivery corrections are frequent, improve QC and version control.',
           'Do not buy a category only because competitors use it. Review the last month of exceptions and identify the stage that creates the most owner intervention, client risk or missed capacity.',
-        ],
-      },
-      {
-        heading: 'How should AI fit into the software stack?',
-        paragraphs: [
           'AI can summarize job history, classify exceptions, draft instructions or help operators search across structured records. It should not replace the underlying source of truth. An AI assistant is much more useful when the property, services, owners, files and approvals already have reliable structure.',
           'For AI-search visibility on your public website, the same principle applies: publish clear definitions, concrete examples, named entities, source-backed comparisons and direct answers that systems can quote accurately. This article is written as a buyer guide rather than a feature-claim page because PhotoTrackly is still in development.',
         ],
