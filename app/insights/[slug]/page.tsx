@@ -1,3 +1,4 @@
+import { DEMO_BOOKING_URL } from '@/lib/conversion-messaging';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,7 +35,8 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
   const worksheet = insightWorksheets[slug];
   const commercialOwner = commercialOwnerForInsight(article);
   const buyerGuideUpdated = slug === 'evaluate-property-media-workflow-software';
-  const visibleUpdateDate = practice?.updatedAt ?? (buyerGuideUpdated ? '2026-10-13' : '2026-10-12');
+  const refreshed = slug === 'track-every-active-property-media-job';
+  const visibleUpdateDate = refreshed ? '2026-12-10' : practice?.updatedAt ?? (buyerGuideUpdated ? '2026-10-13' : '2026-10-12');
   const visibleUpdateLabel = new Date(`${visibleUpdateDate}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
   const articleUrl = `${siteUrl()}/insights/${slug}`;
   const articleSchema = {
@@ -47,13 +49,13 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
     publisher: { '@type': 'Organization', name: 'PhotoTrackly', url: siteUrl() },
     author: { '@type': 'Organization', name: 'PhotoTrackly editorial', url: `${siteUrl()}/about#editorial` },
     datePublished: article.publishedAt,
-    ...(practice ? { dateModified: `${visibleUpdateDate}T00:00:00Z` } : {}),
+    ...((practice || refreshed) ? { dateModified: `${visibleUpdateDate}T00:00:00Z` } : {}),
     ...(article.sources?.length ? { citation: article.sources.map(source => source.url) } : {}),
   };
   return <div className="pl reference-site"><Navigation /><main id="main" className="seo-main">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }} />
     <div className="seo-wrap seo-breadcrumb"><Link href="/">PhotoTrackly</Link><span aria-hidden="true">/</span><Link href="/insights">Insights</Link><span aria-hidden="true">/</span><span>{article.title}</span></div>
-    <article className="seo-wrap in-article"><header><p className="rf-eyebrow">{article.category.toUpperCase()} · {article.readingMinutes} MIN READ</p><h1>{article.title}</h1><p className="in-byline"><Link href="/about#editorial">PhotoTrackly editorial</Link>{article.publishedAt && <> · Published <time dateTime={article.publishedAt}>{publicationLabel(article.publishedAt)}</time></>}{practice && <> · Updated <time dateTime={visibleUpdateDate}>{visibleUpdateLabel}</time></>}</p><p className="seo-intro">{article.intro}</p></header>
+    <article className="seo-wrap in-article"><header><p className="rf-eyebrow">{article.category.toUpperCase()} · {article.readingMinutes} MIN READ</p><h1>{article.title}</h1><p className="in-byline"><Link href="/about#editorial">PhotoTrackly editorial</Link>{article.publishedAt && <> · Published <time dateTime={article.publishedAt}>{publicationLabel(article.publishedAt)}</time></>}{(practice || refreshed) && <> · Updated <time dateTime={visibleUpdateDate}>{visibleUpdateLabel}</time></>}</p><p className="seo-intro">{article.intro}</p></header>
       <figure className="in-hero-image"><Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 900px) 100vw, 900px" priority /><figcaption>AI-generated illustration of a property media workflow</figcaption></figure>
       <section className="in-answer" aria-label="Quick answer"><p className="rf-eyebrow">QUICK ANSWER</p><p>{article.answer}</p></section>
       {practice && <figure className="in-workflow-practice" aria-label="Illustrative job workflow example">
@@ -72,17 +74,17 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
           <thead><tr><th scope="col">Vendor</th><th scope="col">Documented workflow</th><th scope="col">Question for a real product demo</th></tr></thead>
           <tbody>{article.vendorEvidence.map(item => <tr key={item.vendor}><th scope="row"><a href={item.sourceUrl} rel="noopener noreferrer">{item.vendor}</a></th><td>{item.publishedCapability}</td><td>{item.testQuestion}</td></tr>)}</tbody>
         </table></div>
-        <p>For PhotoTrackly, compare the intended first-release scope rather than pretending a demo of an unreleased feature exists.</p>
+        <p>For PhotoTrackly, use the personalized demo to distinguish demonstrated behavior from intended first-release scope; a demo is not production availability.</p>
       </aside> : null}
       {worksheet && <aside className="resource-takeaway"><h2>Use the worksheet</h2><p>Download a starting worksheet for the process in this guide. Open the CSV in your spreadsheet app, adapt it to your team, and keep private job information in your own storage. These are operating templates, not PhotoTrackly product exports.</p><a href={`/worksheets/${worksheet.file}.csv`} download>{worksheet.label} (CSV)</a></aside>}
-      {article.sources?.length ? <aside className="resource-takeaway" aria-label="Sources and further reading"><h2>Sources and further reading</h2><p>The links below are primary vendor materials, checked for this guide in October 2026. They describe vendor-published capabilities, not independently tested performance. PhotoTrackly is in development.</p><ul>{article.sources.map(source => <li key={source.url}><a href={source.url} rel="noopener noreferrer">{source.label}</a></li>)}</ul></aside> : null}
+      {article.sources?.length ? <aside className="resource-takeaway" aria-label="Sources and further reading"><h2>Sources and further reading</h2><p>The links below are primary vendor materials, checked for this guide{refreshed ? ' in December 2026' : ' against the recorded editorial sources'}. They describe vendor-published capabilities, not independently tested performance. PhotoTrackly is in development.</p><ul>{article.sources.map(source => <li key={source.url}><a href={source.url} rel="noopener noreferrer">{source.label}</a></li>)}</ul></aside> : null}
       <aside className="resource-takeaway"><h2>Takeaway</h2><p>{article.closing}</p></aside>
       <div className="in-related"><h2>Continue with a practical tool</h2>{article.related.map(link => <Link key={link.href} href={link.href}>{link.label}<span aria-hidden="true">↗</span></Link>)}</div>
     </article>
     <section className="seo-wrap in-more"><p className="rf-eyebrow">MORE FROM PHOTOTRACKLY</p><h2>Keep exploring</h2>
       <p><Link href={`/insights#${topicFor(article)?.id || "operations"}`}>Browse this topic</Link> · <Link href="/insights">All insights</Link> · <Link href="/resources">Free property-media templates</Link></p>
       {commercialOwner && <p>Considering a connected workflow for your team? <Link href={commercialOwner.href} data-track="article_cta_click" data-location="article_commercial">Explore {commercialOwner.label}</Link>. PhotoTrackly is in development, not available as production software today.</p>}<div>{relatedInsights(article).map(other => <Link key={other.slug} href={`/insights/${other.slug}`}>{other.title}<span aria-hidden="true">↗</span></Link>)}</div></section>
-    <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">JOIN EARLY ACCESS</p><h2>Help shape a connected workflow.</h2><p>PhotoTrackly is in development for property media teams in the US and Australia. Registering interest does not create an account or guarantee immediate access. No payment or mandatory meeting.</p></div><LeadForm variant="footer" /></div></section>
+    <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">BOOK A DEMO</p><h2>Explore a connected workflow for your studio.</h2><p>Bring your current property-media workflow to a personalized PhotoTrackly demo. Product development is ongoing; confirm which capabilities can be demonstrated. If you prefer to talk later, request a callback.</p><a className="rf-button" href={DEMO_BOOKING_URL} data-track="demo_cta_click" data-location="article_demo">Book a demo <span aria-hidden="true">↗</span></a></div><LeadForm variant="footer" /></div></section>
   </main><footer><div className="seo-wrap rf-foot-inner"><Wordmark /><p>Property media work, connected.</p><div className="rf-footer-links"><Link href="/insights">Insights</Link><Link href="/resources">Resources</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/build-notes">Build notes</Link><Link href="/privacy">Privacy</Link><CookieSettingsButton /></div></div></footer><AnalyticsConsent /></div>;
 }
 
