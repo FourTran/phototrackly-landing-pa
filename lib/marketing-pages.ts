@@ -54,7 +54,7 @@ export const marketingPages: MarketingPage[] = [
       selectionChecks: [
         { question: "Can one property order retain every promised deliverable?", test: "Walk through a photo, drone and floor-plan job. Verify that the order, due date, current brief and responsible person remain together when someone changes a service.", limit: "A shared job record is not the same as accounting, CRM or automated customer acquisition." },
         { question: "Can an owner see the next accountable person without asking the team?", test: "Ask who is waiting on missing files, who reviews the edit and who can authorize delivery. Check whether the answer is visible at the job level.", limit: "Do not assume automated dispatch, AI approval or integrations without a working demonstration." },
-        { question: "Does the operating workflow fit the studio's existing tools?", test: "List the booking, billing and delivery tools you must keep. Evaluate handoffs and data ownership before replacing any current system.", limit: "PhotoTrackly is still in development; early access is registration of interest, not a ready-to-use platform." },
+        { question: "Does the operating workflow fit the studio's existing tools?", test: "List the booking, billing and delivery tools you must keep. Evaluate handoffs and data ownership before replacing any current system.", limit: "PhotoTrackly is still in development; a personalized demo does not imply a ready-to-use production platform." },
       ],
       plannedFirstRelease: [
       "One shared job record for client, property, services and add-ons",
@@ -69,7 +69,7 @@ export const marketingPages: MarketingPage[] = [
     },
     questions: [
       { question: 'Who is PhotoTrackly for?', answer: 'Growing real estate photography studios and property media companies coordinating several shoots, people, services or production handoffs.' },
-      { question: 'Can I use the software today?', answer: 'PhotoTrackly is in development. Joining early access registers your interest; it does not create an account or guarantee immediate access.' },
+      { question: 'Can I use the software today?', answer: 'PhotoTrackly is in development. You can book a personalized demo or request a callback; neither creates a production account or guarantees immediate access.' },
       { question: 'Does it edit photos or find clients?', answer: 'Those are not the planned first-release focus. PhotoTrackly is designed to coordinate the business workflow around property media jobs.' },
     ],
   },
