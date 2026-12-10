@@ -13,6 +13,7 @@ export const seoCommercialInsights: Insight[] = [
     image: '/images/insights/evaluate-property-media-workflow-software.webp',
     imageAlt: 'Property media team comparing workflow software against a sample production job',
     readingMinutes: 7,
+    publishedAt: '2026-12-09T03:35:18Z',
     sections: [
       {
         heading: 'Start with the reason you are looking beyond Tonomo',
@@ -61,7 +62,6 @@ export const seoCommercialInsights: Insight[] = [
     related: [
       { href: '/insights/evaluate-property-media-workflow-software', label: 'Use the broader real estate photography software buying guide' },
       { href: '/insights/real-estate-photography-software-pricing-models', label: 'Compare software pricing models' },
-      { href: '/real-estate-photography-workflow-software', label: 'Review PhotoTrackly’s planned workflow' },
     ],
   },
   {
@@ -74,6 +74,7 @@ export const seoCommercialInsights: Insight[] = [
     image: '/images/insights/why-property-media-workflows-fragment.webp',
     imageAlt: 'Property media team reviewing a job-based workflow and operating costs',
     readingMinutes: 6,
+    publishedAt: '2026-12-09T03:35:18Z',
     sections: [
       {
         heading: 'Understand three common pricing structures',
@@ -115,7 +116,6 @@ export const seoCommercialInsights: Insight[] = [
     related: [
       { href: '/insights/tonomo-alternatives-real-estate-photography', label: 'Compare property media software alternatives' },
       { href: '/insights/evaluate-property-media-workflow-software', label: 'Use the common job-based evaluation checklist' },
-      { href: '/real-estate-photography-business-software', label: 'Explore PhotoTrackly’s planned business workspace' },
     ],
   },
   {
@@ -128,6 +128,7 @@ export const seoCommercialInsights: Insight[] = [
     image: '/images/insights/property-media-operations-dashboard.webp',
     imageAlt: 'Coordinator reviewing photographers, editing work and deadlines on a property-media job board',
     readingMinutes: 7,
+    publishedAt: '2026-12-09T03:35:18Z',
     sections: [
       {
         heading: 'Separate booking status from job completion',
@@ -169,7 +170,6 @@ export const seoCommercialInsights: Insight[] = [
     related: [
       { href: '/insights/schedule-multiple-property-photographers', label: 'Schedule several property photographers' },
       { href: '/insights/property-media-job-triage', label: 'Run a property job board triage' },
-      { href: '/real-estate-media-production-management', label: 'Explore the planned production workflow' },
     ],
   },
 ];
