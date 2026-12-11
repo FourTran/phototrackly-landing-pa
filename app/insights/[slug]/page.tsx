@@ -44,7 +44,7 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
     '@type': 'Article',
     headline: article.title,
     description: article.description,
-    image: `${siteUrl()}${article.image}`,
+    image: new URL(article.image, siteUrl()).href,
     mainEntityOfPage: articleUrl,
     publisher: { '@type': 'Organization', name: 'PhotoTrackly', url: siteUrl() },
     author: { '@type': 'Organization', name: 'PhotoTrackly editorial', url: `${siteUrl()}/about#editorial` },
