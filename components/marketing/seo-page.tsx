@@ -5,7 +5,7 @@ import LeadForm from '@/components/prelaunch/lead-form';
 import { Wordmark } from '@/components/prelaunch/primitives';
 import type { MarketingPage } from '@/lib/marketing-pages';
 import { commercialBreadcrumbSchema } from '@/lib/commercial-breadcrumbs';
-import { buyerSignupCopy } from '@/lib/conversion-messaging';
+import { DEMO_BOOKING_URL, buyerSignupCopy } from '@/lib/conversion-messaging';
 import './prelaunch.css';
 import './seo-page.css';
 
@@ -33,7 +33,7 @@ export default function SeoPage({ page }: { page: MarketingPage }) {
   return <div className="pl reference-site"><Navigation /><main id="main" className="seo-main">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(commercialBreadcrumbSchema(page)).replace(/</g, '\\u003c') }} />
     <div className="seo-wrap seo-breadcrumb"><Link href="/">PhotoTrackly</Link><span aria-hidden="true">/</span><span>{page.title}</span></div>
-    <section className="seo-wrap seo-hero"><div><p className="rf-eyebrow">{page.eyebrow}</p><h1>{page.heading}</h1><p className="seo-intro">{page.introduction}</p><a className="rf-button" href="#early-access" data-track="cta_click" data-location={page.slug}>Join early access <span aria-hidden="true">↗</span></a><p className="seo-status">In development · No payment or mandatory meeting</p></div><figure><Image src={page.image} alt={page.imageAlt} fill sizes="(max-width: 900px) 100vw, 45vw" /><figcaption>Illustrative property media imagery</figcaption></figure></section>
+    <section className="seo-wrap seo-hero"><div><p className="rf-eyebrow">{page.eyebrow}</p><h1>{page.heading}</h1><p className="seo-intro">{page.introduction}</p><a className="rf-button" href={DEMO_BOOKING_URL} data-track="demo_cta_click" data-location={page.slug}>Book a demo <span aria-hidden="true">↗</span></a> <a href="#early-access">Request a callback</a><p className="seo-status">Personalized demo available · Product in development</p></div><figure><Image src={page.image} alt={page.imageAlt} fill sizes="(max-width: 900px) 100vw, 45vw" /><figcaption>Illustrative property media imagery</figcaption></figure></section>
     <section className="seo-wrap seo-buyer-answer" aria-labelledby="buyer-answer-heading">
       <p className="rf-eyebrow">THE SHORT ANSWER</p>
       <h2 id="buyer-answer-heading">What should this software help your studio do?</h2>
@@ -67,7 +67,7 @@ export default function SeoPage({ page }: { page: MarketingPage }) {
         <div><h3>Planned workflow scope</h3><ul>{page.buyerGuide.plannedFirstRelease.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
         <div><h3>Not currently promised</h3><ul>{page.buyerGuide.notPromised.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
       </div>
-      <p>PhotoTrackly is in development. Early-access registration records interest; it does not create an account, provide immediate access or guarantee a launch date.</p>
+      <p>PhotoTrackly is in development. A personalized demo is available; it does not guarantee production access or a launch date.</p>
     </section>
     <section className="seo-wrap seo-related"><div><p className="rf-eyebrow">EXPLORE THE WORKFLOW</p><h2>See how the pieces fit together.</h2></div><div>{[
       ['real-estate-photography-business-software', 'Business software'],
@@ -76,7 +76,7 @@ export default function SeoPage({ page }: { page: MarketingPage }) {
       ['real-estate-media-production-management', 'Production management'],
     ].filter(([slug]) => slug !== page.slug).map(([slug, label]) => <Link key={slug} href={`/${slug}`}>{label}<span aria-hidden="true">↗</span></Link>)}</div></section>
     <section className="seo-wrap seo-related"><div><p className="rf-eyebrow">PRACTICAL NEXT STEPS</p><h2>Use the workflow with your team.</h2></div><div><Link href="/resources">Browse practical resources<span aria-hidden="true">↗</span></Link><Link href="/insights">Read operations insights<span aria-hidden="true">↗</span></Link><Link href={operationalGuideByPage[page.slug].href}>{operationalGuideByPage[page.slug].label}<span aria-hidden="true">↗</span></Link>{page.slug === 'real-estate-photography-workflow-software' && <><Link href="/insights/overnight-real-estate-photo-editing-workflow">Plan overnight editing handoffs<span aria-hidden="true">↗</span></Link><Link href="/insights/property-media-operations-dashboard">Design a dashboard for job ownership and production status<span aria-hidden="true">↗</span></Link></>}<Link href="/resources/photographer-handoff-template">Use the photographer handoff template<span aria-hidden="true">↗</span></Link><Link href="/contact">Share workflow feedback<span aria-hidden="true">↗</span></Link></div></section>
-    <section className="seo-wrap seo-questions"><p className="rf-eyebrow">CLEAR ANSWERS</p><h2>Before you join early access</h2>{page.questions.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
-    <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">JOIN EARLY ACCESS</p><h2>{signup.heading}</h2><p>{signup.introduction}</p><p className="seo-signup-context">{signup.contextPrompt}</p><p>PhotoTrackly is in development for studios in the United States and Australia. Registration records interest, not a working account or guaranteed invitation. No payment or mandatory meeting is required.</p></div><LeadForm variant="footer" /></div></section>
+    <section className="seo-wrap seo-questions"><p className="rf-eyebrow">CLEAR ANSWERS</p><h2>Before you book a demo</h2>{page.questions.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
+    <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">BOOK A DEMO</p><h2>{signup.heading}</h2><p>{signup.introduction}</p><p className="seo-signup-context">{signup.contextPrompt}</p><p>PhotoTrackly is in development for studios in the United States and Australia. A demo is not production access. If you would prefer to talk later, use the callback form.</p><a className="rf-button" href={DEMO_BOOKING_URL} data-track="demo_cta_click" data-location="commercial_footer">Book a demo <span aria-hidden="true">↗</span></a></div><LeadForm variant="footer" /></div></section>
   </main><footer><div className="seo-wrap rf-foot-inner"><Wordmark /><p>Property media work, connected.</p><div className="rf-footer-links"><Link href="/build-notes">Build notes</Link><Link href="/privacy">Privacy</Link><Link href="/">Home</Link></div></div></footer></div>;
 }

@@ -38,6 +38,7 @@ export function isInternalQaSession(): boolean {
 
 
 type EventName =
+  | 'demo_cta_click'
   | 'cta_click'
   | 'early_access_cta_click'
   | 'article_cta_click'
