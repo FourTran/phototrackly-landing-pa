@@ -1,3 +1,4 @@
+import { openJobCutoverDraft } from './insights-open-job-cutover-draft';
 import { dayOneInsights } from './insights-day-one';
 import { dayTwoInsights } from './insights-day-two';
 import { dayThreeInsights } from './insights-day-three';
@@ -1598,7 +1599,8 @@ export const insights: Insight[] = [
   ...published(daySixInsights, '2026-10-06T02:10:20Z'),
   ...published(daySevenInsights, '2026-10-07T02:00:00Z'),
   ...published(commercialGrowthInsights, '2026-11-11T09:10:00Z'),
-  ...seoCommercialInsights, // Publication date assigned only when approved and published.
+  ...seoCommercialInsights,
+  ...published([openJobCutoverDraft], '2026-12-11T14:15:00Z'),
 ];
 export const insightSlugs = insights.map(article => article.slug);
 export function getInsight(slug: string) { return insights.find(article => article.slug === slug); }
