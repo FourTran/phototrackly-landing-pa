@@ -50,6 +50,14 @@ const assets=[
     "url": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/shared-camera-drone-equipment-scheduling-v1.webp",
     "size": 167694,
     "sha": "80b3a1bf8c9ebbbfee087e8fa7a3fa90d194e7562739b82bbb032263699ff565"
+  },
+  {
+    "slug": "overdue-property-media-job-escalation",
+    "drive": "1LZlCYow4mNLnM0MgV5vxkqKU5v031AD2",
+    "key": "insights/overdue-property-media-job-escalation-v1.webp",
+    "url": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/overdue-property-media-job-escalation-v1.webp",
+    "size": 144518,
+    "sha": "674b0c55b2590284fad7e2f922e3bfebb47ebb3e2dc8cb94b3931b8de55cc7c4"
   }
 ];
 const hash=b=>createHash('sha256').update(b).digest('hex');
