@@ -10,8 +10,8 @@ export const seoCommercialInsights: Insight[] = [
     description: 'Compare Tonomo alternatives for real estate photography teams using booking, assignments, editing, client delivery and pricing evaluation questions.',
     answer: 'To compare Tonomo alternatives, identify your biggest workflow problem, then run the same fictional property order through Tonomo and shortlisted systems such as Aryeo, HDPhotoHub and Spiro. Record what each vendor documents, what you personally tested, what costs extra, and what still requires manual coordination.',
     intro: 'A studio does not need a longer list of software logos. It needs to know whether a replacement can handle the work its real team performs between booking and final delivery. This guide offers evaluation questions rather than an unverified winner.',
-    image: '/images/insights/evaluate-property-media-workflow-software.webp',
-    imageAlt: 'Property media team comparing workflow software against a sample production job',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/tonomo-alternatives-real-estate-photography-v2.webp',
+    imageAlt: 'Two studio operators reviewing a workflow checklist beside a laptop and camera',
     readingMinutes: 7,
     publishedAt: '2026-12-09T03:35:18Z',
     sections: [
