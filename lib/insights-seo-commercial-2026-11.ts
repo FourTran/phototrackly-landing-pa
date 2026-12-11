@@ -71,8 +71,8 @@ export const seoCommercialInsights: Insight[] = [
     description: 'Compare per-job and monthly real estate photography software pricing with illustrative break-even calculations and questions about hidden costs.',
     answer: 'Compare total monthly cost at your realistic order volume. Per-job fees may fit unpredictable demand; subscription plans may cost less at steady higher volume. The break-even job count is the subscription cost divided by the per-job charge, adjusted for seats, limits, extra services and transaction fees.',
     intro: 'A pricing page rarely tells you the full cost of coordinating photographers, editors, media delivery and customer communications. Compare the cost of the whole operating workflow before deciding.',
-    image: '/images/insights/why-property-media-workflows-fragment.webp',
-    imageAlt: 'Property media team reviewing a job-based workflow and operating costs',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-software-pricing-models-v1.webp',
+    imageAlt: 'Illustration of a balance scale comparing per-job invoices with a subscription calendar',
     readingMinutes: 6,
     publishedAt: '2026-12-09T03:35:18Z',
     sections: [
@@ -125,8 +125,8 @@ export const seoCommercialInsights: Insight[] = [
     description: 'Coordinate property photographers, editors and job deadlines with explicit ownership, source-file handoffs, QC and delivery-ready decisions.',
     answer: 'Keep one record for each property job, but track each ordered deliverable separately. Every transition from booking to photographer, editor, reviewer and delivery needs a named next owner, the current instructions, a due time and proof that the handoff is complete.',
     intro: 'When several photographers and editors are working on property orders at once, jobs do not usually disappear—they lose ownership or context between calendars, chats and folders. A repeatable handoff method helps the coordinator see what is genuinely blocked.',
-    image: '/images/insights/property-media-operations-dashboard.webp',
-    imageAlt: 'Coordinator reviewing photographers, editing work and deadlines on a property-media job board',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/manage-real-estate-photographers-editors-jobs-v1.webp',
+    imageAlt: 'Illustration of a studio coordinator connecting photographers and editors through a job board',
     readingMinutes: 7,
     publishedAt: '2026-12-09T03:35:18Z',
     sections: [
