@@ -1,3 +1,4 @@
+import { DEMO_BOOKING_URL } from '@/lib/conversion-messaging';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -69,7 +70,7 @@ export default function InsightsPage() {
       {insightTopics.map(topic => <section key={topic.id} id={topic.id}><h2>{topic.title}</h2><div className="in-grid">{insights.filter(article => topicFor(article)?.id === topic.id).map(article => <article key={article.slug} className="in-card"><Link className="in-card-image" href={`/insights/${article.slug}`} aria-label={`Read ${article.title}`}><Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 700px) 100vw, 50vw" /></Link><div className="in-card-copy"><p className="in-meta">{article.category} · {article.readingMinutes} min read</p><h2><Link href={`/insights/${article.slug}`}>{article.title}</Link></h2><p>{article.description}</p><Link className="in-read" href={`/insights/${article.slug}`}>Read article <span aria-hidden="true">↗</span></Link></div></article>)}</div></section>)}
       <p className="in-resource-link">Need something to use today? <Link href="/resources">Browse the checklists and templates</Link>.</p>
     </section>
-    <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">JOIN EARLY ACCESS</p><h2>Help shape PhotoTrackly.</h2><p>We’re building a connected workspace for real estate photography and property media teams in the US and Australia. Registration is free and does not create an account or guarantee immediate access.</p></div><LeadForm variant="footer" /></div></section>
+    <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">BOOK A DEMO</p><h2>Explore a connected workflow for your studio.</h2><p>Bring your current property-media workflow to a personalized PhotoTrackly demo. Product development is ongoing; confirm which capabilities can be demonstrated. If you prefer to talk later, request a callback.</p><a className="rf-button" href={DEMO_BOOKING_URL} data-track="demo_cta_click" data-location="insights_hub_demo">Book a demo <span aria-hidden="true">↗</span></a></div><LeadForm variant="footer" /></div></section>
   </main><footer><div className="seo-wrap rf-foot-inner"><Wordmark /><p>Property media work, connected.</p><div className="rf-footer-links"><Link href="/resources">Resources</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/build-notes">Build notes</Link><Link href="/privacy">Privacy</Link><CookieSettingsButton /></div></div></footer><AnalyticsConsent /></div>;
 }
 
