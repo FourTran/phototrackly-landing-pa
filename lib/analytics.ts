@@ -1,4 +1,43 @@
 export const GA_MEASUREMENT_ID = 'G-GJQ82ZDWL2';
+export const ANALYTICS_CONSENT_KEY = 'phototrackly.analytics-consent.v1';
+export const ANALYTICS_CONSENT_CHANGED = 'phototrackly:analytics-consent-changed';
+export type AnalyticsChoice = 'accepted' | 'declined' | 'unset';
+
+export function parseAnalyticsChoice(value: unknown): AnalyticsChoice {
+  return value === 'accepted' || value === 'declined' ? value : 'unset';
+}
+export function readAnalyticsChoice(): AnalyticsChoice {
+  try { return parseAnalyticsChoice(window.localStorage.getItem(ANALYTICS_CONSENT_KEY)); }
+  catch { return 'unset'; }
+}
+export function hasAnalyticsConsent(): boolean {
+  return readAnalyticsChoice() === 'accepted';
+}
+export function subscribeAnalyticsChoice(onChange: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === ANALYTICS_CONSENT_KEY || event.key === null) {
+      applyGoogleAnalyticsDisabled();
+      onChange();
+    }
+  };
+  window.addEventListener('storage', onStorage);
+  window.addEventListener(ANALYTICS_CONSENT_CHANGED, onChange);
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener(ANALYTICS_CONSENT_CHANGED, onChange);
+  };
+}
+export function applyGoogleAnalyticsDisabled(): void {
+  try { (window as Window & { 'ga-disable-G-GJQ82ZDWL2'?: boolean })['ga-disable-G-GJQ82ZDWL2'] = !hasAnalyticsConsent(); }
+  catch { /* Fail closed: no script load without consent. */ }
+}
+export function saveAnalyticsChoice(choice: Exclude<AnalyticsChoice, 'unset'>): void {
+  try { window.localStorage.setItem(ANALYTICS_CONSENT_KEY, choice); }
+  catch { /* Without a stored acceptance, analytics remains disabled. */ }
+  applyGoogleAnalyticsDisabled();
+  window.dispatchEvent(new Event(ANALYTICS_CONSENT_CHANGED));
+}
+
 const QA_SESSION_KEY = 'phototrackly.internal-analytics-qa.v1';
 
 /** Never send local development, preview or unrecognized hostnames to production GA4. */
@@ -53,7 +92,7 @@ type EventName =
 declare global { interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; } }
 export function track(event: EventName, params: { location?: string; stage?: string; category?: string; question?: string } = {}) {
   try {
-    if (!isProductionAnalyticsHost(window.location.hostname) || !isPublicMarketingPath(window.location.pathname)
+    if (!hasAnalyticsConsent() || !isProductionAnalyticsHost(window.location.hostname) || !isPublicMarketingPath(window.location.pathname)
       || isInternalQaSession()) return;
     // Never pass form values, email, company, names, URLs, or free text to analytics.
     window.gtag?.('event', event, params);
