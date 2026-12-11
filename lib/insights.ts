@@ -670,8 +670,8 @@ const originalInsights: Insight[] = [
     "description": "A practical cancellation and no-show workflow for property-media studios: release capacity, coordinate editors, document fee decisions and safely fill open shoot slots.",
     "answer": "Record the cancellation against the original property job, confirm which services are no longer required, release only the affected field and editing capacity, review any agreed charges separately, and offer the vacant slot to a suitable client only after checking travel, access and production readiness.",
     "intro": "A client cancels a 1 pm property shoot at 11 am. Your photographer has already reserved the afternoon, an outsourced editor expects another batch tonight, and a different agent is waiting for an appointment. Removing the calendar event does not resolve the lost capacity or the promises attached to that job. A growing studio needs a cancellation workflow that closes the old commitments and makes the available time useful again.",
-    "image": "/images/insights/multi-service-shoot-scheduling.webp",
-    "imageAlt": "Photography equipment prepared for a property media appointment",
+    "image": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-cancellation-recovery-v1.webp",
+    "imageAlt": "Studio photographer reviewing a changed appointment calendar and laptop",
     "readingMinutes": 5,
     "publishedAt": "2026-12-02T13:45:57Z",
     "sections": [
@@ -776,8 +776,8 @@ const originalInsights: Insight[] = [
     "description": "Create a weather decision workflow for real estate photography teams that protects safe capture, photographer capacity, editing queues and client deadlines.",
     "answer": "Review weather-dependent services before dispatch, let the responsible capture professional make the safety decision, confirm any revised scope and delivery dates with the client, and track incomplete exterior or aerial work separately within the original property job until it is approved and delivered.",
     "intro": "Your photographer can safely capture the interior at 10 am, but the drone pilot cannot fly. The agent still expects a complete listing package tomorrow, the editor is expecting files tonight, and the calendar shows the appointment as finished. A weather delay becomes an operations problem when the team loses track of which services are still owed.",
-    "image": "/images/insights/multi-service-shoot-scheduling.webp",
-    "imageAlt": "Photography equipment prepared for a property media appointment",
+    "image": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-weather-rescheduling-v1.webp",
+    "imageAlt": "Photographer checking a revised calendar beside a rain-covered window",
     "readingMinutes": 5,
     "publishedAt": "2026-12-01T13:23:00Z",
     "sections": [
@@ -883,8 +883,8 @@ const originalInsights: Insight[] = [
     "description": "Build a rush delivery approval process for property-media studios that protects editor capacity, quality review and existing client commitments.",
     "answer": "Offer rush delivery only after confirming the exact deliverables, file arrival cutoff, reserved editing and review capacity, and existing deadlines. Quote the revised scope and fee before committing, then track the rush job through the same production checks as standard work.",
     "intro": "An agent wants listing photos tonight, but your editors already have tomorrow morning’s deliveries lined up. Saying yes without checking the entire production queue can turn one urgent order into several late ones. For a growing real estate photography studio, rush delivery is a capacity decision, not just an extra item on a price list.",
-    "image": "/images/insights/multi-service-shoot-scheduling.webp",
-    "imageAlt": "Camera and property-media equipment prepared for a scheduled shoot",
+    "image": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-rush-delivery-v1.webp",
+    "imageAlt": "Photo editor reviewing a property image and upload progress at a workstation",
     "readingMinutes": 5,
     "publishedAt": "2026-11-30T14:07:00Z",
     "sections": [
@@ -986,8 +986,8 @@ const originalInsights: Insight[] = [
     "description": "Use a pre-shoot access readiness check to prevent wasted photographer trips, protect appointment capacity and coordinate property-media delivery.",
     "answer": "Separate a booked appointment from a shoot that is ready to dispatch. Confirm authorized access, property readiness, the assigned photographer and a fallback contact before departure; escalate missing confirmations to a coordinator.",
     "intro": "Your photographer has a full afternoon of appointments. The first property is booked, but the person responsible for opening it is unavailable. While the photographer waits, the next appointment and the editor's expected file arrival move out of sync. For studios managing several photographers, a calendar reservation alone is not evidence that a property is ready to shoot.",
-    "image": "/images/insights/complete-property-shoot-job-instructions.webp",
-    "imageAlt": "A property photographer reviewing job instructions before a scheduled shoot",
+    "image": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-property-access-readiness-v1.webp",
+    "imageAlt": "Photographer checking a phone and property instructions beside a front door",
     "readingMinutes": 5,
     "publishedAt": "2026-11-29T13:35:00Z",
     "sections": [
@@ -1095,8 +1095,8 @@ const originalInsights: Insight[] = [
     "description": "Handle client-requested add-ons after booking without losing track of photographer capacity, editing requirements, approvals or delivery deadlines.",
     "answer": "Record the requested change against the original property job, assess its effect on capture, editing, price and delivery, obtain client confirmation, and assign the revised work to named owners before marking it ready.",
     "intro": "The agent booked photos and a floor plan yesterday. This morning they ask for a drone video, while the photographer already has another appointment after the shoot. A coordinator who simply replies yes may leave the crew with an impossible schedule, an editor without instructions and the client expecting a deliverable nobody owns. Growing property-media studios need a repeatable way to accept changes without losing control of the original order.",
-    "image": "/images/insights/multi-service-shoot-scheduling.webp",
-    "imageAlt": "Photographer preparing cameras, drone equipment and floor-plan tools for a property shoot",
+    "image": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/manage-real-estate-photography-order-changes-v1.webp",
+    "imageAlt": "Photographer and client discussing a tablet alongside property photo proofs",
     "readingMinutes": 5,
     "publishedAt": "2026-11-28T13:37:00Z",
     "sections": [
@@ -1205,8 +1205,8 @@ const originalInsights: Insight[] = [
     "description": "Track photographer time, outsourced editing, travel and rework to understand job profitability and improve property-media operations.",
     "answer": "Compare net job revenue with direct production costs and a consistent overhead allocation. Track actual hours and rework by property job, then review the difference between estimated and actual cost before changing prices or staffing.",
     "intro": "A full calendar can hide a losing service package. When a photographer returns late, an editor needs another revision and the owner spends an hour finding missing files, the invoice stays the same while the work expands. For a growing US or Australian property-media studio, understanding where that extra work happens is essential to deciding which jobs to accept and how to staff them.",
-    "image": "/images/insights/property-media-job-triage.webp",
-    "imageAlt": "Studio coordinator reviewing property media contact sheets beside a task board",
+    "image": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-job-profitability-v1.webp",
+    "imageAlt": "Studio owner reviewing cost figures on a laptop beside a calculator",
     "readingMinutes": 5,
     "sections": [
       {
