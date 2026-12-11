@@ -1,3 +1,4 @@
+import { DEMO_BOOKING_URL } from '@/lib/conversion-messaging';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navigation from '@/components/prelaunch/navigation';
@@ -49,6 +50,6 @@ export default function ResourcesPage() {
         <p>Already working with a real process? <Link href="/contact">Share a specific workflow question or correction</Link> without including confidential client or property data.</p>
       </section>
       <div className="resource-grid">{resources.map((item, index) => <article key={item.slug}><span>0{index + 1} / GUIDE</span><h2><Link href={`/resources/${item.slug}`}>{item.title}</Link></h2><p>{item.description}</p><Link href={`/resources/${item.slug}`}>Read guide <span aria-hidden="true">↗</span></Link></article>)}</div><p className="in-resource-link">Want the reasoning behind the workflow? <Link href="/insights">Read the operations insights</Link>.</p></section>
-    <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">JOIN EARLY ACCESS</p><h2>A future home for the whole job.</h2><p>We’re building PhotoTrackly for growing property media teams in the US and Australia. Join early access to tell us which handoff is hardest to manage. No payment or mandatory meeting.</p></div><LeadForm variant="footer" /></div></section>
+    <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">BOOK A DEMO</p><h2>Explore a connected workflow for your studio.</h2><p>Bring a current workflow or a sample job to a personalized PhotoTrackly demo. Product development is ongoing; confirm which capabilities can be demonstrated. Prefer to talk later? Request a callback.</p><a className="rf-button" href={DEMO_BOOKING_URL} data-track="demo_cta_click" data-location="resources_hub_demo">Book a demo <span aria-hidden="true">↗</span></a></div><LeadForm variant="footer" /></div></section>
   </main><footer><div className="seo-wrap rf-foot-inner"><Wordmark /><p>Property media work, connected.</p><div className="rf-footer-links"><Link href="/insights">Insights</Link><Link href="/contact">Contact</Link><Link href="/build-notes">Build notes</Link><Link href="/privacy">Privacy</Link><CookieSettingsButton /><Link href="/">Home</Link></div></div></footer><AnalyticsConsent /></div>;
 }

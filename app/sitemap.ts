@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${origin}/resources/${slug}`,
       lastModified: resourceSharingUpdated,
     })),
-    { url: `${origin}/insights`, lastModified: contentHubsUpdated },
+    { url: `${origin}/insights`, lastModified: new Date(Math.max(contentHubsUpdated.getTime(), ...insights.map(article => article.publishedAt ? Date.parse(article.publishedAt) : 0).filter(Number.isFinite))) },
     ...insights.map(article => ({
       url: `${origin}/insights/${article.slug}`,
       lastModified: new Date(Math.max(

@@ -17,6 +17,19 @@ import '@/components/marketing/insights.css';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return insightSlugs.map(slug => ({ slug })); }
+function modifiedDateFor(article: NonNullable<ReturnType<typeof getInsight>>): string | undefined {
+  const practice = workflowExamples[article.slug];
+  const recorded = [
+    practice?.updatedAt,
+    article.slug === 'evaluate-property-media-workflow-software' ? '2026-10-13' : undefined,
+    article.slug === 'track-every-active-property-media-job' ? '2026-12-10' : undefined,
+  ].filter((value): value is string => !!value);
+  const published = article.publishedAt ? Date.parse(article.publishedAt) : NaN;
+  if (!Number.isFinite(published)) return undefined;
+  const dates = recorded.map(value => Date.parse(value)).filter(value => Number.isFinite(value) && value >= published);
+  return dates.length ? new Date(Math.max(...dates)).toISOString() : undefined;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const article = getInsight(slug);
   if (!article) return {};
@@ -25,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: article.description,
     alternates: { canonical: `/insights/${slug}` },
     authors: [{ name: 'PhotoTrackly editorial', url: '/about#editorial' }],
-    openGraph: { type: 'article', publishedTime: article.publishedAt, title: article.title, description: article.description, url: `/insights/${slug}`, images: [{ url: article.image, alt: article.imageAlt }] },
+    openGraph: { type: 'article', publishedTime: article.publishedAt, modifiedTime: modifiedDateFor(article), title: article.title, description: article.description, url: `/insights/${slug}`, images: [{ url: article.image, alt: article.imageAlt }] },
     twitter: { card: 'summary_large_image', title: article.title, description: article.description, images: [article.image] },
   };
 }
@@ -34,10 +47,9 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
   const practice = workflowExamples[slug];
   const worksheet = insightWorksheets[slug];
   const commercialOwner = commercialOwnerForInsight(article);
-  const buyerGuideUpdated = slug === 'evaluate-property-media-workflow-software';
   const refreshed = slug === 'track-every-active-property-media-job';
-  const visibleUpdateDate = refreshed ? '2026-12-10' : practice?.updatedAt ?? (buyerGuideUpdated ? '2026-10-13' : '2026-10-12');
-  const visibleUpdateLabel = new Date(`${visibleUpdateDate}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+  const visibleUpdateDate = modifiedDateFor(article);
+  const visibleUpdateLabel = visibleUpdateDate ? publicationLabel(visibleUpdateDate) : undefined;
   const articleUrl = `${siteUrl()}/insights/${slug}`;
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -49,13 +61,13 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
     publisher: { '@type': 'Organization', name: 'PhotoTrackly', url: siteUrl() },
     author: { '@type': 'Organization', name: 'PhotoTrackly editorial', url: `${siteUrl()}/about#editorial` },
     datePublished: article.publishedAt,
-    ...((practice || refreshed) ? { dateModified: `${visibleUpdateDate}T00:00:00Z` } : {}),
+    ...(visibleUpdateDate ? { dateModified: visibleUpdateDate } : {}),
     ...(article.sources?.length ? { citation: article.sources.map(source => source.url) } : {}),
   };
   return <div className="pl reference-site"><Navigation /><main id="main" className="seo-main">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }} />
     <div className="seo-wrap seo-breadcrumb"><Link href="/">PhotoTrackly</Link><span aria-hidden="true">/</span><Link href="/insights">Insights</Link><span aria-hidden="true">/</span><span>{article.title}</span></div>
-    <article className="seo-wrap in-article"><header><p className="rf-eyebrow">{article.category.toUpperCase()} · {article.readingMinutes} MIN READ</p><h1>{article.title}</h1><p className="in-byline"><Link href="/about#editorial">PhotoTrackly editorial</Link>{article.publishedAt && <> · Published <time dateTime={article.publishedAt}>{publicationLabel(article.publishedAt)}</time></>}{(practice || refreshed) && <> · Updated <time dateTime={visibleUpdateDate}>{visibleUpdateLabel}</time></>}</p><p className="seo-intro">{article.intro}</p></header>
+    <article className="seo-wrap in-article"><header><p className="rf-eyebrow">{article.category.toUpperCase()} · {article.readingMinutes} MIN READ</p><h1>{article.title}</h1><p className="in-byline"><Link href="/about#editorial">PhotoTrackly editorial</Link>{article.publishedAt && <> · Published <time dateTime={article.publishedAt}>{publicationLabel(article.publishedAt)}</time></>}{visibleUpdateDate && <> · Updated <time dateTime={visibleUpdateDate}>{visibleUpdateLabel}</time></>}</p><p className="seo-intro">{article.intro}</p></header>
       <figure className="in-hero-image"><Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 900px) 100vw, 900px" priority /><figcaption>AI-generated illustration of a property media workflow</figcaption></figure>
       <section className="in-answer" aria-label="Quick answer"><p className="rf-eyebrow">QUICK ANSWER</p><p>{article.answer}</p></section>
       {practice && <figure className="in-workflow-practice" aria-label="Illustrative job workflow example">
