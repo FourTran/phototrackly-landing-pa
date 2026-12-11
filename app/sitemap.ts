@@ -10,7 +10,7 @@ import { workflowExamples } from '@/lib/workflow-examples';
 // Milestone 4 expanded the existing vendor-evaluation guide with researched changes on October 13.
 // The two navigation hubs gained new task-focused guidance on October 12.
 // Resource guides gained new, visible source and sharing guidance on October 13. Earlier article dates are retained.
-const homepageAndCommercialContentUpdated = new Date('2026-10-13T00:00:00Z');
+const homepageAndCommercialContentUpdated = new Date('2026-12-11T05:40:23Z'); // Verified demo CTA release, PR #88.
 const articleNavigationUpdated = new Date('2026-10-07T19:39:45Z');
 const buyingGuideUpdated = new Date('2026-10-13T00:00:00Z');
 const resourceSchemaUpdated = new Date('2026-10-08T07:41:41Z');
@@ -27,8 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}/`, lastModified: homepageAndCommercialContentUpdated },
     { url: `${origin}/about`, lastModified: new Date('2026-10-13T00:00:00Z') },
     { url: `${origin}/build-notes`, lastModified: new Date('2026-10-12T00:00:00Z') },
-    { url: `${origin}/contact`, lastModified: new Date('2026-10-13T00:00:00Z') },
-    { url: `${origin}/privacy` },
+    { url: `${origin}/contact`, lastModified: homepageAndCommercialContentUpdated },
+    { url: `${origin}/privacy`, lastModified: new Date('2026-12-11T00:00:00Z') },
     ...marketingPageSlugs.map(slug => ({
       url: `${origin}/${slug}`,
       lastModified: homepageAndCommercialContentUpdated,

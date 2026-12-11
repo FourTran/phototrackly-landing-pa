@@ -5,6 +5,7 @@ import { DM_Sans, Manrope, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/g
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import GoogleAnalytics from '@/components/prelaunch/google-analytics';
+import { GlobalAnalyticsConsent } from '@/components/prelaunch/analytics-consent';
 import '@/components/marketing/prelaunch.css';
 import { siteUrl } from '@/lib/site';
 import './globals.css';
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
   title: { default: 'PhotoTrackly — One tool for the whole property media job.', template: '%s | PhotoTrackly' },
-  description: 'One planned workspace for property media orders, scheduling, assignments, files, editing, review, and delivery. Built for US and Australian teams. Join free early access.',
+  description: 'One planned workspace for property media orders, scheduling, assignments, files, editing, review, and delivery. For US and Australian teams. Book a personalized demo or request a callback.',
   openGraph: { type: 'website', siteName: 'PhotoTrackly', title: 'One tool for the whole property media job.', description: 'Fewer lost details. Clearer handoffs. One planned workspace for real estate photography and property media teams.' },
   twitter: { card: 'summary_large_image', title: 'PhotoTrackly — One tool for the whole property media job.' },
 };
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <Analytics />
         <SpeedInsights />
+        <GlobalAnalyticsConsent />
         <GoogleAnalytics />
       </body>
     </html>
