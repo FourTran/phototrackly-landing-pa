@@ -10,9 +10,10 @@ export const seoCommercialInsights: Insight[] = [
     description: 'Compare Tonomo alternatives for real estate photography teams using booking, assignments, editing, client delivery and pricing evaluation questions.',
     answer: 'To compare Tonomo alternatives, identify your biggest workflow problem, then run the same fictional property order through Tonomo and shortlisted systems such as Aryeo, HDPhotoHub and Spiro. Record what each vendor documents, what you personally tested, what costs extra, and what still requires manual coordination.',
     intro: 'A studio does not need a longer list of software logos. It needs to know whether a replacement can handle the work its real team performs between booking and final delivery. This guide offers evaluation questions rather than an unverified winner.',
-    image: '/images/insights/evaluate-property-media-workflow-software.webp',
-    imageAlt: 'Property media team comparing workflow software against a sample production job',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/tonomo-alternatives-real-estate-photography-v2.webp',
+    imageAlt: 'Two studio operators reviewing a workflow checklist beside a laptop and camera',
     readingMinutes: 7,
+    publishedAt: '2026-12-09T03:35:18Z',
     sections: [
       {
         heading: 'Start with the reason you are looking beyond Tonomo',
@@ -61,7 +62,6 @@ export const seoCommercialInsights: Insight[] = [
     related: [
       { href: '/insights/evaluate-property-media-workflow-software', label: 'Use the broader real estate photography software buying guide' },
       { href: '/insights/real-estate-photography-software-pricing-models', label: 'Compare software pricing models' },
-      { href: '/real-estate-photography-workflow-software', label: 'Review PhotoTrackly’s planned workflow' },
     ],
   },
   {
@@ -71,9 +71,10 @@ export const seoCommercialInsights: Insight[] = [
     description: 'Compare per-job and monthly real estate photography software pricing with illustrative break-even calculations and questions about hidden costs.',
     answer: 'Compare total monthly cost at your realistic order volume. Per-job fees may fit unpredictable demand; subscription plans may cost less at steady higher volume. The break-even job count is the subscription cost divided by the per-job charge, adjusted for seats, limits, extra services and transaction fees.',
     intro: 'A pricing page rarely tells you the full cost of coordinating photographers, editors, media delivery and customer communications. Compare the cost of the whole operating workflow before deciding.',
-    image: '/images/insights/why-property-media-workflows-fragment.webp',
-    imageAlt: 'Property media team reviewing a job-based workflow and operating costs',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-software-pricing-models-v1.webp',
+    imageAlt: 'Illustration of a balance scale comparing per-job invoices with a subscription calendar',
     readingMinutes: 6,
+    publishedAt: '2026-12-09T03:35:18Z',
     sections: [
       {
         heading: 'Understand three common pricing structures',
@@ -115,7 +116,6 @@ export const seoCommercialInsights: Insight[] = [
     related: [
       { href: '/insights/tonomo-alternatives-real-estate-photography', label: 'Compare property media software alternatives' },
       { href: '/insights/evaluate-property-media-workflow-software', label: 'Use the common job-based evaluation checklist' },
-      { href: '/real-estate-photography-business-software', label: 'Explore PhotoTrackly’s planned business workspace' },
     ],
   },
   {
@@ -125,9 +125,10 @@ export const seoCommercialInsights: Insight[] = [
     description: 'Coordinate property photographers, editors and job deadlines with explicit ownership, source-file handoffs, QC and delivery-ready decisions.',
     answer: 'Keep one record for each property job, but track each ordered deliverable separately. Every transition from booking to photographer, editor, reviewer and delivery needs a named next owner, the current instructions, a due time and proof that the handoff is complete.',
     intro: 'When several photographers and editors are working on property orders at once, jobs do not usually disappear—they lose ownership or context between calendars, chats and folders. A repeatable handoff method helps the coordinator see what is genuinely blocked.',
-    image: '/images/insights/property-media-operations-dashboard.webp',
-    imageAlt: 'Coordinator reviewing photographers, editing work and deadlines on a property-media job board',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/manage-real-estate-photographers-editors-jobs-v1.webp',
+    imageAlt: 'Illustration of a studio coordinator connecting photographers and editors through a job board',
     readingMinutes: 7,
+    publishedAt: '2026-12-09T03:35:18Z',
     sections: [
       {
         heading: 'Separate booking status from job completion',
@@ -169,7 +170,6 @@ export const seoCommercialInsights: Insight[] = [
     related: [
       { href: '/insights/schedule-multiple-property-photographers', label: 'Schedule several property photographers' },
       { href: '/insights/property-media-job-triage', label: 'Run a property job board triage' },
-      { href: '/real-estate-media-production-management', label: 'Explore the planned production workflow' },
     ],
   },
 ];

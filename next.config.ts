@@ -15,6 +15,7 @@ const config: NextConfig = {
   images: {
     qualities: [75, 85],
     remotePatterns: [
+      { protocol: 'https', hostname: 'phototrackly-assets.tranvantu4444.workers.dev', port: '', pathname: '/insights/**', search: '' },
       new URL('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?fit=crop&w=1800&q=85'),
       new URL('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?fit=crop&w=1800&q=85'),
       ...Object.values(IMAGES).map(value => new URL(value)),

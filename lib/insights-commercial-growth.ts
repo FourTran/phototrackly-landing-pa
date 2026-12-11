@@ -11,8 +11,8 @@ export const commercialGrowthInsights: Insight[] = [
     description: 'Compare real estate photography CRM and production-management software by the work each system owns: clients, booking, jobs, editing, QC and delivery.',
     answer: 'A real estate photography CRM mainly organizes customer relationships, sales activity, booking and communication. Production-management software organizes what happens after a job exists: assignments, source files, editor handoffs, revisions, quality control, approval and delivery readiness. Growing studios often need both capabilities, whether they come from one platform or a connected stack.',
     intro: 'Searching for a real estate photography CRM can mean several different problems. One studio needs a better way to manage agents and bookings. Another already books work successfully but cannot see which photographer, editor or reviewer owns the next step. Choosing the right category starts with the bottleneck, not the software label.',
-    image: '/images/insights/property-media-operations-dashboard.webp',
-    imageAlt: 'Property media team comparing client relationship management with production workflow management',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-crm-vs-production-management-v1.webp',
+    imageAlt: 'Illustration comparing a client relationship dashboard with a property production task board',
     readingMinutes: 8,
     sections: [
       {
@@ -90,8 +90,8 @@ export const commercialGrowthInsights: Insight[] = [
     description: 'Learn the difference between booking software and workflow software for real estate photography teams, and when a growing studio needs both.',
     answer: 'Booking software answers when, where, what service and which photographer. Workflow software answers what happens after the booking: source-file intake, editing, quality control, revisions, approvals, delivery and the next owner. If your team books work smoothly but loses visibility after the shoot, adding more booking features will not solve the production bottleneck.',
     intro: 'Booking is one moment in a much longer property-media job. The most common software mistake is buying more scheduling automation when the real operational problem begins after the photographer leaves the property.',
-    image: '/images/insights/multi-service-shoot-scheduling.webp',
-    imageAlt: 'Booking calendar connected to a property media production workflow from shoot through delivery',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/booking-software-vs-workflow-software-real-estate-photography-v1.webp',
+    imageAlt: 'Illustration comparing an appointment calendar with a connected property media workflow',
     readingMinutes: 8,
     sections: [
       {
@@ -166,8 +166,8 @@ export const commercialGrowthInsights: Insight[] = [
     description: 'A practical migration plan for property-media teams moving from spreadsheets, Dropbox and chat into a connected job workflow without losing control.',
     answer: 'Do not replace every tool at once. First define one job record with the property, ordered services, appointment, owners, source files, production states, approvals and delivery evidence. Then migrate one handoff at a time: booking-to-shoot, shoot-to-edit, edit-to-review and review-to-delivery. Keep existing storage or communication tools where they still work, but stop using them as the only source of job status.',
     intro: 'Spreadsheets, Dropbox and chat are not inherently bad tools. They become a scaling problem when each one contains a different part of the truth and the owner must mentally join them together for every property.',
-    image: '/images/insights/outgrown-spreadsheets-property-media.webp',
-    imageAlt: 'Property media workflow moving from spreadsheets folders and chat into one connected job record',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/move-real-estate-photography-business-from-spreadsheets-dropbox-chat-v1.webp',
+    imageAlt: 'Illustration of separate spreadsheets, file folders and chat converging into a job dashboard',
     readingMinutes: 9,
     sections: [
       {
@@ -239,8 +239,8 @@ export const commercialGrowthInsights: Insight[] = [
     description: 'Map the software stack for a growing real estate photography business across CRM, booking, scheduling, production, storage, QC, delivery and finance.',
     answer: 'A growing real estate photography business usually needs capabilities for customer relationships, booking, scheduling, production coordination, file storage, editing and QC, client delivery, payments and reporting. The exact tools can be separate or combined. The important design rule is that one property job must remain identifiable across the stack so people, files, decisions and delivery do not become disconnected.',
     intro: 'The best software stack is not the one with the most apps or the fewest apps. It is the one where each system has a clear responsibility and the team can still follow one property from order to final handoff.',
-    image: '/images/insights/why-property-media-workflows-fragment.webp',
-    imageAlt: 'Connected software stack for a real estate photography business from CRM and booking through production and delivery',
+    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-software-stack-v1.webp',
+    imageAlt: 'Illustration of a camera, editing laptop and connected scheduling and delivery tools',
     readingMinutes: 9,
     sections: [
       {
