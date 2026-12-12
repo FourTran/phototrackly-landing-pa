@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { isPublicMarketingPath, isProductionAnalyticsHost, readAnalyticsChoice, saveAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoice } from '@/lib/analytics';
@@ -31,7 +32,7 @@ export function GlobalAnalyticsConsent() {
     {choice !== 'unset' && !requested && <div style={{ padding: '12px 20px', textAlign: 'center', fontSize: 13 }}><CookieSettingsButton /></div>}
     {(choice === 'unset' || requested) && <aside aria-label="Optional analytics preferences" style={{ padding: '16px 20px', background: '#f5f7f4', color: '#18342d', borderTop: '1px solid #cbd5ce' }}>
       <p><strong>Optional analytics</strong></p>
-      <p>Allow Google Analytics to help us understand site visits and improve PhotoTrackly. You can decline and still book a demo or request a callback. <a href="/privacy">Privacy notice</a>.</p>
+      <p>Allow Google Analytics to help us understand site visits and improve PhotoTrackly. You can decline and still book a demo or request a callback. <Link href="/privacy">Privacy notice</Link>.</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
         <button type="button" onClick={() => choose('accepted')}>Accept analytics</button>
         <button type="button" onClick={() => choose('declined')}>Decline analytics</button>
