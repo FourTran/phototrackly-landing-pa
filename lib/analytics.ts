@@ -71,7 +71,8 @@ export function isInternalQaSession(): boolean {
     }
     return sessionStorage.getItem(QA_SESSION_KEY) === '1';
   } catch {
-    return false;
+    // If QA exclusion cannot be checked, do not send production analytics.
+    return true;
   }
 }
 
