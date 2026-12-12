@@ -13,7 +13,7 @@ async function visit(page: Page, ip: string) {
   await page.setExtraHTTPHeaders({ 'x-forwarded-for': ip });
   await page.goto('/');
   await expect(page.locator('.pl-hero h1')).toContainText('Every shoot has a next step.');
-  const decline = page.getByRole('button', { name: 'No thanks', exact: true });
+  const decline = page.getByRole('button', { name: 'Decline analytics', exact: true });
   if (await decline.isVisible()) await decline.click();
 }
 const valid = () => ({ requestId: randomUUID(), source: 'hero', email: 'ci@example.com', company: 'CI Studio', consent: true });
@@ -39,22 +39,22 @@ test('sample stages, reference board and FAQs work with the keyboard', async ({ 
 
 test('hero form confirms the Google receiver contract and offers a private removal link', async ({ page }, info) => {
   await visit(page, info.project.name === 'mobile' ? '192.0.2.21' : '192.0.2.20');
-  const form = page.getByRole('form', { name: 'Quick early-access registration' });
+  const form = page.getByRole('form', { name: 'Quick contact request' });
   await form.getByLabel('Work email').fill('hero-ci@example.com');
   await form.getByLabel('Company', { exact: false }).fill('Hero CI Studio');
   await form.getByRole('checkbox').check();
   const saved = page.waitForResponse(r => r.url().endsWith('/api/early-access') && r.request().method() === 'POST');
-  await form.getByRole('button', { name: 'Join early access', exact: true }).click();
+  await form.getByRole('button', { name: 'Request a callback', exact: true }).click();
   const response = await saved; expect(response.status()).toBe(200);
   const receipt = await response.json();
-  await expect(page.locator('.pl-hero .pl-form-success')).toContainText('You’re on the list.');
+  await expect(page.locator('.pl-hero .pl-form-success')).toContainText('Thank you.');
   const row = readLead(receipt.reference);
   expect(JSON.parse(String(row?.data)).company).toBe('Hero CI Studio');
   expect(row?.consent_version).toBe('2026-09-23');
   const confirmation = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Save your confirmation' }).click();
   expect((await confirmation).suggestedFilename()).toBe('phototrackly-confirmation.txt');
-  await page.getByRole('link', { name: 'registration-removal link' }).click();
+  await page.getByRole('link', { name: 'contact-request removal link' }).click();
   await expect(page.getByRole('button', { name: 'Remove my registration' })).toBeVisible();
   expect(readLead(receipt.reference)).toBeTruthy();
   await page.getByRole('button', { name: 'Remove my registration' }).click();
@@ -64,7 +64,7 @@ test('hero form confirms the Google receiver contract and offers a private remov
 
 test('full form stores qualification fields and explicit consent', async ({ page }, info) => {
   await visit(page, info.project.name === 'mobile' ? '192.0.2.31' : '192.0.2.30');
-  const form = page.getByRole('form', { name: 'Early-access registration', exact: true });
+  const form = page.getByRole('form', { name: 'Contact request', exact: true });
   await form.getByLabel('Your name').fill('CI Person');
   await form.getByLabel('Work email').fill('qualified-ci@example.com');
   await form.getByLabel('Company').fill('Qualified CI Studio');
@@ -75,7 +75,7 @@ test('full form stores qualification fields and explicit consent', async ({ page
   await form.getByLabel('What slows your team down today?').fill('Clarifying editing handoffs.');
   await form.getByRole('checkbox').check();
   const saved = page.waitForResponse(r => r.url().endsWith('/api/early-access') && r.request().method() === 'POST');
-  await form.getByRole('button', { name: 'Join early access', exact: true }).click();
+  await form.getByRole('button', { name: 'Request a callback', exact: true }).click();
   const response = await saved; expect(response.status()).toBe(200);
   const receipt = await response.json();
   await expect(page.locator('#early-access .pl-form-success')).toBeVisible();
@@ -86,11 +86,11 @@ test('full form stores qualification fields and explicit consent', async ({ page
 test('server failure retains fields and never shows a successful registration', async ({ page }) => {
   await visit(page, '192.0.2.40');
   await page.route('**/api/early-access', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Registration could not be saved. Please try again later.' }) }));
-  const form = page.getByRole('form', { name: 'Quick early-access registration' });
+  const form = page.getByRole('form', { name: 'Quick contact request' });
   await form.getByLabel('Work email').fill('failure@example.com');
   await form.getByLabel('Company').fill('Still Here Studio');
   await form.getByRole('checkbox').check();
-  await form.getByRole('button', { name: 'Join early access', exact: true }).click();
+  await form.getByRole('button', { name: 'Request a callback', exact: true }).click();
   await expect(form.getByRole('alert')).toContainText('could not be saved');
   await expect(form.getByLabel('Company')).toHaveValue('Still Here Studio');
   await expect(page.locator('.pl-form-success')).toHaveCount(0);
@@ -119,7 +119,7 @@ test('local development cannot load production GA4 even with saved consent', asy
   await page.getByLabel('Work email').first().fill('private@example.com');
   await page.getByRole('tab', { name: /Production/ }).click();
   await expect(page.locator('.pl-hero')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Allow analytics' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Accept analytics' })).toHaveCount(0);
   expect(scripts).toEqual([]);
   expect(await page.evaluate(() => typeof window.gtag)).not.toBe('function');
   expect(JSON.stringify(await page.evaluate(() => window.dataLayer || []))).not.toContain('private@example.com');
@@ -150,12 +150,12 @@ test('navigation, headings, image text and layouts work at small and wide widths
 // Both visible forms require only the same two contact fields as the approved reference.
 test('full form accepts essential details without optional qualification', async ({ page }, info) => {
   await visit(page, info.project.name === 'mobile' ? '192.0.2.71' : '192.0.2.70');
-  const form = page.getByRole('form', { name: 'Early-access registration', exact: true });
+  const form = page.getByRole('form', { name: 'Contact request', exact: true });
   await form.getByLabel('Work email').fill('optional-context@example.com');
   await form.getByLabel('Company').fill('Optional Context Test');
   await form.getByRole('checkbox').check();
   const saved = page.waitForResponse(r => r.url().endsWith('/api/early-access') && r.request().method() === 'POST');
-  await form.getByRole('button', {name: 'Join early access', exact: true}).click();
+  await form.getByRole('button', {name: 'Request a callback', exact: true}).click();
   const response = await saved; expect(response.status()).toBe(200);
   const receipt = await response.json();
   expect(JSON.parse(String(readLead(receipt.reference)?.data))).toMatchObject({ name: '', country: '', volume: '', source: 'footer', consent: true });
@@ -184,7 +184,7 @@ test('campaign parameters do not enable production GA4 on localhost', async ({ p
   page.on('request', request => { if (request.url().includes('googletagmanager.com/gtag')) scripts.push(request.url()); });
   await page.goto('/?utm_source=linkedin&utm_medium=social&utm_campaign=workflow_launch&email=do-not-track@example.com');
   await expect(page.locator('.pl-hero')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Allow analytics' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Accept analytics' })).toHaveCount(0);
   expect(scripts).toEqual([]);
   expect(await page.evaluate(() => typeof window.gtag)).not.toBe('function');
   // Safe UTM allowlisting and PII stripping are separately exercised in campaign-attribution unit tests.
@@ -197,7 +197,7 @@ test('explicit internal QA session suppresses consent analytics across pages', a
   });
   await page.goto('/?pt_qa=1');
   await expect(page.locator('.pl-hero')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Allow analytics' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Accept analytics' })).toHaveCount(0);
   await page.goto('/about');
   await expect(page.getByRole('heading', { name: 'Why we are building it' })).toBeVisible();
   expect(requests).toEqual([]);
