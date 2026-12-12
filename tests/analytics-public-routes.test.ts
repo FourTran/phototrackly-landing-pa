@@ -37,7 +37,7 @@ test('private preferences, prototypes and unknown routes are never public analyt
   }
 });
 
-test('one global GA4 component uses normal collection without forced consent restrictions', () => {
+test('one global GA4 component requires opt-in and disables advertising signals', () => {
   const layout = readFileSync(new URL('../app/layout.tsx', import.meta.url), 'utf8');
   const landing = readFileSync(new URL('../components/marketing/landing.tsx', import.meta.url), 'utf8');
   const analytics = readFileSync(new URL('../components/prelaunch/google-analytics.tsx', import.meta.url), 'utf8');
@@ -49,7 +49,9 @@ test('one global GA4 component uses normal collection without forced consent res
   assert.match(analytics, /lastTrackedLocation/);
   assert.match(analytics, /sanitizedAnalyticsLocation\(window\.location\.href\)/);
   assert.match(analytics, /onReady=\{init\}/);
-  assert.doesNotMatch(analytics, /analytics_storage|ad_storage|ad_user_data|ad_personalization/);
-  assert.doesNotMatch(analytics, /allow_google_signals|allow_ad_personalization_signals/);
-  assert.doesNotMatch(analytics, /consent', 'default|consent', 'update|ANALYTICS_CONSENT_KEY|Allow analytics|No thanks/);
+  assert.match(analytics, /allow_google_signals: false/);
+  assert.match(analytics, /allow_ad_personalization_signals: false/);
+  assert.match(analytics, /enabled && choice === 'accepted'/);
+  assert.match(analytics, /function init\(\)\s*\{\s*if \(!enabled \|\| !hasAnalyticsConsent\(\) \|\| !isProductionAnalyticsHost\(window.location.hostname\)\s*\|\| !isPublicMarketingPath\(window.location.pathname\) \|\| isInternalQaSession\(\) \|\| configured.current\) return;/);
+  assert.match(analytics, /applyGoogleAnalyticsDisabled\(\)/);
 });

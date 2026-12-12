@@ -57,7 +57,8 @@ export default function GoogleAnalytics() {
   }, [pathname, sendPageView, choice]);
 
   function init() {
-    if (!enabled || !hasAnalyticsConsent() || configured.current) return;
+    if (!enabled || !hasAnalyticsConsent() || !isProductionAnalyticsHost(window.location.hostname)
+      || !isPublicMarketingPath(window.location.pathname) || isInternalQaSession() || configured.current) return;
     window.dataLayer = window.dataLayer || [];
     // eslint-disable-next-line prefer-rest-params
     window.gtag = window.gtag || function () { window.dataLayer!.push(arguments); };
