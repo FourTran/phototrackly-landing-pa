@@ -7,6 +7,9 @@ import GoogleAnalytics from '@/components/prelaunch/google-analytics';
 import { GlobalAnalyticsConsent } from '@/components/prelaunch/analytics-consent';
 import '@/components/marketing/prelaunch.css';
 import { siteUrl } from '@/lib/site';
+import { insights } from '@/lib/insights';
+import { resourceSlugs } from '@/lib/resources';
+import { marketingPageSlugs } from '@/lib/marketing-pages';
 import './globals.css';
 
 // Self-host fonts at build time instead of blocking mobile rendering on a Google CSS request.
@@ -27,13 +30,19 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f5f7f4' };
 
+const telemetryPublicPaths = ['/', '/about', '/contact', '/build-notes', '/privacy', '/insights', '/resources',
+  ...marketingPageSlugs.map(slug => `/${slug}`),
+  ...insights.map(article => `/insights/${article.slug}`),
+  ...resourceSlugs.map(slug => `/resources/${slug}`),
+];
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className={`${dmSans.variable} ${manrope.variable} ${jetBrainsMono.variable} ${plusJakartaSans.variable}`}>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
-        <VercelTelemetry />
+        <VercelTelemetry publicPaths={telemetryPublicPaths} />
         <GlobalAnalyticsConsent />
         <GoogleAnalytics />
       </body>
