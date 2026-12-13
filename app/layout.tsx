@@ -2,8 +2,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { DM_Sans, Manrope, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import VercelTelemetry from '@/components/prelaunch/vercel-telemetry';
 import GoogleAnalytics from '@/components/prelaunch/google-analytics';
 import { GlobalAnalyticsConsent } from '@/components/prelaunch/analytics-consent';
 import '@/components/marketing/prelaunch.css';
@@ -34,8 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className={`${dmSans.variable} ${manrope.variable} ${jetBrainsMono.variable} ${plusJakartaSans.variable}`}>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
-        <Analytics />
-        <SpeedInsights />
+        <VercelTelemetry />
         <GlobalAnalyticsConsent />
         <GoogleAnalytics />
       </body>
