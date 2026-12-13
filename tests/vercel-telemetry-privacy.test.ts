@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { filterVercelTelemetry, publicTelemetryUrl, safeTelemetryReferrer } from '../lib/vercel-telemetry-privacy';
+import { filterVercelTelemetry as filterWithPaths, publicTelemetryUrl as urlWithPaths, safeTelemetryReferrer as referrerWithPaths } from '../lib/vercel-telemetry-privacy';
 
 const origin = 'https://phototrackly.com';
 const page = origin + '/insights/example-guide';
+const allowed = new Set(['/','/contact','/insights','/insights/example-guide','/resources']);
+const publicTelemetryUrl = (raw: string, base: string) => urlWithPaths(raw, base, allowed);
+const safeTelemetryReferrer = (raw: string, base: string) => referrerWithPaths(raw, base, allowed);
+const filterVercelTelemetry = <T extends { url: string }>(event: T, current: string, referrer: string, qa: boolean) => filterWithPaths(event, current, referrer, qa, allowed);
 const filter = (url: string, current = page, referrer = '', qa = false) =>
   filterVercelTelemetry({ url, type: 'pageview', route: '/insights/[slug]' }, current, referrer, qa);
 
@@ -50,4 +54,12 @@ test('optional event referrer is normalized, unsafe event referrer rejected', ()
   const event = { url: page, referrer: origin + '/contact', metric: 'LCP' };
   assert.deepEqual(filterVercelTelemetry(event, page, '', false), { ...event, referrer: origin });
   assert.equal(filterVercelTelemetry({ ...event, referrer: origin + '/workspace/pipeline' }, page, '', false), null);
+});
+
+test('unregistered article, resource and unpublished draft paths are rejected', () => {
+  for (const path of ['/insights/synthetic-private-id', '/resources/unknown', '/insights/multi-location-property-media-studio-permissions']) {
+    assert.equal(publicTelemetryUrl(path, origin), null);
+    assert.equal(filter(path), null);
+    assert.equal(filter(page, origin + path), null);
+  }
 });
