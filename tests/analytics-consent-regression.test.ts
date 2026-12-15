@@ -15,9 +15,10 @@ test('production analytics excludes preview and private routes', () => {
   for (const host of ['localhost', 'phototrackly.vercel.app', 'phototrackly.com.example.org']) {
     assert.equal(isProductionAnalyticsHost(host), false);
   }
-  for (const path of ['/workspace/jobs', '/delivery/sample', '/early-access/preferences', '/api/early-access']) {
-    assert.equal(isPublicMarketingPath(path), false);
+  const registered = new Set(['/contact', '/insights/property-media-job-triage']);
+  for (const path of ['/workspace/jobs', '/delivery/sample', '/early-access/preferences', '/api/early-access', '/insights/example', '/resources/unknown']) {
+    assert.equal(isPublicMarketingPath(path, registered), false);
   }
-  assert.equal(isPublicMarketingPath('/insights/example'), true);
-  assert.equal(isPublicMarketingPath('/contact'), true);
+  assert.equal(isPublicMarketingPath('/insights/property-media-job-triage', registered), true);
+  assert.equal(isPublicMarketingPath('/contact', registered), true);
 });

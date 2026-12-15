@@ -8,7 +8,7 @@ export function publicTelemetryUrl(raw: string, origin: string, publicPaths: Rea
     const url = new URL(raw, origin);
     if (url.origin !== origin || url.protocol !== 'https:' || url.username || url.password ||
         url.port || !isProductionAnalyticsHost(url.hostname)) return null;
-    if (!isPublicMarketingPath(url.pathname)) return null;
+    if (!isPublicMarketingPath(url.pathname, publicPaths)) return null;
     const path = url.pathname.replace(/\/$/, '') || '/';
     if (!publicPaths.has(path)) return null;
     // Only ordinary public article/resource slugs; reject encoded or nested paths.

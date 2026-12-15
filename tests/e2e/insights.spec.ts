@@ -30,7 +30,7 @@ for (const slug of slugs) {
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /.+/);
     const articleData = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
     expect(articleData).toMatchObject({ '@type': 'Article', image: expect.stringContaining(insights.find(article => article.slug === slug)!.image), mainEntityOfPage: expect.stringMatching(new RegExp(`/insights/${slug}$`)), publisher: { name: 'PhotoTrackly' } });
-    await expect(page.getByRole('button', { name: /join early access/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Request a callback', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth + 2));
   });
 }

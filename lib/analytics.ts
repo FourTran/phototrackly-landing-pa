@@ -28,8 +28,8 @@ export function subscribeAnalyticsChoice(onChange: () => void): () => void {
   };
 }
 export function applyGoogleAnalyticsDisabled(): void {
-  try { (window as Window & { 'ga-disable-G-GJQ82ZDWL2'?: boolean })['ga-disable-G-GJQ82ZDWL2'] = !hasAnalyticsConsent(); }
-  catch { /* Fail closed: no script load without consent. */ }
+  try { (window as Window & { 'ga-disable-G-GJQ82ZDWL2'?: boolean })['ga-disable-G-GJQ82ZDWL2'] = !canTrackAnalytics(); }
+  catch { /* Fail closed: no script load without eligibility. */ }
 }
 export function saveAnalyticsChoice(choice: Exclude<AnalyticsChoice, 'unset'>): void {
   try { window.localStorage.setItem(ANALYTICS_CONSENT_KEY, choice); }
@@ -46,21 +46,25 @@ export function isProductionAnalyticsHost(hostname: string): boolean {
   return host === 'phototrackly.com' || host === 'www.phototrackly.com';
 }
 
-/**
- * Only public marketing pages are measurable. Private registration preferences,
- * illustrative workspace routes and delivery previews must never be tracked.
- */
-export function isPublicMarketingPath(pathname: string): boolean {
-  if (!pathname.startsWith('/')) return false;
+// Populated once by the root analytics component from the server's registered routes.
+// No article bodies are shipped to client code. Before registration, deny all events.
+let registeredPublicPaths: ReadonlySet<string> = new Set<string>();
+export function registerAnalyticsPublicPaths(paths: readonly string[]): void {
+  registeredPublicPaths = new Set(paths);
+}
+
+/** Only exact registered marketing paths qualify; permit one trailing slash. */
+export function isPublicMarketingPath(pathname: string, publicPaths: ReadonlySet<string> = registeredPublicPaths): boolean {
+  if (!/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)?)?\/?$/.test(pathname) || pathname.startsWith('//')) return false;
   const path = pathname.replace(/\/$/, '') || '/';
-  if (path === '/' || ['/about', '/contact', '/build-notes', '/privacy',
-    '/real-estate-photography-business-software',
-    '/real-estate-photography-workflow-software',
-    '/real-estate-photography-scheduling-software',
-    '/real-estate-media-production-management',
-  ].includes(path)) return true;
-  return path === '/insights' || path.startsWith('/insights/')
-    || path === '/resources' || path.startsWith('/resources/');
+  return publicPaths.has(path);
+}
+
+export function canTrackAnalytics(): boolean {
+  try {
+    return hasAnalyticsConsent() && isProductionAnalyticsHost(window.location.hostname)
+      && isPublicMarketingPath(window.location.pathname) && !isInternalQaSession();
+  } catch { return false; }
 }
 
 /** QA links suppress analytics for this browser tab; do not use for customer campaigns. */
@@ -71,7 +75,8 @@ export function isInternalQaSession(): boolean {
     }
     return sessionStorage.getItem(QA_SESSION_KEY) === '1';
   } catch {
-    return false;
+    // If QA exclusion cannot be checked, do not send production analytics.
+    return true;
   }
 }
 
@@ -92,8 +97,7 @@ type EventName =
 declare global { interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; } }
 export function track(event: EventName, params: { location?: string; stage?: string; category?: string; question?: string } = {}) {
   try {
-    if (!hasAnalyticsConsent() || !isProductionAnalyticsHost(window.location.hostname) || !isPublicMarketingPath(window.location.pathname)
-      || isInternalQaSession()) return;
+    if (!canTrackAnalytics()) return;
     // Never pass form values, email, company, names, URLs, or free text to analytics.
     window.gtag?.('event', event, params);
   } catch { /* Analytics must never block registration or page controls. */ }
