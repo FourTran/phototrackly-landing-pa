@@ -55,7 +55,7 @@ export const seoCommercialInsights: Insight[] = [
     closing: 'Choose the system that passes your specific handoff tests at acceptable cost and migration risk. Book a personalized PhotoTrackly demo to discuss the booking-to-production gap you want to resolve; if a call is not convenient, request a callback through the contact form.',
     sources: [
       { label: 'Tonomo — project management', url: 'https://www.tonomo.io/features/project-management' },
-      { label: 'Tonomo — service setup, updated December 3, 2026', url: 'https://support.tonomo.io/articles/4626978536-services' },
+      { label: 'Tonomo — service setup, updated December 3, 2026', url: 'https://support.tonomo.io/articles/4626978536-how-do-i-set-up-the-services-i-offer' },
       { label: 'Tonomo — published pricing and plan allowances', url: 'https://www.tonomo.io/pricing' },
       { label: 'Aryeo — content management', url: 'https://www.aryeo.com/products/content-management' },
       { label: 'Aryeo — published plan comparison', url: 'https://aryeo.com/pricing' },

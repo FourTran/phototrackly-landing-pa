@@ -27,7 +27,7 @@ export const workflowTemplateChangeDraft: Insight = {
     {
       "heading": "Inspect affected tasks before applying an update",
       "paragraphs": [
-        "Export or list the affected job identifiers, current task owners, task states, committed delivery times and any completed review decisions. Distinguish not-started work from in-progress and completed work. Spiro documents a refresh function for changes affecting unfinished tasks; do not assume that every workflow tool handles such updates the same way. Ask the vendor what changes when a refresh is performed and whether a preview or undo is available.",
+        "Export or list the affected job identifiers, current task owners, task states, committed delivery times and any completed review decisions. Distinguish not-started work from in-progress and completed work. Spiro's current help guidance states that Refresh Orders updates only tasks that have not started and that completed tasks cannot be reopened. Do not assume that every workflow tool handles changes the same way, or that a refresh will update work already underway. Ask the vendor what changes when a refresh is performed and whether a preview or undo is available.",
         "For a not-started task, the new instruction may be appropriate if the assigned person and deadline still make sense. For an in-progress task, the coordinator should discuss the delta with the assignee before changing it. For completed work, preserve the evidence and create a separate approved follow-up if a material defect must be corrected."
       ],
       "table": {
