@@ -1,3 +1,4 @@
+import { multiLocationPermissionsDraft } from './insights-multi-location-permissions-draft';
 import { openJobCutoverDraft } from './insights-open-job-cutover-draft';
 import { dayOneInsights } from './insights-day-one';
 import { dayTwoInsights } from './insights-day-two';
@@ -1603,6 +1604,7 @@ export const insights: Insight[] = [
   ...published(commercialGrowthInsights, '2026-11-11T09:10:00Z'),
   ...seoCommercialInsights,
   ...published([openJobCutoverDraft], '2026-12-11T14:15:00Z'),
+  ...published([multiLocationPermissionsDraft], '2026-12-15'),
 ];
 export const insightSlugs = insights.map(article => article.slug);
 export function getInsight(slug: string) { return insights.find(article => article.slug === slug); }

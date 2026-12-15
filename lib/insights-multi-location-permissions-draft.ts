@@ -1,4 +1,4 @@
-// Unpublished editorial draft. Do not import into the public catalog until runtime, asset, review and exact-build gates pass. Set truthful publishedAt at the authorized release checkpoint.
+// Reviewed editorial release candidate; publication date is assigned by the catalog.
 import type { Insight } from './insights';
 
 export const multiLocationPermissionsDraft: Insight = {
