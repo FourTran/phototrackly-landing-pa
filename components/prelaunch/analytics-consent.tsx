@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { isPublicMarketingPath, isProductionAnalyticsHost, readAnalyticsChoice, saveAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoice } from '@/lib/analytics';
 
@@ -12,8 +12,9 @@ export function CookieSettingsButton() {
 }
 export default function AnalyticsConsent() { return null; }
 
-export function GlobalAnalyticsConsent() {
+export function GlobalAnalyticsConsent({ publicPaths }: { publicPaths: readonly string[] }) {
   const pathname = usePathname();
+  const allowed = useMemo(() => new Set(publicPaths), [publicPaths]);
   const choice = useSyncExternalStore(subscribeAnalyticsChoice, readAnalyticsChoice, (): AnalyticsChoice => 'unset');
   const [requested, setRequested] = useState(false);
   const [production, setProduction] = useState(false);
@@ -23,7 +24,7 @@ export function GlobalAnalyticsConsent() {
     window.addEventListener(OPEN_SETTINGS, open);
     return () => { cancelAnimationFrame(frame); window.removeEventListener(OPEN_SETTINGS, open); };
   }, []);
-  if (!production || !isPublicMarketingPath(pathname || '')) return null;
+  if (!production || !isPublicMarketingPath(pathname || '', allowed)) return null;
   function choose(value: 'accepted' | 'declined') {
     saveAnalyticsChoice(value);
     setRequested(false);

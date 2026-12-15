@@ -1,16 +1,17 @@
 'use client';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   GA_MEASUREMENT_ID, isInternalQaSession, isProductionAnalyticsHost,
-  isPublicMarketingPath, track, hasAnalyticsConsent, subscribeAnalyticsChoice, readAnalyticsChoice, applyGoogleAnalyticsDisabled,
+  isPublicMarketingPath, registerAnalyticsPublicPaths, track, hasAnalyticsConsent, subscribeAnalyticsChoice, readAnalyticsChoice, applyGoogleAnalyticsDisabled,
 } from '@/lib/analytics';
 import { sanitizedAnalyticsLocation } from '@/lib/campaign-attribution';
 
-export default function GoogleAnalytics() {
+export default function GoogleAnalytics({ publicPaths }: { publicPaths: readonly string[] }) {
   const pathname = usePathname();
-  const publicPage = isPublicMarketingPath(pathname || '');
+  const allowed = useMemo(() => new Set(publicPaths), [publicPaths]);
+  const publicPage = isPublicMarketingPath(pathname || '', allowed);
   const [enabled, setEnabled] = useState(false);
   const choice = useSyncExternalStore(subscribeAnalyticsChoice, readAnalyticsChoice, () => 'unset' as const);
   const configured = useRef(false);
@@ -19,7 +20,7 @@ export default function GoogleAnalytics() {
   const sendPageView = useCallback(() => {
     try {
       if (!hasAnalyticsConsent() || !publicPage || !isProductionAnalyticsHost(window.location.hostname)
-        || isInternalQaSession() || !window.gtag) return;
+        || !isPublicMarketingPath(window.location.pathname, allowed) || isInternalQaSession() || !window.gtag) return;
       const pageLocation = sanitizedAnalyticsLocation(window.location.href);
       if (pageLocation === lastTrackedLocation.current) return;
       window.gtag('event', 'page_view', {
@@ -28,17 +29,19 @@ export default function GoogleAnalytics() {
       });
       lastTrackedLocation.current = pageLocation;
     } catch { /* Analytics must never block the site. */ }
-  }, [publicPage]);
+  }, [publicPage, allowed]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    registerAnalyticsPublicPaths(publicPaths);
     // Persist the explicit QA flag even on non-production hosts.
     const qa = isInternalQaSession();
     applyGoogleAnalyticsDisabled();
     const frame = requestAnimationFrame(() => {
-      setEnabled(choice === 'accepted' && publicPage && !qa && isProductionAnalyticsHost(window.location.hostname));
+      setEnabled(choice === 'accepted' && publicPage && !qa && isProductionAnalyticsHost(window.location.hostname)
+        && isPublicMarketingPath(window.location.pathname, allowed));
     });
     return () => cancelAnimationFrame(frame);
-  }, [publicPage, pathname, choice]);
+  }, [publicPage, pathname, choice, publicPaths, allowed]);
 
   useEffect(() => {
     const click = (event: MouseEvent) => {
@@ -58,7 +61,7 @@ export default function GoogleAnalytics() {
 
   function init() {
     if (!enabled || !hasAnalyticsConsent() || !isProductionAnalyticsHost(window.location.hostname)
-      || !isPublicMarketingPath(window.location.pathname) || isInternalQaSession() || configured.current) return;
+      || !isPublicMarketingPath(window.location.pathname, allowed) || isInternalQaSession() || configured.current) return;
     window.dataLayer = window.dataLayer || [];
     // eslint-disable-next-line prefer-rest-params
     window.gtag = window.gtag || function () { window.dataLayer!.push(arguments); };
@@ -74,7 +77,7 @@ export default function GoogleAnalytics() {
     sendPageView();
   }
 
-  return enabled && choice === 'accepted' ? (
+  return enabled && choice === 'accepted' && publicPage ? (
     <Script
       src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
       strategy="afterInteractive"

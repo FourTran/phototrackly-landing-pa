@@ -43,8 +43,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
         <VercelTelemetry publicPaths={telemetryPublicPaths} />
-        <GlobalAnalyticsConsent />
-        <GoogleAnalytics />
+        <GlobalAnalyticsConsent publicPaths={telemetryPublicPaths} />
+        <GoogleAnalytics publicPaths={telemetryPublicPaths} />
       </body>
     </html>
   );
