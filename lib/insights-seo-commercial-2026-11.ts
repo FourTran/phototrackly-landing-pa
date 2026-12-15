@@ -9,7 +9,7 @@ export const seoCommercialInsights: Insight[] = [
     title: 'Tonomo Alternatives for Real Estate Photography Teams',
     description: 'Compare Tonomo alternatives for real estate photography teams using booking, assignments, editing, client delivery and pricing evaluation questions.',
     answer: 'To compare Tonomo alternatives, identify your biggest workflow problem, then run the same fictional property order through Tonomo and shortlisted systems such as Aryeo, HDPhotoHub and Spiro. Record what each vendor documents, what you personally tested, what costs extra, and what still requires manual coordination.',
-    intro: 'A studio does not need a longer list of software logos. It needs to know whether a replacement can handle the work its real team performs between booking and final delivery. This guide offers evaluation questions rather than an unverified winner.',
+    intro: 'A studio comparing Tonomo, Aryeo, HDPhotoHub and Spiro may already have a working booking system but still spend hours clarifying production handoffs. Do not replace a functioning stack on the strength of a feature list. Check whether the alternative preserves your service rules, keeps the correct people accountable after a shoot and makes the remaining manual work visible. This guide offers comparable operational tests rather than an unverified winner.',
     image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/tonomo-alternatives-real-estate-photography-v2.webp',
     imageAlt: 'Two studio operators reviewing a workflow checklist beside a laptop and camera',
     readingMinutes: 7,
@@ -19,15 +19,15 @@ export const seoCommercialInsights: Insight[] = [
         heading: 'Start with the reason you are looking beyond Tonomo',
         paragraphs: [
           'Tonomo publicly positions its product around booking, scheduling, project management and media delivery. It would be inaccurate to call it just an appointment calendar. First write down the step your current stack handles poorly: incoming orders, assigning the right photographer, receiving source files, reviewing editor output, or packaging a client delivery.',
-          'The replacement should be tested against that step. A product that helps clients book faster may not improve quality-control decisions, while a detailed production board may not replace online scheduling.',
+          'Tonomo\'s service setup documentation, updated December 3, 2026, explains that standalone services and add-ons behave differently and that property-size tiers can affect price and scheduled time. Use this as a concrete test of replacement risk: write down the core service, permitted extras, duration, team responsibilities and output requirements before comparing tools. For Australian studios, confirm the property measurement units and regional support; for US studios, confirm the same assumptions for their own listing and delivery requirements. A faster booking page is not enough if the production team loses the order rules.',
         ],
         bullets: ['List the three workflow failures your team encounters most often.', 'Use one fictional property with photos, drone images and a floor plan as a repeatable test.', 'Ask every vendor to demonstrate the same reschedule, revision and delivery exception.'],
       },
       {
         heading: 'Which alternative is worth a closer look?',
         paragraphs: [
-          'Aryeo publishes real-estate media and content-management capabilities. HDPhotoHub documents workflow tasks within its property-media operations system. Spiro describes quality-control and delivery processes. These are distinct starting points for evaluation, not claims that the products have identical functionality or pricing.',
-          'PhotoTrackly is developing a connected property-media workflow for selected private-beta customers. Its planned direction covers scheduling, people and job coordination, production, and client delivery, but it should not be scored as a fully released alternative.',
+          'Aryeo describes centralized listing media and publishes different delivery and business-suite plans. HDPhotoHub documents product-level and order-level workflow tasks with deadlines. Spiro documents job-level and service-level tasks with sequencing. These first-party descriptions suggest different questions for buyers, not a conclusion that one platform lacks the functions another advertises. Confirm the current edition, limitations and what the vendor can actually demonstrate.',
+          'PhotoTrackly offers a personalized, presenter-led demo call. Its planned direction connects scheduling, people, production and client delivery; use the call to establish which parts can actually be demonstrated. Do not score planned capabilities as available production features or treat a demo invitation as access to a released SaaS product.',
         ],
         table: { headers: ['Candidate', 'What to investigate', 'Evidence required'], rows: [
           ['Tonomo', 'Booking, scheduling, assignments and delivery', 'Current tier and a complete demo job'],
@@ -39,25 +39,29 @@ export const seoCommercialInsights: Insight[] = [
       {
         heading: 'Test the complete handoff, not just a booking page',
         paragraphs: [
-          'Create a sample listing, book an appointment, assign the photographer, then change the service brief. After the shoot, leave one source file missing, assign an editor, request a correction, and approve only the completed deliverables. Finally open the delivery as if you were the agent receiving it.',
-          'Score each step as demonstrated, documented only, unverified, or unavailable. Record the edition and date. Do not infer a capability from a marketing screenshot.',
+          'Create a fictional listing with a photo package, floor plan and an optional drone service. Check that the same service selection produces an appropriate appointment duration and a clear production handoff. Then simulate a property-size correction or an add-on change before the shoot. After the shoot, leave one input missing, request an editing revision and approve only the completed deliverables. Ask each vendor to demonstrate how the coordinator can identify which service is blocked, who owns the next action and whether delivery is permitted. Use synthetic data only.',
+          'For example, an illustrative four-photographer studio receives 40 orders a month. If ten orders need an extra eight-minute manual handoff because the editor cannot distinguish approved and outstanding services, that is 80 minutes of coordinator time each month. A candidate that makes the decision visible may reduce those steps; measure the actual number during your evaluation instead of assuming a saving. Score each step as demonstrated, documented only, unverified or unavailable; record the edition and test date. A screenshot alone is not acceptance.',
         ],
         bullets: ['Can a coordinator identify the next owner and due time?', 'Can photographers and editors access the latest instructions?', 'Can a reviewer distinguish uploaded, approved and revision-needed files?', 'Can the client receive an intentionally partial delivery with the exception recorded?'],
       },
       {
         heading: 'Include pricing and migration in the decision',
         paragraphs: [
-          'Ask about subscription commitments, per-order charges, staff seats, delivery storage, payment fees, exports, and regional support. An attractive published starting price may not cover the workflow you actually need.',
-          'Before switching, export a fictional job and verify what survives: client records, service definitions, historical orders, files, and delivery references. Run a short parallel trial instead of moving every real client immediately.',
+          'Tonomo\'s published pricing page distinguishes plans by annual listing allowances and photographer/team arrangements. Ask for a current written quote based on your actual volume, seasonal peaks, staff seats, storage, payment fees, regional support and any additional service costs. Apply the same cost worksheet to every shortlisted platform. Do not assume the lowest advertised rate includes the same workflow or that a listing cap means the same thing as an order limit.',
+          'Before switching, export a fictional job and verify what survives: client records, service definitions, historical orders, files and delivery references. Reconcile unfinished jobs, responsible people, outstanding exceptions and approved deliverables before moving live orders. Run a bounded pilot with explicit exit criteria and compare the remaining manual work, migration risk and quoted cost. A personalized PhotoTrackly demo call can help you discuss that handoff checklist and identify which relevant functions are demonstrated versus still planned.',
         ],
       },
     ],
-    closing: 'Choose the system that passes your specific handoff tests with acceptable cost and migration risk—not the one with the most unchecked feature claims.',
+    closing: 'Choose the system that passes your specific handoff tests at acceptable cost and migration risk. Book a personalized PhotoTrackly demo to discuss the booking-to-production gap you want to resolve; if a call is not convenient, request a callback through the contact form.',
     sources: [
       { label: 'Tonomo — project management', url: 'https://www.tonomo.io/features/project-management' },
+      { label: 'Tonomo — service setup, updated December 3, 2026', url: 'https://support.tonomo.io/articles/4626978536-how-do-i-set-up-the-services-i-offer' },
+      { label: 'Tonomo — published pricing and plan allowances', url: 'https://www.tonomo.io/pricing' },
       { label: 'Aryeo — content management', url: 'https://www.aryeo.com/products/content-management' },
+      { label: 'Aryeo — published plan comparison', url: 'https://aryeo.com/pricing' },
       { label: 'HDPhotoHub — workflow tasks', url: 'https://support.hdphotohub.com/hc/en-us/articles/37685771899668-Using-Workflow-Tasks' },
       { label: 'Spiro — QC and delivery process', url: 'https://support.spiro.media/en/articles/9325414-qc-and-delivery-process-in-spiro' },
+      { label: 'Spiro — workflow task builder', url: 'https://support.spiro.media/en/articles/8380904-how-to-create-a-workflow-task-in-the-task-builder' },
     ],
     related: [
       { href: '/insights/evaluate-property-media-workflow-software', label: 'Use the broader real estate photography software buying guide' },
