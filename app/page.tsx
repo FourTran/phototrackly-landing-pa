@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Landing from '@/components/marketing/landing';
 import { siteUrl } from '@/lib/site';
-export const metadata: Metadata = { title: { absolute: 'PhotoTrackly — Property Media Operations for Growing Studios' }, description: 'PhotoTrackly is developing a property media operations workspace for studios coordinating shoots, photographers, editing, human review and client delivery. Book a personalized demo or request a callback.', alternates: { canonical: '/' }, openGraph: { title: 'PhotoTrackly — Property Media Operations for Growing Studios', url: '/' }, twitter: { title: 'PhotoTrackly — Property Media Operations for Growing Studios' } };
+export const metadata: Metadata = { title: { absolute: 'PhotoTrackly — Property Media Operations for Growing Studios' }, description: 'Planned real estate photography workflow software for US and Australian studios. Coordinate shoot, editing and delivery handoffs. Book a personalized demo.', alternates: { canonical: '/' }, openGraph: { title: 'PhotoTrackly — Property Media Operations for Growing Studios', url: '/' }, twitter: { title: 'PhotoTrackly — Property Media Operations for Growing Studios' } };
 export default function HomePage() {
   const url = siteUrl();
   const schema = { '@context': 'https://schema.org', '@graph': [
