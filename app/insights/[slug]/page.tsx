@@ -21,7 +21,7 @@ function modifiedDateFor(article: NonNullable<ReturnType<typeof getInsight>>): s
   const practice = workflowExamples[article.slug];
   const recorded = [
     practice?.updatedAt,
-    article.slug === 'evaluate-property-media-workflow-software' ? '2026-10-13' : undefined,
+    article.slug === 'evaluate-property-media-workflow-software' ? '2026-12-15' : undefined,
     article.slug === 'track-every-active-property-media-job' ? '2026-12-10' : undefined,
   ].filter((value): value is string => !!value);
   const published = article.publishedAt ? Date.parse(article.publishedAt) : NaN;

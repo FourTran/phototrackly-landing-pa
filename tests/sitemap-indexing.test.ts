@@ -43,7 +43,7 @@ test('sitemap dates use verified historical updates, never current build time', 
     assert.equal((byPath.get('/resources')?.lastModified as Date).toISOString(), '2026-11-11T09:10:00.000Z');
     assert.equal((byPath.get('/resources/shoot-to-delivery-checklist')?.lastModified as Date).toISOString(), '2026-10-13T00:00:00.000Z');
     assert.equal((byPath.get('/real-estate-photography-workflow-software')?.lastModified as Date).toISOString(), '2026-12-11T05:40:23.000Z');
-    assert.equal((byPath.get('/insights/evaluate-property-media-workflow-software')?.lastModified as Date).toISOString(), '2026-10-13T00:00:00.000Z');
+    assert.equal((byPath.get('/insights/evaluate-property-media-workflow-software')?.lastModified as Date).toISOString(), '2026-12-15T00:00:00.000Z');
     for (const slug of ["scale-photography-business-without-owner-bottleneck","real-estate-photography-editing-workflow","property-media-editing-queue","prevent-double-booked-photographers","manage-property-photographer-availability"]) {
       assert.equal((byPath.get('/insights/' + slug)?.lastModified as Date).toISOString(), '2026-10-14T00:00:00.000Z', slug);
     }

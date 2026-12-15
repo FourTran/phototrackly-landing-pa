@@ -12,7 +12,7 @@ import { workflowExamples } from '@/lib/workflow-examples';
 // Resource guides gained new, visible source and sharing guidance on October 13. Earlier article dates are retained.
 const homepageAndCommercialContentUpdated = new Date('2026-12-11T05:40:23Z'); // Verified demo CTA release, PR #88.
 const articleNavigationUpdated = new Date('2026-10-07T19:39:45Z');
-const buyingGuideUpdated = new Date('2026-10-13T00:00:00Z');
+const buyingGuideUpdated = new Date('2026-12-15');
 const resourceSchemaUpdated = new Date('2026-10-08T07:41:41Z');
 const contentHubsUpdated = new Date('2026-11-11T09:10:00Z');
 const originalResourceExamplesUpdated = new Date('2026-10-12T00:00:00Z');

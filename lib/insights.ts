@@ -1,3 +1,4 @@
+import { multiLocationPermissionsDraft } from './insights-multi-location-permissions-draft';
 import { openJobCutoverDraft } from './insights-open-job-cutover-draft';
 import { dayOneInsights } from './insights-day-one';
 import { dayTwoInsights } from './insights-day-two';
@@ -1466,7 +1467,7 @@ const originalInsights: Insight[] = [
     sections: [
       {
         heading: 'Create a test job that exposes handoffs',
-        paragraphs: ['Use a fictional property and no real client data. Order photos, drone imagery and a floor plan. Set an appointment, assign a photographer, upload source files, send one item back for revision, approve the others, then prepare a client handoff.', 'Add a realistic change halfway through: the agent moves the appointment or changes a service. Ask whether everyone sees the updated scope and whether the original decision remains traceable.'],
+        paragraphs: ['Use a fictional property and no real client data. Order photos, drone imagery and a floor plan. Set an appointment, assign a photographer, upload source files, send one item back for revision, approve the others, then prepare a client handoff.', 'Add a realistic change halfway through: the agent moves the appointment or changes a service. Ask whether everyone sees the updated scope and whether the original decision remains traceable.', 'Before the call, write down two roles, the expected deliverables and one decision that your studio cannot afford to lose. For a fictional three-service order, ask the presenter to demonstrate the coordinator view and the assigned editor view separately, then record whether an unrelated job remains inaccessible to that editor. A permission denied by design is a successful negative test, not a missing feature. Never use a real client address, access code or personal contact detail in a sample job.'],
         bullets: ['Coordinator: can I see the next action and the person responsible?', 'Photographer: can I find the current access and service brief?', 'Editor: do I know what files and output are expected?', 'Reviewer: can I approve some items while requesting changes on others?', 'Delivery owner: can I tell exactly what is ready for the client?'],
       },
       {
@@ -1474,7 +1475,7 @@ const originalInsights: Insight[] = [
         paragraphs: [
           'Run the same job in your current stack and each candidate tool. A simple 0–2 score for each handoff can make discussion concrete: 0 means the team must reconstruct it elsewhere; 1 means the information is present but awkward; 2 means the next person can act from the job record. The score is an internal decision aid, not an industry benchmark.',
           'As of October 2026, first-party documentation illustrates different priorities: Tonomo and Ubookr publish booking and scheduling workflows; HDPhotoHub documents order-level and product-level task ownership; Aryeo describes centralised listing media; Spiro documents hands-on quality review; Skyline OS describes photographer and editor portals; and Opsicom describes a job record connecting the property, services, schedule and files.',
-          'These are vendor-published capabilities, not independently tested evaluations. Features can vary by subscription, region or product date. Demonstrate your exact workflow in a live trial, then verify support, billing, integrations and data portability for your country. PhotoTrackly itself is in development and cannot yet replace production tools.',
+          'These are vendor-published capabilities, not independently tested evaluations. Features can vary by subscription, region or product date. Demonstrate your exact workflow in a live trial, then verify support, billing, integrations and data portability for your country. PhotoTrackly itself is in development and cannot yet replace production tools.', 'Two concrete questions to add to the comparison: HDPhotoHub documents configurable team-member permissions, including order modification permissions; Spiro distinguishes tasks attached to the whole job from those attached to individual services. Ask a vendor to demonstrate both access boundaries and independent service progress; neither documentation page proves the complete scenario works for your studio.',
         ],
         bullets: [
           'Tonomo: demonstrate how a coordinator sees project status, photographer assignments and editor ownership.',
@@ -1510,7 +1511,7 @@ const originalInsights: Insight[] = [
           'For each test, record whether the workflow is demonstrated in the product, documented only by the vendor, requires a workaround, or remains unknown. This makes the evaluation useful to an operations buyer and keeps marketing claims separate from observed evidence.',
           'Record which problems the tool solves now, which require a workaround, and which are only planned. Set a short trial outcome such as “a coordinator can answer the next owner and readiness for every test job.” Do not choose solely on a generic AI label or a promised automation.',
           'Keep a source-and-status ledger for each comparison claim. Separate (1) vendor documentation checked on a recorded date, (2) a feature actually observed by your team in a working trial, (3) functionality only on a provider roadmap, and (4) anything still unknown. Do not promote a third-party marketing description to a demonstrated result.',
-          'Use the same fictional photos-plus-drone-plus-floor-plan job to compare checkpoints. For example, note whether a missing floor-plan file blocks only that deliverable or whether the whole job appears ready: record who noticed, who owned the fix and which final version the reviewer approved. The result is a reusable evaluation method, not measured PhotoTrackly customer performance.',
+          'Use the same fictional photos-plus-drone-plus-floor-plan job to compare checkpoints. For example, note whether a missing floor-plan file blocks only that deliverable or whether the whole job appears ready: record who noticed, who owned the fix and which final version the reviewer approved. The result is a reusable evaluation method, not measured PhotoTrackly customer performance.', 'Worked acceptance example: the coordinator expects 25 photos, six drone images and a floor plan. At review, the photos pass and the drone images need one correction; the floor plan has not arrived. Before: the studio sees a single editing status and has to message three people. After a successful evaluation: the reviewer can show the approved photo version, name the drone revision owner and keep the floor-plan service open. Test reopening the record in a new session, an editor attempting an unauthorized order change, and the final delivery owner inspecting what is actually approved. Record the displayed result, role, date, workaround and unresolved question for each checkpoint; mark an unavailable action untested rather than giving it a passing score. These are illustrative acceptance criteria, not verified product functionality.',
         ],
         bullets: [
           '1. New order: create one property with photos, drone and a floor plan without duplicating the job.',
@@ -1580,8 +1581,10 @@ const originalInsights: Insight[] = [
       { label: 'Aryeo — Real estate media content management', url: 'https://www.aryeo.com/products/content-management' },
       { label: 'Spiro — Real estate media business software', url: 'https://spiro.media/' },
       { label: 'Spiro — QC and delivery process', url: 'https://support.spiro.media/en/articles/9325414-qc-and-delivery-process-in-spiro' },
+      { label: 'HDPhotoHub — Team Member Permissions', url: 'https://support.hdphotohub.com/hc/en-us/articles/37651439945748-Team-Member-Permissions' },
+      { label: 'Spiro — Job and service workflow tasks', url: 'https://support.spiro.media/en/articles/8380904-how-to-create-a-workflow-task-in-the-task-builder' },
     ],
-    closing: 'Shortlist for your real bottleneck and local market, then run the same fictional job through every candidate. Record each demo result, current tier, export options and remaining manual work. These vendor pages are sources to verify, not proof of customer outcomes. PhotoTrackly remains in development.' ,
+    closing: 'Shortlist for your real bottleneck and local market, then run the same fictional job through every candidate. Record each demo result, current tier, export options and remaining manual work. These vendor pages are sources to verify, not proof of customer outcomes. Book a personalized PhotoTrackly demo to discuss your hardest service handoff and ask which steps can be demonstrated today. PhotoTrackly remains in development; a demo is not production access.' ,
     related: [
       { href: '/resources/shoot-to-delivery-checklist', label: 'Use the shoot-to-delivery checklist' },
       { href: '/real-estate-photography-business-software', label: 'See PhotoTrackly’s planned first-release scope' },
@@ -1601,6 +1604,7 @@ export const insights: Insight[] = [
   ...published(commercialGrowthInsights, '2026-11-11T09:10:00Z'),
   ...seoCommercialInsights,
   ...published([openJobCutoverDraft], '2026-12-11T14:15:00Z'),
+  ...published([multiLocationPermissionsDraft], '2026-12-15'),
 ];
 export const insightSlugs = insights.map(article => article.slug);
 export function getInsight(slug: string) { return insights.find(article => article.slug === slug); }
