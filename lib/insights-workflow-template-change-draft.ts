@@ -88,6 +88,10 @@ export const workflowTemplateChangeDraft: Insight = {
       "url": "https://support.spiro.media/en/articles/9482109-steps-to-refresh-tasks-in-spiro"
     },
     {
+      "label": "Spiro — Can I reopen a completed task?",
+      "url": "https://support.spiro.media/en/articles/17120059-can-i-reopen-a-completed-task"
+    },
+    {
       "label": "HDPhotoHub — Using Workflow Tasks",
       "url": "https://support.hdphotohub.com/hc/en-us/articles/37685771899668-Using-Workflow-Tasks"
     }
