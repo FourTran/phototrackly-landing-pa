@@ -58,7 +58,7 @@ export default function SeoPage({ page }: { page: MarketingPage }) {
         <p><strong>How to verify:</strong> {item.test}</p>
         <p><strong>Important boundary:</strong> {item.limit}</p>
       </li>)}</ol>
-      <p>For a documented cross-vendor evaluation, see the <Link href="/insights/evaluate-property-media-workflow-software">property-media software evaluation guide</Link>.</p>
+      <p>For a documented cross-vendor evaluation, see the <Link href="/insights/evaluate-property-media-workflow-software">property-media software evaluation guide</Link>. Compare <Link href="/insights/real-estate-photography-software-pricing-models">per-job and subscription pricing models</Link> using illustrative costs, or <Link href="/insights/tonomo-alternatives-real-estate-photography">evaluate Tonomo alternatives</Link> against the same workflow. These guides are independent of any PhotoTrackly pricing or production availability claim.</p>
     </section>
     <section className="seo-wrap seo-product-boundaries" aria-labelledby="scope-heading">
       <p className="rf-eyebrow">PLANNED FIRST RELEASE</p>
