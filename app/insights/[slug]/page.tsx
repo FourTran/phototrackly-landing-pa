@@ -22,6 +22,7 @@ function modifiedDateFor(article: NonNullable<ReturnType<typeof getInsight>>): s
   const recorded = [
     practice?.updatedAt,
     article.slug === 'evaluate-property-media-workflow-software' ? '2026-12-15' : undefined,
+    article.slug === 'tonomo-alternatives-real-estate-photography' ? '2026-12-16' : undefined,
     article.slug === 'track-every-active-property-media-job' ? '2026-12-10' : undefined,
   ].filter((value): value is string => !!value);
   const published = article.publishedAt ? Date.parse(article.publishedAt) : NaN;
@@ -30,11 +31,20 @@ function modifiedDateFor(article: NonNullable<ReturnType<typeof getInsight>>): s
   return dates.length ? new Date(Math.max(...dates)).toISOString() : undefined;
 }
 
+// Search titles for the four pages flagged by the 2026-12-12 on-page audit.
+// Preserve the editorial headings and canonical URLs.
+const searchTitles: Record<string, string> = {
+  "real-estate-photography-crm-vs-production-management": "Real Estate Photography CRM vs Production Tools",
+  "prevent-double-booked-photographers": "Prevent Double-Booked Photographers",
+  "real-estate-photography-software-stack": "Real Estate Photography Software Stack",
+  "track-every-active-property-media-job": "Track Every Real Estate Photography Job"
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const article = getInsight(slug);
   if (!article) return {};
   return {
-    title: article.title,
+    title: searchTitles[slug] ?? article.title,
     description: article.description,
     alternates: { canonical: `/insights/${slug}` },
     authors: [{ name: 'PhotoTrackly editorial', url: '/about#editorial' }],

@@ -1,6 +1,6 @@
 import type { Insight } from './insights';
 
-// Unregistered editorial draft. Set actual publication date only at release.
+// Reviewed editorial release candidate. Publication date is the actual ICT release day in the catalog.
 export const workflowTemplateChangeDraft: Insight = {
   "slug": "change-property-media-workflow-templates-active-jobs",
   "category": "Operations",
