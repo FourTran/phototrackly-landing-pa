@@ -69,58 +69,102 @@ export const seoCommercialInsights: Insight[] = [
     ],
   },
   {
-    slug: 'real-estate-photography-software-pricing-models',
-    category: 'Buying guide',
-    title: 'Real Estate Photography Software Pricing: Per Job vs Subscription',
-    description: 'Compare per-job and monthly real estate photography software pricing with illustrative break-even calculations and questions about hidden costs.',
-    answer: 'Compare total monthly cost at your realistic order volume. Per-job fees may fit unpredictable demand; subscription plans may cost less at steady higher volume. The break-even job count is the subscription cost divided by the per-job charge, adjusted for seats, limits, extra services and transaction fees.',
-    intro: 'A pricing page rarely tells you the full cost of coordinating photographers, editors, media delivery and customer communications. Compare the cost of the whole operating workflow before deciding.',
-    image: 'https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-software-pricing-models-v1.webp',
-    imageAlt: 'Illustration of a balance scale comparing per-job invoices with a subscription calendar',
-    readingMinutes: 6,
-    publishedAt: '2026-12-09T03:35:18Z',
-    sections: [
+    "slug": "real-estate-photography-software-pricing-models",
+    "category": "Buying guide",
+    "title": "Real Estate Photography Software Pricing: Per Job vs Subscription",
+    "description": "Compare per-job and monthly real estate photography software pricing with illustrative break-even calculations and questions about hidden costs.",
+    "answer": "Compare software costs at your actual monthly and annual order volumes, using the same currency and matching billing events, team access and included services. Model low, normal and peak periods, then compare the complete cost of each plan with the manual coordination it can demonstrably remove.",
+    "intro": "A real estate media studio may find a low advertised software price attractive until it discovers that a standalone delivery page is billable, a second photographer requires another plan or editors still reconcile jobs manually. A useful estimate compares the whole operating cost, not simply a headline monthly rate.",
+    "image": "https://phototrackly-assets.tranvantu4444.workers.dev/insights/real-estate-photography-software-pricing-models-v1.webp",
+    "imageAlt": "Illustration of a balance scale comparing per-job invoices with a subscription calendar",
+    "readingMinutes": 7,
+    "publishedAt": "2026-12-09T03:35:18Z",
+    "sections": [
       {
-        heading: 'Understand three common pricing structures',
-        paragraphs: [
-          'Per-job pricing varies with the number of completed orders or listings, but you need to know the billing event and whether revisions or extra media services count separately. Monthly and annual subscriptions make the base charge predictable but may have usage caps or seat limits. Hybrid plans combine a base subscription with per-order, storage or transaction charges.',
-          'Ask for a written quote matching your actual mix of property photos, floor plans, video, drones and editor seats. Comparing only the lowest advertised tier can hide operational costs.',
+        "heading": "Understand the billing event before comparing prices",
+        "paragraphs": [
+          "Per-job pricing can suit seasonal demand, but an accepted booking, completed shoot and published delivery page may count differently. Spiro's published usage-fee documentation describes charges for completed field jobs and standalone delivery pages. It also says deleted or duplicate listings may count. Treat those as vendor-specific billing rules to confirm in a current quote, not a universal definition of an order.",
+          "Subscription plans can have listing allowances, team-size conditions or other limitations. Tonomo's public pricing page describes monthly plans with different annual listing allowances and photographer arrangements. Check the period to which the allowance applies, what happens after it is used, whether the quoted plan covers all of your roles and how cancellation affects unused allowance. A hybrid plan can combine a base fee with billable usage or extras."
         ],
-        bullets: ['Per-order: clarify what constitutes one billed order.', 'Subscription: record contract term, permitted jobs and included staff.', 'Hybrid: add transactions, storage, SMS, payment and integration fees.'],
+        "bullets": [
+          "Use the vendor's exact billing-event definition.",
+          "Normalize annual allowances, seasonal peaks and plan upgrades.",
+          "For US and Australian buyers, confirm billing currency, applicable tax and exchange or card fees before comparing quotes."
+        ]
       },
       {
-        heading: 'Calculate a break-even volume using your own numbers',
-        paragraphs: [
-          'For illustration only, suppose one system charges $5 per completed job and another charges $150 monthly for otherwise equivalent limits. At 10 jobs the first costs $50, at 30 jobs both cost $150, and at 60 jobs the subscription costs less. These are hypothetical amounts, not vendor prices.',
-          'The arithmetic is 150 divided by 5, or 30 jobs per month. Now include photographer seats, editor access, annual commitments and payment-processing fees. Recalculate for your slow month as well as your busiest month.',
+        "heading": "Calculate break-even and annual cost using your own order mix",
+        "paragraphs": [
+          "Suppose two hypothetical plans with otherwise identical limits cost US$6 per billable job or US$180 per month. The simple monthly break-even is 180 divided by 6, or 30 billable jobs. At 15 jobs the usage plan costs US$90; at 50 it costs US$300. These numbers are examples, not PhotoTrackly or competitor prices.",
+          "Seasonality can reverse the monthly impression. Imagine four quiet months at 15 jobs, six normal months at 30 and two peak months at 50: 340 billable jobs per year. The example usage plan costs US$2,040 annually and twelve subscription payments cost US$2,160, before extras. If the usage plan also charges for 30 separate delivery pages, its total rises to US$2,220. Confirm that the hypothetical subscription would actually cover the volume and team size; otherwise include the relevant higher tier or additional charges."
         ],
-        table: { headers: ['Illustrative monthly volume', 'Hypothetical $5/job', 'Hypothetical $150/month'], rows: [
-          ['10 jobs', '$50', '$150'],
-          ['30 jobs', '$150', '$150'],
-          ['60 jobs', '$300', '$150'],
-        ] },
+        "table": {
+          "headers": [
+            "Illustrative monthly volume",
+            "Hypothetical US$6/job",
+            "Hypothetical US$180/month"
+          ],
+          "rows": [
+            [
+              "15 jobs",
+              "US$90",
+              "US$180"
+            ],
+            [
+              "30 jobs",
+              "US$180",
+              "US$180"
+            ],
+            [
+              "50 jobs",
+              "US$300",
+              "US$180"
+            ]
+          ]
+        }
       },
       {
-        heading: 'Check whether a cheaper license creates expensive handoffs',
-        paragraphs: [
-          'Software expense is only one part of the decision. If production staff must manually reconcile calendars, folders, editing notes and delivery emails, the additional coordination may outweigh a lower license price.',
-          'For one typical job, record where the coordinator re-enters data, where an editor needs to request clarification, and whether the reviewer can find the latest approved version. Estimate this effort using your own labor cost rather than claiming an industry average.',
-        ],
+        "heading": "Price the manual handoff work alongside the license",
+        "paragraphs": [
+          "A cheaper plan can cost more operationally if staff must copy service details into another tool, find missing input files or reconstruct delivery decisions. Select a fictional photo-and-floor-plan job and record what the coordinator, photographer, editor and reviewer each need to do. Separate time spent on necessary creative work from avoidable administrative steps; compare only tasks that the evaluated software demonstrably changes.",
+          "For example, if 30 monthly jobs each require an extra six minutes of reconciliation, that is three hours per month. At a hypothetical fully loaded labor cost of US$30 per hour, that is US$90 in additional monthly operating cost. Use your own measured time and wage assumptions; do not treat the example as a promised saving. Include migration, training, export, storage, payment processing and support costs where applicable. A lower nominal subscription is not automatically the lower total cost."
+        ]
       },
       {
-        heading: 'Ask these questions before signing',
-        paragraphs: [
-          'Request a current quote in your country and currency. Confirm the plan for seasonal demand, cancellation and trial terms, data export, storage retention, extra editors, branded delivery, support hours, taxes and future price changes.',
-          'PhotoTrackly is in private beta and is not presenting a verified general-availability price in this comparison. Join early access to register interest rather than assuming any commercial plan exists.',
+        "heading": "Request a comparable written quote and a job-based demonstration",
+        "paragraphs": [
+          "Give every shortlisted vendor the same anonymized estimate brief: monthly volume scenarios, annual listings, photographer and editor roles, service mix, number of standalone deliveries, relevant region, storage needs, payment method and any required export. Ask for the plan name, billing currency, tax treatment, included limits, overage rules, cancellation terms and what happens to records on exit. Request a current written quote before deciding; public pages may change and may not specify every charge.",
+          "PhotoTrackly offers a personalized presenter-led demo call, not verified general-availability pricing or production SaaS access. Bring the same estimate brief and a fictional job to discuss which coordination steps can currently be demonstrated. Ask which workflow capabilities are planned or unverified and whether any commercial terms are available; do not assume a price, automated assignment or a guaranteed saving."
         ],
-        bullets: ['What precisely is billable?', 'What happens if orders double for two months?', 'Which staff and integrations are included?', 'How do we export client and job records if we leave?'],
-      },
+        "bullets": [
+          "Record the quote date and applicable country/currency.",
+          "Ask about billable events, staff access, usage limits and ancillary charges.",
+          "Record demonstrated workflow behavior separately from vendor promises.",
+          "Compare the low, normal and peak-volume scenarios before committing."
+        ]
+      }
     ],
-    closing: 'Compare total cost over realistic volume scenarios, then verify that the workflow itself removes enough manual work to justify the spend.',
-    related: [
-      { href: '/insights/tonomo-alternatives-real-estate-photography', label: 'Compare property media software alternatives' },
-      { href: '/insights/evaluate-property-media-workflow-software', label: 'Use the common job-based evaluation checklist' },
+    "closing": "Compare the full cost of a workflow at your own order volumes. Book a personalized PhotoTrackly demo to discuss the handoff effort behind your software estimate, or request a callback through the website contact form if you prefer.",
+    "sources": [
+      {
+        "label": "Spiro — Usage fee and billable event documentation",
+        "url": "https://support.spiro.media/en/articles/9149789-spiro-usage-fees"
+      },
+      {
+        "label": "Tonomo — Published pricing and listing allowances",
+        "url": "https://www.tonomo.io/pricing"
+      }
     ],
+    "related": [
+      {
+        "href": "/insights/tonomo-alternatives-real-estate-photography",
+        "label": "Compare property media software alternatives"
+      },
+      {
+        "href": "/insights/evaluate-property-media-workflow-software",
+        "label": "Use the common job-based evaluation checklist"
+      }
+    ]
   },
   {
     slug: 'manage-real-estate-photographers-editors-jobs',
