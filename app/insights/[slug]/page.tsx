@@ -31,13 +31,14 @@ function modifiedDateFor(article: NonNullable<ReturnType<typeof getInsight>>): s
   return dates.length ? new Date(Math.max(...dates)).toISOString() : undefined;
 }
 
-// Search titles for the four pages flagged by the 2026-12-12 on-page audit.
+// Search-title overrides based on recorded on-page audits.
 // Preserve the editorial headings and canonical URLs.
 const searchTitles: Record<string, string> = {
   "real-estate-photography-crm-vs-production-management": "Real Estate Photography CRM vs Production Tools",
   "prevent-double-booked-photographers": "Prevent Double-Booked Photographers",
   "real-estate-photography-software-stack": "Real Estate Photography Software Stack",
-  "track-every-active-property-media-job": "Track Every Real Estate Photography Job"
+  "track-every-active-property-media-job": "Track Every Real Estate Photography Job",
+  "property-media-editing-queue": "Real Estate Photography Editing Queue"
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -105,6 +106,7 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
     </article>
     <section className="seo-wrap in-more"><p className="rf-eyebrow">MORE FROM PHOTOTRACKLY</p><h2>Keep exploring</h2>
       <p><Link href={`/insights#${topicFor(article)?.id || "operations"}`}>Browse this topic</Link> · <Link href="/insights">All insights</Link> · <Link href="/resources">Free property-media templates</Link></p>
+      {slug === "property-media-editing-queue" && <p>For the full job handoff, use the <Link href="/resources/shoot-to-delivery-checklist">free shoot-to-delivery checklist</Link> alongside your editing queue.</p>}
       {commercialOwner && <p>Considering a connected workflow for your team? <Link href={commercialOwner.href} data-track="article_cta_click" data-location="article_commercial">Explore {commercialOwner.label}</Link>. PhotoTrackly is in development, not available as production software today.</p>}<div>{relatedInsights(article).map(other => <Link key={other.slug} href={`/insights/${other.slug}`}>{other.title}<span aria-hidden="true">↗</span></Link>)}</div></section>
     <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">BOOK A DEMO</p><h2>Explore a connected workflow for your studio.</h2><p>Bring your current property-media workflow to a personalized PhotoTrackly demo. Product development is ongoing; confirm which capabilities can be demonstrated. If you prefer to talk later, request a callback.</p><a className="rf-button" href={DEMO_BOOKING_URL} data-track="demo_cta_click" data-location="article_demo">Book a demo <span aria-hidden="true">↗</span></a></div><LeadForm variant="footer" /></div></section>
   </main><footer><div className="seo-wrap rf-foot-inner"><Wordmark /><p>Property media work, connected.</p><div className="rf-footer-links"><Link href="/insights">Insights</Link><Link href="/resources">Resources</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/build-notes">Build notes</Link><Link href="/privacy">Privacy</Link><CookieSettingsButton /></div></div></footer><AnalyticsConsent /></div>;
