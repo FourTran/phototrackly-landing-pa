@@ -1,6 +1,6 @@
 import type { Insight } from './insights';
 
-// Unregistered editorial draft. Assign actual publication date only on release.
+// Editorial guide; publication date is assigned in the insights catalog.
 export const weeklyCapacityDraft: Insight = {
   "slug": "balance-photographer-editor-weekly-capacity",
   "category": "Team operations",
