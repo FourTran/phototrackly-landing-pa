@@ -43,28 +43,35 @@ test('production sitemap includes all insight URLs', async ({ request }) => {
 });
 
 
-test('software buying guide cites verified competitor product documentation without pretending PhotoTrackly is live', async ({ page }) => {
+test('software buying guide prioritizes practical evaluation and PhotoTrackly without competitor promotion', async ({ page }) => {
   await page.goto('/insights/evaluate-property-media-workflow-software');
-  await expect(page.getByRole('heading', { name: 'Compare the same journey across tools' })).toBeVisible();
-  const sources = page.getByRole('complementary', { name: 'Sources and further reading' });
-  await expect(sources.getByRole('link')).toHaveCount(9);
-  for (const [host, count] of Object.entries({ 'tonomo.io': 2, 'hdphotohub.com': 1, 'aryeo.com': 1, 'spiro.media': 2, 'skylineos.app': 1, 'opsicom.com': 1, 'ubookr.com': 1 })) {
-    await expect(sources.locator(`a[href*="${host}"]`)).toHaveCount(count);
+  const article = page.locator('article');
+  await expect(article.getByRole('heading', { name: 'Compare Real Estate Photography Software', exact: true })).toBeVisible();
+  await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/insights\/evaluate-property-media-workflow-software$/);
+  await expect(article.getByRole('heading', { name: 'How PhotoTrackly is approaching the property media workflow' })).toBeVisible();
+  await expect(article.getByRole('complementary', { name: 'Vendor documentation and test questions' })).toHaveCount(0);
+  await expect(article.getByRole('complementary', { name: 'Sources and further reading' })).toHaveCount(0);
+  await expect(article).not.toContainText(/Tonomo|HDPhotoHub|Aryeo|Spiro|Skyline OS|Opsicom|Ubookr/i);
+  await expect(article.locator('a[href^="http"]')).toHaveCount(0);
+  const example = page.getByRole('figure', { name: 'Illustrative job workflow example' });
+  await expect(example).toHaveCount(1);
+  await expect(example).toContainText('Floor-plan sources missing');
+  await expect(example.getByRole('link', { name: /Download the blank/ })).toHaveAttribute('href', '/worksheets/software-evaluation.csv');
+  await expect(example.locator('a[href="/worksheets/software-evaluation-example.csv"]')).toHaveCount(1);
+  const checklist = article.locator('.in-section').filter({ has: page.getByRole('heading', { name: 'Ten workflow checks before making a decision' }) });
+  await expect(checklist.getByRole('listitem')).toHaveCount(10);
+  for (const href of ['/real-estate-photography-business-software', '/real-estate-photography-workflow-software', '/real-estate-media-production-management', '/resources/shoot-to-delivery-checklist']) {
+    await expect(article.locator('.in-related a[href="' + href + '"]')).toBeVisible();
   }
-  const matrix = page.getByRole('complementary', { name: 'Vendor documentation and test questions' });
-  await expect(matrix.getByRole('row')).toHaveCount(8);
-  for (const vendor of ['Tonomo', 'HDPhotoHub', 'Aryeo', 'Spiro', 'Skyline OS', 'Opsicom', 'Ubookr']) {
-    await expect(matrix.getByRole('rowheader', { name: vendor })).toBeVisible();
-  }
-  await expect(matrix).toContainText('What vendor documentation shows');
-  await expect(matrix).toContainText('not independent demonstrations');
-  await expect(page.locator('article')).toContainText('PhotoTrackly itself is in development');
+  await expect(page.locator('.in-more')).not.toContainText(/Tonomo|HDPhotoHub|Aryeo|Spiro|Skyline OS|Opsicom|Ubookr/i);
+  await expect(article).toContainText('PhotoTrackly is in development');
+  await expect(article).toContainText('A demo is not access to released production software.');
+  await expect(page.getByRole('link', { name: /Book a demo/ }).last()).toBeVisible();
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
-  expect(schema.citation).toHaveLength(9);
-  expect(schema.dateModified).toBe('2026-10-13T00:00:00Z');
-  await expect(page.locator('time').last()).toHaveAttribute('datetime', '2026-10-13');
-  await expect(page.getByRole('heading', { name: 'Choose a software category and check migration requirements' })).toBeVisible();
-  expect(schema.citation.every((url: string) => url.startsWith('https://'))).toBe(true);
+  expect(schema.citation).toBeUndefined();
+  expect(schema.dateModified).toBe('2026-12-15T00:00:00.000Z');
+  await expect(page.locator('article time').last()).toHaveAttribute('datetime', '2026-12-15T00:00:00.000Z');
 });
 
 test('five expanded articles show original example figures and correctly dated source evidence', async ({ page }) => {
@@ -85,7 +92,7 @@ test('five expanded articles show original example figures and correctly dated s
     await expect(example.getByRole('link', { name: /Download the blank/ })).toHaveAttribute('href', /worksheets\/.*\.csv$/);
     await expect(example).toContainText('fictional sample data');
     const article = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
-    expect(article.dateModified).toBe(slug === 'evaluate-property-media-workflow-software' ? '2026-10-13T00:00:00Z' : '2026-10-12T00:00:00Z');
+    expect(article.dateModified).toBe(slug === 'evaluate-property-media-workflow-software' ? '2026-12-15T00:00:00.000Z' : '2026-10-12T00:00:00Z');
     await expect(page.locator('.in-section')).toHaveCount(insights.find(article => article.slug === slug)!.sections.length);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
   }
