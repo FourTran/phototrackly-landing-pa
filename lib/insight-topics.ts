@@ -24,6 +24,12 @@ export function commercialOwnerForInsight(article: Insight) {
 // Editorially selected next steps from verified indexed guides. Keep links
 // useful to readers; the generic topical ranking still fills unused slots.
 export const editorialNextSteps: Record<string, readonly string[]> = {
+  'evaluate-property-media-workflow-software': [
+    'property-media-job-triage',
+    'folders-not-production-management',
+    'deliver-floor-plans-with-property-photography',
+    'photographer-daily-shoot-capacity',
+  ],
   'real-estate-photography-editing-workflow': [
     'in-house-versus-outsourced-property-photo-editing',
     'prevent-property-editor-bottlenecks-busy-season',

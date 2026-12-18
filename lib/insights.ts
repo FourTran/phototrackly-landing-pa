@@ -1457,140 +1457,78 @@ const originalInsights: Insight[] = [
     ],
   },
   {
-    slug: 'evaluate-property-media-workflow-software',
-    category: 'Buying guide',
-    title: 'Compare Real Estate Photography Software',
-    description: 'Compare real estate photography software for scheduling, editing, QC and delivery, with primary-source evidence for Aryeo, Tonomo, Spiro and more.',
-    answer: 'To compare real estate photography software, start with the bottleneck: booking and scheduling, photographer-to-editor production, gallery delivery or whole-business coordination. Test one property job with photos, drone and floor plans through each shortlisted tool. Check handoff ownership, actual capability, regional availability, price and migration work; a vendor-published feature is not a proven trial result.',
-    intro: 'A long feature list does not show whether a coordinator can find the missing floor plan on a busy day. A realistic test job reveals where people would still need separate messages, spreadsheets and folders.',
-    image: '/images/insights/evaluate-property-media-workflow-software.webp',
-    imageAlt: 'Studio team comparing a property workflow with a sample job brief',
-    readingMinutes: 8,
-    sections: [
+    "slug": "evaluate-property-media-workflow-software",
+    "category": "Buying guide",
+    "title": "Compare Real Estate Photography Software",
+    "description": "Compare real estate photography software for studio operations, scheduling, editing, quality control and delivery using a practical workflow checklist.",
+    "answer": "Compare real estate photography software by testing how it handles a complete property job: ordered services, scheduling, photographer assignments, source files, editing, human quality review and delivery. Look for clear ownership, current instructions and reliable handoffs. Choose the system that solves your team's actual operational problems rather than the one with the longest feature list.",
+    "intro": "The appointment is booked. The photographer has finished the shoot. The editor is waiting for one missing file. The client wants to know when the listing media will be ready. Yet nobody can answer without checking a calendar, a shared folder and several messages. For a real estate photography business, choosing software is not simply about finding more features. It is about making each property job easier to coordinate, from the first request to the final approved delivery.",
+    "image": "/images/insights/evaluate-property-media-workflow-software.webp",
+    "imageAlt": "Studio team comparing a property workflow with a sample job brief",
+    "readingMinutes": 5,
+    "sections": [
       {
-        heading: 'Create a test job that exposes handoffs',
-        paragraphs: ['Use a fictional property and no real client data. Order photos, drone imagery and a floor plan. Set an appointment, assign a photographer, upload source files, send one item back for revision, approve the others, then prepare a client handoff.', 'Add a realistic change halfway through: the agent moves the appointment or changes a service. Ask whether everyone sees the updated scope and whether the original decision remains traceable.', 'Before the call, write down two roles, the expected deliverables and one decision that your studio cannot afford to lose. For a fictional three-service order, ask the presenter to demonstrate the coordinator view and the assigned editor view separately, then record whether an unrelated job remains inaccessible to that editor. A permission denied by design is a successful negative test, not a missing feature. Never use a real client address, access code or personal contact detail in a sample job.'],
-        bullets: ['Coordinator: can I see the next action and the person responsible?', 'Photographer: can I find the current access and service brief?', 'Editor: do I know what files and output are expected?', 'Reviewer: can I approve some items while requesting changes on others?', 'Delivery owner: can I tell exactly what is ready for the client?'],
+        "heading": "Start with the problems your studio needs to solve",
+        "paragraphs": [
+          "A growing studio may already have a reliable booking calendar and a convenient way to share media. The difficulty appears between those systems. A changed appointment does not reach the editor. A folder contains files but does not explain which service they belong to. A reviewer approves the photos while the floor plan is still outstanding.",
+          "Before comparing tools, identify where your team loses time or context. Can the coordinator see what is blocked? Does every deliverable have an owner? Can an editor find the latest instructions? Can the delivery owner distinguish finished work from approved work?",
+          "Those questions establish the requirements for your software evaluation."
+        ]
       },
       {
-        heading: 'Compare the same journey across tools',
-        paragraphs: [
-          'Run the same job in your current stack and each candidate tool. A simple 0–2 score for each handoff can make discussion concrete: 0 means the team must reconstruct it elsewhere; 1 means the information is present but awkward; 2 means the next person can act from the job record. The score is an internal decision aid, not an industry benchmark.',
-          'As of October 2026, first-party documentation illustrates different priorities: Tonomo and Ubookr publish booking and scheduling workflows; HDPhotoHub documents order-level and product-level task ownership; Aryeo describes centralised listing media; Spiro documents hands-on quality review; Skyline OS describes photographer and editor portals; and Opsicom describes a job record connecting the property, services, schedule and files.',
-          'These are vendor-published capabilities, not independently tested evaluations. Features can vary by subscription, region or product date. Demonstrate your exact workflow in a live trial, then verify support, billing, integrations and data portability for your country. PhotoTrackly itself is in development and cannot yet replace production tools.', 'Two concrete questions to add to the comparison: HDPhotoHub documents configurable team-member permissions, including order modification permissions; Spiro distinguishes tasks attached to the whole job from those attached to individual services. Ask a vendor to demonstrate both access boundaries and independent service progress; neither documentation page proves the complete scenario works for your studio.',
+        "heading": "Ten workflow checks before making a decision",
+        "paragraphs": [
+          "Score each demonstrated check from zero to two: zero means the team must reconstruct the information elsewhere; one means it is available but requires extra work; two means the responsible person can act with the job context intact. Record untested checks separately, not as passing or failing results. This is your own evaluation rubric, not an industry benchmark."
         ],
-        bullets: [
-          'Tonomo: demonstrate how a coordinator sees project status, photographer assignments and editor ownership.',
-          'HDPhotoHub: compare task dependencies, due dates and who receives ready-to-work notifications.',
-          'Aryeo: trace a listing with photos, video and floor plans, then test finding or re-delivering its media.',
-          'Spiro: trace a human quality-review correction before a final client handoff.',
-          'Skyline OS: trace a photographer accepting a job and handing RAW files to an editor, then an editor returning finals for human QC.',
-          'Opsicom: confirm that property, services, price, schedule and assets stay attached to the same job without re-entry.',
-          'Ubookr: test contractor online booking, changed appointments, storage and reporting within your actual Australian operating needs.',
-          'Your current stack: include calendars, messaging and folders in the scorecard; compare real handoff problems rather than marketing checklists.',
-          'For every vendor, label each capability demonstrated in a trial, documented by the provider, not verified, or only promised; record the evidence date and the feature tier actually offered.',
-        ],
-        table: { headers: ['Checkpoint', 'What to demonstrate', 'Evidence to record'], rows: [
-          ['Brief to schedule', 'Property, services, time and access travel together.', 'Extra messages required'],
-          ['Shoot to edit', 'Source sets and editing instructions are identifiable.', 'Missing context or manual copying'],
-          ['Edit to review', 'Revision ownership and approval are separate states.', 'Unclear or duplicated decisions'],
-          ['Review to delivery', 'Only agreed final media reaches the client.', 'Packaging and access checks'],
-        ] },
+        "bullets": [
+          "1. Order: can one job contain all requested services without duplication?",
+          "2. Schedule: does a changed appointment preserve the latest access instructions?",
+          "3. Source intake: can the team identify a missing set of files?",
+          "4. Assignment: does each service have a responsible person and a due time?",
+          "5. Revision: can one deliverable return for changes without resetting approved items?",
+          "6. Quality review: are uploaded, reviewed and approved files distinguishable?",
+          "7. Partial delivery: can an agreed subset be sent while outstanding services stay visible?",
+          "8. Version history: can the reviewer locate the exact approved version?",
+          "9. Exceptions and access: can the coordinator find blocked work, while users see only what their role permits?",
+          "10. Final delivery: can the owner verify the package, recipient and recorded handoff?"
+        ]
       },
       {
-        heading: 'Choose a software category and check migration requirements',
-        paragraphs: [
-          'Booking-first solutions emphasise client ordering and team calendars. Post-production-focused tools emphasise RAW files, editor queues, revisions and QC. Delivery-focused tools organise approved media for agents. Broad operations systems connect multiple stages around the same property job. These categories overlap: never infer that one tool lacks a feature just because its marketing highlights another.',
-          'If you already have a booking portal but cannot tell which editor owns a revision, trial production and QC evidence first. If the team is double-booked, trial calendar and assignment controls. If every stage is disconnected, check whether the vendor stores the brief, source assets, decision history and final handoff on a common job record.',
-          'A good demo can still fail during migration. Ask how existing clients, ordered services, historical deliveries, appointments and files move into the product, which integrations are live, how data is exported, and which functions stay manual. Check your actual country, currency and tax requirements before adopting pricing or payment claims.',
-          'Include the people who perform the handoffs in the evaluation. A studio owner may like the dashboard while the editor still lacks the instructions needed to complete the work.',
-        ],
+        "heading": "Choose a system that matches the way you work",
+        "paragraphs": [
+          "If your main difficulty is double-booking, prioritize schedule and assignment controls. If it is production coordination, focus on source files, revision ownership, approval and delivery readiness. If the whole process is fragmented, investigate how the ordered services, people and decisions can stay connected.",
+          "Compare costs using your real order volume, number of team members, storage requirements, regional support and migration work. Ask how you can export your records and move unfinished jobs. A low subscription price may not justify a workflow that still requires substantial manual coordination."
+        ]
       },
       {
-        heading: 'Ten workflows to test and how to make a decision with known gaps',
-        paragraphs: [
-          'A buyer-intent demo should reproduce the moments where property-media work actually breaks. Use the same fictional job in every product so the comparison measures handoffs rather than presentation quality.',
-          'For each test, record whether the workflow is demonstrated in the product, documented only by the vendor, requires a workaround, or remains unknown. This makes the evaluation useful to an operations buyer and keeps marketing claims separate from observed evidence.',
-          'Record which problems the tool solves now, which require a workaround, and which are only planned. Set a short trial outcome such as “a coordinator can answer the next owner and readiness for every test job.” Do not choose solely on a generic AI label or a promised automation.',
-          'Keep a source-and-status ledger for each comparison claim. Separate (1) vendor documentation checked on a recorded date, (2) a feature actually observed by your team in a working trial, (3) functionality only on a provider roadmap, and (4) anything still unknown. Do not promote a third-party marketing description to a demonstrated result.',
-          'Use the same fictional photos-plus-drone-plus-floor-plan job to compare checkpoints. For example, note whether a missing floor-plan file blocks only that deliverable or whether the whole job appears ready: record who noticed, who owned the fix and which final version the reviewer approved. The result is a reusable evaluation method, not measured PhotoTrackly customer performance.', 'Worked acceptance example: the coordinator expects 25 photos, six drone images and a floor plan. At review, the photos pass and the drone images need one correction; the floor plan has not arrived. Before: the studio sees a single editing status and has to message three people. After a successful evaluation: the reviewer can show the approved photo version, name the drone revision owner and keep the floor-plan service open. Test reopening the record in a new session, an editor attempting an unauthorized order change, and the final delivery owner inspecting what is actually approved. Record the displayed result, role, date, workaround and unresolved question for each checkpoint; mark an unavailable action untested rather than giving it a passing score. These are illustrative acceptance criteria, not verified product functionality.',
-        ],
-        bullets: [
-          '1. New order: create one property with photos, drone and a floor plan without duplicating the job.',
-          '2. Scheduling: assign a qualified photographer and then reschedule the appointment without leaving stale instructions.',
-          '3. Source intake: identify one missing source set before editing begins.',
-          '4. Editor assignment: show who owns each deliverable and when it is due.',
-          '5. Revision: return one item for correction while the other deliverables keep their approved state.',
-          '6. QC: distinguish uploaded, reviewed, revision-needed and approved files.',
-          '7. Partial delivery: release approved photos while keeping an outstanding video visibly open only when the client has agreed.',
-          '8. Version recovery: locate the exact version that was previously approved and delivered.',
-          '9. Exception handling: surface a blocked or overdue job without manually opening every project.',
-          '10. Final handoff: verify the client-facing package, record what was sent and preserve the delivery event.',
-        ],
-      },
+        "heading": "How PhotoTrackly is approaching the property media workflow",
+        "paragraphs": [
+          "PhotoTrackly is being built for real estate photography and property media teams that need a clearer view of daily work. The planned approach is a connected property job, rather than a collection of disconnected appointment, file and status records.",
+          "The intended workflow brings the property brief and ordered services together with scheduling and photographer assignments. Production coordination focuses on expected source materials, the person responsible for editing, outstanding revisions and human review. Delivery readiness is intended to remain connected to those decisions.",
+          "For a studio owner, the goal is to understand what is happening across active jobs. For a coordinator, it is to know the next action and who owns it. For editors and reviewers, it is to have the context needed to complete their part of the job. This is the planned product direction, not a claim that every capability is already released or that any customer has achieved measured results.",
+          "Explore the part of your workflow you want to improve: PhotoTrackly's planned studio operations software, shoot-to-delivery workflow software, or production management for editing and review."
+        ]
+      }
     ],
-    vendorEvidence: [
+    "closing": "Start with one challenging job and use the evaluation worksheet to compare your current tools with any proposed replacement. Keep the steps that work today, and look for evidence that a new system makes the difficult handoffs clearer. Book a personalized PhotoTrackly demo to discuss your studio's workflow, or request a callback if a call is not convenient. PhotoTrackly is in development; use the demo to confirm which capabilities can be demonstrated today. A demo is not access to released production software.",
+    "related": [
       {
-        vendor: 'Skyline OS',
-        publishedCapability: 'Its team-management page describes photographer accept/decline assignments and RAW upload, plus an editor portal for retrieving RAW files, uploading edits and submitting work for human QC.',
-        testQuestion: 'Can a real order trace photographer acceptance, RAW receipt, editor assignment, revision notes and final approval without shifting between tools?',
-        sourceUrl: 'https://www.skylineos.app/features/team-management',
+        "href": "/resources/shoot-to-delivery-checklist",
+        "label": "Use the shoot-to-delivery checklist"
       },
       {
-        vendor: 'Opsicom',
-        publishedCapability: 'Its jobs page describes a booking becoming a job with the client, property, services, price and schedule attached, with files and history added as production progresses.',
-        testQuestion: 'When a service, appointment or file version changes, does that same job record preserve the responsible owner, decision and final client handoff?',
-        sourceUrl: 'https://www.opsicom.com/product/jobs',
+        "href": "/real-estate-photography-business-software",
+        "label": "Explore planned studio operations software"
       },
       {
-        vendor: 'Ubookr',
-        publishedCapability: 'Its real-estate industry page describes online contractor calendar bookings, changing bookings, mobile job details, notifications, reporting and digital asset storage.',
-        testQuestion: 'Can an Australian studio schedule contractors, change a property appointment, export activity and deliver the right media without losing current job details?',
-        sourceUrl: 'https://ubookr.com/industries/software-for-real-estate',
+        "href": "/real-estate-photography-workflow-software",
+        "label": "Explore the planned shoot-to-delivery workflow"
       },
       {
-        vendor: 'Tonomo',
-        publishedCapability: 'Its scheduling pages describe automated assignments, calendar availability, travel-aware scheduling and support for multiple photographers on a shoot.',
-        testQuestion: 'Which service/skill/location rules can a coordinator override, and what happens after a late reschedule?',
-        sourceUrl: 'https://www.tonomo.io/features/scheduling',
-      },
-      {
-        vendor: 'HDPhotoHub',
-        publishedCapability: 'Its help center documents order-level and product-level workflow tasks, assigned owners, due dates and ready-to-work email notifications.',
-        testQuestion: 'Can editors and reviewers see which task is ready, overdue, blocked or waiting on another service?',
-        sourceUrl: 'https://support.hdphotohub.com/hc/en-us/articles/37685771899668-Using-Workflow-Tasks',
-      },
-      {
-        vendor: 'Aryeo',
-        publishedCapability: 'Its content-management page describes centralized listing media including photography, video, 3D tours and floor plans, with search and re-delivery.',
-        testQuestion: 'Can a team recover the correct approved file version when an agent asks for a revision after delivery?',
-        sourceUrl: 'https://www.aryeo.com/products/content-management',
-      },
-      {
-        vendor: 'Spiro',
-        publishedCapability: 'Its help center describes a manual QC flow: inspect a property gallery, correct images, re-upload fixed files and initiate client delivery.',
-        testQuestion: 'Can a reviewer tell exactly which assets were revised and what was approved before releasing the client package?',
-        sourceUrl: 'https://support.spiro.media/en/articles/9325414-qc-and-delivery-process-in-spiro',
-      },
-    ],
-    sources: [
-      { label: 'Skyline OS — Team management and editor portals', url: 'https://www.skylineos.app/features/team-management' },
-      { label: 'Opsicom — Project and job management', url: 'https://www.opsicom.com/product/jobs' },
-      { label: 'Ubookr — Real estate booking and contractor scheduling', url: 'https://ubookr.com/industries/software-for-real-estate' },
-      { label: 'Tonomo — Real estate photography project management', url: 'https://www.tonomo.io/features/project-management' },
-      { label: 'Tonomo — Scheduling software', url: 'https://www.tonomo.io/features/scheduling' },
-      { label: 'HDPhotoHub — Using Workflow Tasks', url: 'https://support.hdphotohub.com/hc/en-us/articles/37685771899668-Using-Workflow-Tasks' },
-      { label: 'Aryeo — Real estate media content management', url: 'https://www.aryeo.com/products/content-management' },
-      { label: 'Spiro — Real estate media business software', url: 'https://spiro.media/' },
-      { label: 'Spiro — QC and delivery process', url: 'https://support.spiro.media/en/articles/9325414-qc-and-delivery-process-in-spiro' },
-      { label: 'HDPhotoHub — Team Member Permissions', url: 'https://support.hdphotohub.com/hc/en-us/articles/37651439945748-Team-Member-Permissions' },
-      { label: 'Spiro — Job and service workflow tasks', url: 'https://support.spiro.media/en/articles/8380904-how-to-create-a-workflow-task-in-the-task-builder' },
-    ],
-    closing: 'Shortlist for your real bottleneck and local market, then run the same fictional job through every candidate. Record each demo result, current tier, export options and remaining manual work. These vendor pages are sources to verify, not proof of customer outcomes. Book a personalized PhotoTrackly demo to discuss your hardest service handoff and ask which steps can be demonstrated today. PhotoTrackly remains in development; a demo is not production access.' ,
-    related: [
-      { href: '/resources/shoot-to-delivery-checklist', label: 'Use the shoot-to-delivery checklist' },
-      { href: '/real-estate-photography-business-software', label: 'See PhotoTrackly’s planned first-release scope' },
-    ],
+        "href": "/real-estate-media-production-management",
+        "label": "Explore planned editing, revision and QC coordination"
+      }
+    ]
   },
 ];
 const published = (articles: Insight[], publishedAt: string): Insight[] => articles.map(article => ({ ...article, publishedAt: article.publishedAt ?? publishedAt }));
