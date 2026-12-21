@@ -1,3 +1,4 @@
+import { listingAgentHandoffDraft } from './insights-listing-agent-handoff-draft';
 import { weeklyCapacityDraft } from './insights-weekly-capacity-draft';
 import { workflowTemplateChangeDraft } from './insights-workflow-template-change-draft';
 import { multiLocationPermissionsDraft } from './insights-multi-location-permissions-draft';
@@ -1609,6 +1610,7 @@ export const insights: Insight[] = [
   ...published([multiLocationPermissionsDraft], '2026-12-15'),
   ...published([workflowTemplateChangeDraft], '2026-12-16'),
   ...published([weeklyCapacityDraft], '2026-12-17'),
+  ...published([listingAgentHandoffDraft], '2026-12-21'),
 ];
 export const insightSlugs = insights.map(article => article.slug);
 export function getInsight(slug: string) { return insights.find(article => article.slug === slug); }
