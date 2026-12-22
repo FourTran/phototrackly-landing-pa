@@ -25,6 +25,7 @@ function modifiedDateFor(article: NonNullable<ReturnType<typeof getInsight>>): s
     article.slug === 'tonomo-alternatives-real-estate-photography' ? '2026-12-16' : undefined,
     article.slug === 'real-estate-photography-software-pricing-models' ? '2026-12-17' : undefined,
     article.slug === 'track-every-active-property-media-job' ? '2026-12-10' : undefined,
+    article.slug === 'schedule-multiple-property-photographers' ? '2026-12-22' : undefined,
   ].filter((value): value is string => !!value);
   const published = article.publishedAt ? Date.parse(article.publishedAt) : NaN;
   if (!Number.isFinite(published)) return undefined;
