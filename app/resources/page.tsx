@@ -8,17 +8,18 @@ import { Wordmark } from '@/components/prelaunch/primitives';
 import { resources } from '@/lib/resources';
 import { siteUrl } from '@/lib/site';
 import { CAPACITY_PLANNER_PATH, CAPACITY_PLANNER_TITLE, CAPACITY_PLANNER_DESCRIPTION } from '@/lib/studio-capacity';
+import { studioCalculators } from '@/lib/studio-calculators';
 import '@/components/marketing/prelaunch.css';
 import '@/components/marketing/seo-page.css';
 import '@/components/marketing/insights.css';
 
-export const metadata: Metadata = { title: 'Resources for Property Media Teams', description: 'Practical property media job checklists and templates for shoot planning, photographer handoffs, editing review and delivery.', alternates: { canonical: '/resources' }, openGraph: { title: 'Resources for Property Media Teams', description: 'Practical property media job checklists and templates for shoot planning, photographer handoffs, editing review and delivery.', url: '/resources' } };
+export const metadata: Metadata = { title: 'Resources for Property Media Teams', description: 'Free calculators, practical checklists and templates for property media teams: capacity, job profitability, software costs and production handoffs.', alternates: { canonical: '/resources' }, openGraph: { title: 'Resources for Property Media Teams', description: 'Free calculators, practical checklists and templates for property media teams: capacity, job profitability, software costs and production handoffs.', url: '/resources' } };
 export default function ResourcesPage() {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Resources for Property Media Teams',
-    description: 'Practical property media job checklists and templates for shoot planning, photographer handoffs, editing review and delivery.',
+    description: 'Free calculators, practical checklists and templates for property media teams: capacity, job profitability, software costs and production handoffs.',
     url: `${siteUrl()}/resources`,
     isPartOf: { '@type': 'WebSite', '@id': `${siteUrl()}/#website` },
     mainEntity: {
@@ -28,7 +29,7 @@ export default function ResourcesPage() {
         position: index + 1,
         name: item.title,
         url: `${siteUrl()}/resources/${item.slug}`,
-      })), { '@type': 'ListItem', position: resources.length + 1, name: CAPACITY_PLANNER_TITLE, url: `${siteUrl()}${CAPACITY_PLANNER_PATH}` }],
+      })), { '@type': 'ListItem', position: resources.length + 1, name: CAPACITY_PLANNER_TITLE, url: `${siteUrl()}${CAPACITY_PLANNER_PATH}` }, ...studioCalculators.map((tool, index) => ({ '@type': 'ListItem', position: resources.length + 2 + index, name: tool.title, url: siteUrl() + tool.path }))],
     },
   };
   return <div className="pl reference-site"><Navigation /><main id="main" className="seo-main">
@@ -51,6 +52,7 @@ export default function ResourcesPage() {
         <p>Already working with a real process? <Link href="/contact">Share a specific workflow question or correction</Link> without including confidential client or property data.</p>
       </section>
       <section className="resource-takeaway"><p className="rf-eyebrow">FREE INTERACTIVE TOOL</p><h2><Link href={CAPACITY_PLANNER_PATH}>{CAPACITY_PLANNER_TITLE}</Link></h2><p>{CAPACITY_PLANNER_DESCRIPTION}</p><Link href={CAPACITY_PLANNER_PATH}>Open the free planner ↗</Link></section>
+      <section className="resource-grid" aria-label="Free studio cost calculators">{studioCalculators.map(tool => <article key={tool.kind}><span>FREE / CALCULATOR</span><h2><Link href={tool.path}>{tool.title}</Link></h2><p>{tool.description}</p><Link href={tool.path}>Open calculator ↗</Link></article>)}</section>
       <div className="resource-grid">{resources.map((item, index) => <article key={item.slug}><span>0{index + 1} / GUIDE</span><h2><Link href={`/resources/${item.slug}`}>{item.title}</Link></h2><p>{item.description}</p><Link href={`/resources/${item.slug}`}>Read guide <span aria-hidden="true">↗</span></Link></article>)}</div><p className="in-resource-link">Want the reasoning behind the workflow? <Link href="/insights">Read the operations insights</Link>.</p></section>
     <section className="seo-signup" id="early-access"><div className="seo-wrap seo-signup-grid"><div><p className="rf-eyebrow">BOOK A DEMO</p><h2>Explore a connected workflow for your studio.</h2><p>Bring a current workflow or a sample job to a personalized PhotoTrackly demo. Product development is ongoing; confirm which capabilities can be demonstrated. Prefer to talk later? Request a callback.</p><a className="rf-button" href={DEMO_BOOKING_URL} data-track="demo_cta_click" data-location="resources_hub_demo">Book a demo <span aria-hidden="true">↗</span></a></div><LeadForm variant="footer" /></div></section>
   </main><footer><div className="seo-wrap rf-foot-inner"><Wordmark /><p>Property media work, connected.</p><div className="rf-footer-links"><Link href="/insights">Insights</Link><Link href="/contact">Contact</Link><Link href="/build-notes">Build notes</Link><Link href="/privacy">Privacy</Link><CookieSettingsButton /><Link href="/">Home</Link></div></div></footer><AnalyticsConsent /></div>;
