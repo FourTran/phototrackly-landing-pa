@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         article.slug === 'tonomo-alternatives-real-estate-photography' ? Date.parse('2026-12-16') : 0,
         article.slug === 'real-estate-photography-software-pricing-models' ? Date.parse('2026-12-17') : 0,
         article.slug === 'track-every-active-property-media-job' ? Date.parse('2026-12-10T00:00:00Z') : 0,
+        article.slug === 'schedule-multiple-property-photographers' ? Date.parse('2026-12-22') : 0,
         workflowExamples[article.slug]?.updatedAt
           ? Date.parse(`${workflowExamples[article.slug].updatedAt}T00:00:00Z`)
           : Object.prototype.hasOwnProperty.call(workflowExamples, article.slug) ? originalResourceExamplesUpdated.getTime() : 0,
