@@ -4,6 +4,7 @@ import { marketingPageSlugs } from '@/lib/marketing-pages';
 import { resourceSlugs } from '@/lib/resources';
 import { insights } from '@/lib/insights';
 import { workflowExamples } from '@/lib/workflow-examples';
+import { CAPACITY_PLANNER_PATH } from '@/lib/studio-capacity';
 
 // Use recorded substantive content-update dates, never a build-time "last modified" value.
 // Milestone 2 refreshed homepage and four commercial-page copy on October 13.
@@ -33,7 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${origin}/${slug}`,
       lastModified: homepageAndCommercialContentUpdated,
     })),
-    { url: `${origin}/resources`, lastModified: contentHubsUpdated },
+    { url: `${origin}/resources`, lastModified: new Date('2026-12-22') },
+    { url: `${origin}${CAPACITY_PLANNER_PATH}`, lastModified: new Date('2026-12-22') },
     ...resourceSlugs.map(slug => ({
       url: `${origin}/resources/${slug}`,
       lastModified: resourceSharingUpdated,
