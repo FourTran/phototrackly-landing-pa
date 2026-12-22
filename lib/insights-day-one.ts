@@ -75,12 +75,84 @@ export const dayOneInsights: Insight[] = [
     intro: 'An empty calendar slot is only one input. Two jobs can overlap through travel, a specialty service or a late source-file handoff even when their on-site times do not collide.',
     image: '/images/insights/schedule-multiple-property-photographers.webp', imageAlt: 'Photographers planning assignments together over a city map', readingMinutes: 6,
     sections: [
-      { heading: 'Collect the constraints for each request', paragraphs: ['Start with property location and access hours, service list, likely shoot duration, client deadline, photographer working windows and travel between jobs. Mark services requiring a specific person or separate appointment. Keep tentative requests distinct from confirmed bookings.'], bullets: ['Who can perform the exact service mix?', 'Is there enough travel and preparation time?', 'Does the assigned person have the current brief?', 'Can production still meet the promised delivery?'] },
-      { heading: 'Assign and confirm in one sequence', paragraphs: ['Offer only slots that meet the real constraints. Hold the selected slot while confirming access, then assign the photographer with the full service and contact brief. Ask for acknowledgement; a name on a calendar is not proof the brief was received.', 'When a client reschedules, recheck travel, skills, upload cutoff and editor capacity. Record who accepted the new time.'] },
-      { heading: 'Illustrative three-photographer day', paragraphs: ['Suppose two people can capture standard photos and one also handles a specialty service. The specialty order gets checked against that person’s availability first. Two nearby photo jobs can then be assigned with enough travel between them. If access to the first property moves later, the coordinator tests the entire affected sequence before confirming a new time.', 'This is a scheduling example, not a promise that PhotoTrackly automatically optimizes routes.'] },
-      { heading: 'Audit tomorrow before leaving today', paragraphs: ['Check unacknowledged assignments, missing access details, tentative holds and service mismatches. A simple exception list is more useful than opening every calendar event.'], bullets: ['Flag any double-booked person or overlapping travel window.', 'Check that every specialist service has an owner.', 'Confirm the client and photographer have the same time zone and address.'] },
+  {
+    "heading": "Collect constraints and build an eligibility matrix",
+    "paragraphs": [
+      "Begin with the original constraints: location, access window, services, travel, expected shoot duration, working hours, client deadline and downstream production capacity. Mark each request tentative until its full service mix has a feasible assignment. Maintain a simple photographer-by-service eligibility matrix with a named owner for updates; a free calendar slot alone does not establish eligibility.",
+      "Tonomo's September 2026 skillset documentation illustrates this distinction: configured eligibility is service-specific and still depends on availability and other scheduling rules. Its scheduler documentation describes external calendar events, service filters and order details. Use these as examples when comparing scheduling tools, not a promise of PhotoTrackly automation."
     ],
-    closing: 'Team scheduling succeeds when a feasible appointment carries the complete property job with it.',
+    "bullets": [
+      "Check skills and equipment for all ordered services.",
+      "Confirm access, travel and preparation time.",
+      "Reserve production capacity and record the client commitment."
+    ]
+  },
+  {
+    "heading": "Confirm a feasible sequence, not just a free appointment",
+    "paragraphs": [
+      "For every candidate assignment, work backwards from the next appointment and include departure, travel and preparation time. Distinguish a booking rule from a manual exception: Tonomo documents that its staff scheduler can override eligibility and availability rules. If your chosen tool allows overrides, require a coordinator to record the reason, obtain acknowledgement and recheck downstream commitments before confirming.",
+      "Send the photographer the current brief and require acknowledgement for material changes. Keep one confirmed version of the appointment, scope and next production owner. When a reschedule arrives, verify affected travel, skills, access and editor cutoff rather than updating the calendar alone."
+    ]
+  },
+  {
+    "heading": "Worked example: three photographers and one specialist",
+    "paragraphs": [
+      "Imagine two general photographers, A and B, and C, the only photographer qualified for a requested specialist service. A has a 9:00–10:00 photo shoot and a confirmed 10:45 appointment; travel and setup require 35 minutes. The first client asks to start at 9:20. A would finish at 10:20 and reach the next appointment at 10:55, ten minutes late. A calendar with only capture duration might still show no overlap.",
+      "Before confirming the change, the coordinator checks B's 9:20 availability, service eligibility, travel and brief acknowledgement, and keeps C available for the specialist order. If B cannot accept, offer the first client another feasible time or obtain an agreed change to the second appointment. Reserve the corresponding editing and review windows. The numbers are fictional, not a measured customer outcome or automatic routing claim."
+    ],
+    "table": {
+      "headers": [
+        "Candidate",
+        "Constraint",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A",
+          "10-minute arrival conflict",
+          "Do not confirm unchanged sequence"
+        ],
+        [
+          "B",
+          "Verify availability, skills and travel",
+          "Reassign only after acceptance"
+        ],
+        [
+          "C",
+          "Only specialist qualified",
+          "Preserve specialist capacity"
+        ]
+      ]
+    }
+  },
+  {
+    "heading": "Audit tomorrow and test the exception in a demo",
+    "paragraphs": [
+      "At the end of each day, review tentative holds, unacknowledged briefs, service mismatches, missing access information and delivery promises affected by changes. Give each exception an owner and a decision deadline. A feasible schedule includes a handoff to production; the calendar does not prove that the editor is ready.",
+      "Bring an anonymized three-photographer day to a personalized PhotoTrackly demo. Ask which steps for service context, manual assignment and downstream job visibility can be demonstrated today. PhotoTrackly is in development; automated matching, route optimization and calendar integrations are not promised here."
+    ],
+    "bullets": [
+      "Check travel and time zones for every affected appointment.",
+      "Confirm the photographer and coordinator share the current brief.",
+      "Record the reassignment decision and verify the next production owner."
+    ]
+  }
+],
+    closing: "Book a personalized PhotoTrackly demo to discuss your hardest photographer reassignment and production handoff. A demo is not production access; if you prefer, request a callback.",
+    sources: [
+  {
+    "label": "Tonomo documentation — photographer service skillsets",
+    "url": "https://support.tonomo.io/articles/1132603066-how-do-i-set-up-photographer-skillsets"
+  },
+  {
+    "label": "Tonomo documentation — scheduler",
+    "url": "https://support.tonomo.io/articles/2633542653-how-do-i-use-the-scheduler"
+  },
+  {
+    "label": "Tonomo documentation — staff order creation and manual overrides",
+    "url": "https://support.tonomo.io/articles/7223147137-how-do-i-create-an-order-for-a-customer"
+  }
+],
     related: [{ href: '/insights/multi-service-shoot-scheduling', label: 'Check a multi-service shoot brief' }, { href: '/real-estate-photography-scheduling-software', label: 'Explore planned scheduling' }],
   },
   {
