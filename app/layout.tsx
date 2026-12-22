@@ -11,6 +11,7 @@ import { insights } from '@/lib/insights';
 import { resourceSlugs } from '@/lib/resources';
 import { marketingPageSlugs } from '@/lib/marketing-pages';
 import { CAPACITY_PLANNER_PATH } from '@/lib/studio-capacity';
+import { studioCalculators } from '@/lib/studio-calculators';
 import './globals.css';
 
 // Self-host fonts at build time instead of blocking mobile rendering on a Google CSS request.
@@ -35,6 +36,7 @@ const telemetryPublicPaths = ['/', '/about', '/contact', '/build-notes', '/priva
   ...marketingPageSlugs.map(slug => `/${slug}`),
   ...insights.map(article => `/insights/${article.slug}`),
   ...resourceSlugs.map(slug => `/resources/${slug}`),
+  ...studioCalculators.map(tool => tool.path),
 ];
 
 export default function RootLayout({ children }: { children: ReactNode }) {
