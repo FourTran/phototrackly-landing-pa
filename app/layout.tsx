@@ -10,6 +10,7 @@ import { siteUrl } from '@/lib/site';
 import { insights } from '@/lib/insights';
 import { resourceSlugs } from '@/lib/resources';
 import { marketingPageSlugs } from '@/lib/marketing-pages';
+import { CAPACITY_PLANNER_PATH } from '@/lib/studio-capacity';
 import './globals.css';
 
 // Self-host fonts at build time instead of blocking mobile rendering on a Google CSS request.
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f5f7f4' };
 
-const telemetryPublicPaths = ['/', '/about', '/contact', '/build-notes', '/privacy', '/insights', '/resources',
+const telemetryPublicPaths = ['/', '/about', '/contact', '/build-notes', '/privacy', '/insights', '/resources', CAPACITY_PLANNER_PATH,
   ...marketingPageSlugs.map(slug => `/${slug}`),
   ...insights.map(article => `/insights/${article.slug}`),
   ...resourceSlugs.map(slug => `/resources/${slug}`),
