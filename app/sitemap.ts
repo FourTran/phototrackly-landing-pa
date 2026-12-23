@@ -4,6 +4,8 @@ import { marketingPageSlugs } from '@/lib/marketing-pages';
 import { resourceSlugs } from '@/lib/resources';
 import { insights } from '@/lib/insights';
 import { workflowExamples } from '@/lib/workflow-examples';
+import { CAPACITY_PLANNER_PATH } from '@/lib/studio-capacity';
+import { studioCalculators } from '@/lib/studio-calculators';
 
 // Use recorded substantive content-update dates, never a build-time "last modified" value.
 // Milestone 2 refreshed homepage and four commercial-page copy on October 13.
@@ -12,7 +14,7 @@ import { workflowExamples } from '@/lib/workflow-examples';
 // Resource guides gained new, visible source and sharing guidance on October 13. Earlier article dates are retained.
 const homepageAndCommercialContentUpdated = new Date('2026-12-11T05:40:23Z'); // Verified demo CTA release, PR #88.
 const articleNavigationUpdated = new Date('2026-10-07T19:39:45Z');
-const buyingGuideUpdated = new Date('2026-12-15');
+const buyingGuideUpdated = new Date('2026-12-23');
 const resourceSchemaUpdated = new Date('2026-10-08T07:41:41Z');
 const contentHubsUpdated = new Date('2026-11-11T09:10:00Z');
 const originalResourceExamplesUpdated = new Date('2026-10-12T00:00:00Z');
@@ -33,7 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${origin}/${slug}`,
       lastModified: homepageAndCommercialContentUpdated,
     })),
-    { url: `${origin}/resources`, lastModified: contentHubsUpdated },
+    { url: `${origin}/resources`, lastModified: new Date('2026-12-22') },
+    { url: `${origin}${CAPACITY_PLANNER_PATH}`, lastModified: new Date('2026-12-22') },
+    ...studioCalculators.map(tool => ({ url: `${origin}${tool.path}`, lastModified: new Date('2026-12-22') })),
     ...resourceSlugs.map(slug => ({
       url: `${origin}/resources/${slug}`,
       lastModified: resourceSharingUpdated,
@@ -47,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         article.slug === 'tonomo-alternatives-real-estate-photography' ? Date.parse('2026-12-16') : 0,
         article.slug === 'real-estate-photography-software-pricing-models' ? Date.parse('2026-12-17') : 0,
         article.slug === 'track-every-active-property-media-job' ? Date.parse('2026-12-10T00:00:00Z') : 0,
+        article.slug === 'schedule-multiple-property-photographers' ? Date.parse('2026-12-22') : 0,
         workflowExamples[article.slug]?.updatedAt
           ? Date.parse(`${workflowExamples[article.slug].updatedAt}T00:00:00Z`)
           : Object.prototype.hasOwnProperty.call(workflowExamples, article.slug) ? originalResourceExamplesUpdated.getTime() : 0,

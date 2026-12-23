@@ -32,7 +32,7 @@ test('sample stages, reference board and FAQs work with the keyboard', async ({ 
   await expect(page.locator('.rf-product-view')).toContainText('9 Olive Lane');
   await expect(page.locator('.rf-product-view')).toContainText('Illustrative concept');
   await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
-  await expect(page.locator('#faq details').first()).toContainText('It is in development.');
+  await expect(page.locator('#faq details').first()).toContainText('PhotoTrackly is in development; a demo does not mean production access is available.');
   await page.locator('#faq summary').nth(3).click();
   await expect(page.locator('#faq details').nth(3)).toContainText('manual assignment');
 });
@@ -142,7 +142,7 @@ test('navigation, headings, image text and layouts work at small and wide widths
   }
   await expect(page.locator('h1')).toHaveCount(1);
   expect(await page.locator('.pl img:not([alt]), .pl img[alt=""]').count()).toBe(0);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /property media/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Planned real estate photography workflow software/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^http:\/\/localhost:3000\/?$/);
   expect(await page.getByRole('form').count()).toBe(2);
 });
@@ -174,7 +174,9 @@ test('reference typography, section order and all five original photographs are 
   await expect(page.locator('.rf-pv-metrics')).toContainText('08');
   await expect(page.locator('.seo-home-links')).toHaveCount(2);
   await expect(page.locator('.seo-home-grid a')).toHaveCount(8);
-  await expect(page.locator('.in-home-list a')).toHaveCount(8);
+  await expect(page.locator('.in-home-list a')).toHaveCount(10);
+  await expect(page.locator('.in-home-list a[href="/insights/real-estate-photography-software-pricing-models"]')).toHaveCount(1);
+  await expect(page.locator('.in-home-list a[href="/insights/tonomo-alternatives-real-estate-photography"]')).toHaveCount(1);
   expect(await page.locator('.pl main > section').count()).toBe(13);
 });
 

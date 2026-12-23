@@ -10,13 +10,14 @@ test('homepage identity, trust pages and article metadata are consistent', async
   await page.goto('/about');
   await expect(page.getByRole('heading', { name: 'PhotoTrackly editorial', exact: true })).toBeVisible();
   await page.goto('/contact');
-  await expect(page.getByRole('form', { name: 'Early-access registration' })).toBeVisible();
+  await expect(page.getByRole('form', { name: 'Contact request' })).toBeVisible();
   await page.goto('/insights/property-media-job-triage');
   const article = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
   expect(article.author).toMatchObject({ name: 'PhotoTrackly editorial' });
   expect(article.datePublished).toBe('2026-10-02T07:12:50Z');
   await expect(page.locator('time').first()).toHaveAttribute('datetime', article.datePublished);
-  await expect(page.locator('time').last()).toHaveAttribute('datetime', '2026-10-12');
+  expect(article.dateModified).toBeUndefined();
+  await expect(page.locator('article time')).toHaveCount(1);
   expect(await page.locator('.in-more > div a').count()).toBeLessThanOrEqual(4);
   const sitemap = await request.get('/sitemap.xml');
   expect(await sitemap.text()).toContain('/about');
@@ -87,7 +88,7 @@ test('discovery paths connect articles, owner pages, and templates', async ({ pa
   await page.goto('/contact');
   await expect(page.locator('article a[href="/resources"]')).toHaveCount(1);
   await expect(page.locator('article a[href="/insights"]')).toHaveCount(1);
-  await expect(page.getByRole('form', { name: 'Early-access registration' })).toBeVisible();
+  await expect(page.getByRole('form', { name: 'Contact request' })).toBeVisible();
 });
 
 test('commercial intent pages link to their corresponding operational guide', async ({ page }) => {
@@ -181,8 +182,9 @@ test('commercial signup journeys explain distinct buyer fit and remain optional-
     const signup = page.locator('#early-access');
     await expect(signup.locator('h2')).toContainText(phrase, { ignoreCase: true });
     await expect(signup).toContainText('Optional:');
-    await expect(signup).toContainText('not a working account or guaranteed invitation');
-    const form = signup.getByRole('form', { name: 'Early-access registration' });
+    await expect(signup).toContainText('A demo is not production access.');
+    await expect(signup).toContainText('It does not book a demo or create an account.');
+    const form = signup.getByRole('form', { name: 'Contact request' });
     await expect(form.getByLabel('Work email')).toHaveAttribute('required', '');
     await expect(form.getByLabel('Company', { exact: false })).toHaveAttribute('required', '');
     await expect(form.getByRole('checkbox')).toHaveAttribute('required', '');
@@ -197,12 +199,12 @@ test('unconfirmed success response on commercial signup never implies a saved le
   await page.route('**/api/early-access', route => route.fulfill({
     status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, reference: 'unconfirmed' }),
   }));
-  const form = page.locator('#early-access').getByRole('form', { name: 'Early-access registration' });
+  const form = page.locator('#early-access').getByRole('form', { name: 'Contact request' });
   await form.getByLabel('Work email').fill('conversion-test@example.com');
   await form.getByLabel('Company', { exact: false }).fill('CI Example Studio');
   await form.getByRole('checkbox').check();
-  await form.getByRole('button', { name: 'Join early access', exact: true }).click();
-  await expect(form.getByRole('alert')).toContainText('We could not save your registration');
+  await form.getByRole('button', { name: 'Request a callback', exact: true }).click();
+  await expect(form.getByRole('alert')).toContainText('We could not save your contact request');
   await expect(page.locator('.pl-form-success')).toHaveCount(0);
   await expect(form.getByLabel('Work email')).toHaveValue('conversion-test@example.com');
 });
