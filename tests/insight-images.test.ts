@@ -49,7 +49,17 @@ test('every insight has distinct search metadata and valid internal next steps',
     assert.match(article.slug, /^[a-z0-9-]+$/);
     assert.ok(article.answer.length >= 120, `${article.slug} needs a substantive direct answer`);
     assert.equal(article.sections.length, 4, `${article.slug} needs four worked sections`);
-    assert.equal(article.related.length, 2, `${article.slug} needs two relevant next steps`);
+    if (article.slug === 'evaluate-property-media-workflow-software') {
+      // Owner-approved buyer guide includes one practical tool and three distinct product paths.
+      assert.deepEqual(article.related.map(link => link.href), [
+        '/resources/shoot-to-delivery-checklist',
+        '/real-estate-photography-business-software',
+        '/real-estate-photography-workflow-software',
+        '/real-estate-media-production-management',
+      ]);
+    } else {
+      assert.equal(article.related.length, 2, `${article.slug} needs two relevant next steps`);
+    }
     for (const link of article.related) assert.match(link.href, /^\/(?:insights|resources|real-estate-)/);
   }
 });

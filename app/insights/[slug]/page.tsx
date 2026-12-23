@@ -22,7 +22,7 @@ function modifiedDateFor(article: NonNullable<ReturnType<typeof getInsight>>): s
   const practice = workflowExamples[article.slug];
   const recorded = [
     practice?.updatedAt,
-    article.slug === 'evaluate-property-media-workflow-software' ? '2026-12-15' : undefined,
+    article.slug === 'evaluate-property-media-workflow-software' ? '2026-12-23' : undefined,
     article.slug === 'tonomo-alternatives-real-estate-photography' ? '2026-12-16' : undefined,
     article.slug === 'real-estate-photography-software-pricing-models' ? '2026-12-17' : undefined,
     article.slug === 'track-every-active-property-media-job' ? '2026-12-10' : undefined,
