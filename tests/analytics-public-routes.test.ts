@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GA_MEASUREMENT_ID, isProductionAnalyticsHost, isPublicMarketingPath, registerAnalyticsPublicPaths, canTrackAnalytics, applyGoogleAnalyticsDisabled, track } from '../lib/analytics.ts';
+import { CAPACITY_PLANNER_PATH } from '../lib/studio-capacity';
+import { studioCalculators } from '../lib/studio-calculators';
 import { insights } from '../lib/insights';
 import { resourceSlugs } from '../lib/resources';
 import { marketingPageSlugs } from '../lib/marketing-pages';
@@ -10,6 +12,7 @@ const publicPaths = ['/', '/about', '/contact', '/build-notes', '/privacy', '/in
   ...marketingPageSlugs.map(slug => `/${slug}`),
   ...insights.map(article => `/insights/${article.slug}`),
   ...resourceSlugs.map(slug => `/resources/${slug}`),
+  CAPACITY_PLANNER_PATH, ...studioCalculators.map(tool => tool.path),
 ];
 const allowed = new Set(publicPaths);
 
@@ -31,6 +34,7 @@ test('public landing, buyer, article and resource URLs qualify for GA4 measureme
     '/real-estate-media-production-management',
     '/insights', '/insights/property-media-job-triage',
     '/resources', '/resources/shoot-to-delivery-checklist',
+    CAPACITY_PLANNER_PATH, ...studioCalculators.map(tool => tool.path),
   ]) {
     assert.equal(isPublicMarketingPath(route, allowed), true, route);
     if (route !== '/') assert.equal(isPublicMarketingPath(route + '/', allowed), true, route + '/');

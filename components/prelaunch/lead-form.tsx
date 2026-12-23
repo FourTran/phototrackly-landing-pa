@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { useRef, useState, type FormEvent } from 'react';
 import { COUNTRIES, ROLES, VOLUMES, type FieldErrors } from '@/lib/lead-schema';
 import { track } from '@/lib/analytics';
-import { sanitizedAnalyticsLocation } from '@/lib/campaign-attribution';
+import { callbackCampaign } from '@/lib/campaign-attribution';
+import { calculatorLocation } from '@/lib/calculator-pathways';
 import { Glyph } from './primitives';
 
 type Receipt = { reference: string; withdrawalToken: string };
@@ -22,8 +23,8 @@ export default function LeadForm({ variant }: { variant: 'hero' | 'footer' }) {
     start();
     const element = event.currentTarget; const data = new FormData(element);
     const fields = Object.fromEntries(data.entries());
-    const campaignUrl = new URL(sanitizedAnalyticsLocation(window.location.href));
-    const campaign = Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(key => [key, campaignUrl.searchParams.get(key) || '']));
+    const { campaign, calculator } = callbackCampaign(window.location.href);
+    const conversionLocation = calculator ? calculatorLocation(calculator) + '_callback' : variant;
     const currentFingerprint = JSON.stringify({ fields, campaign });
     // A retry reuses its key; editing any field intentionally starts a new submission.
     if (!requestId.current || fingerprint.current !== currentFingerprint) { requestId.current = crypto.randomUUID(); fingerprint.current = currentFingerprint; }
@@ -49,8 +50,8 @@ export default function LeadForm({ variant }: { variant: 'hero' | 'footer' }) {
       // A repeated success response for the same request must not double-count the lead.
       if (reportedSuccessfulReference.current !== body.reference) {
         reportedSuccessfulReference.current = body.reference;
-        track('early_access_success', { location: variant });
-        track('generate_lead', { location: variant });
+        track('early_access_success', { location: conversionLocation });
+        track('generate_lead', { location: conversionLocation });
       }
       setReceipt(body);
       requestAnimationFrame(() => success.current?.focus());

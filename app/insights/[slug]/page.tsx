@@ -10,6 +10,7 @@ import { Wordmark } from '@/components/prelaunch/primitives';
 import { getInsight, insightSlugs } from '@/lib/insights';
 import { commercialOwnerForInsight, relatedInsights, topicFor, publicationLabel, insightWorksheets } from '@/lib/insight-topics';
 import { siteUrl } from '@/lib/site';
+import { calculatorLinkForInsight } from '@/lib/calculator-pathways';
 import { workflowExamples } from '@/lib/workflow-examples';
 import '@/components/marketing/prelaunch.css';
 import '@/components/marketing/seo-page.css';
@@ -59,6 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function InsightDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const article = getInsight(slug); if (!article) notFound();
+  const calculatorLink = calculatorLinkForInsight(slug, article.related);
   const practice = workflowExamples[slug];
   const worksheet = insightWorksheets[slug];
   const commercialOwner = commercialOwnerForInsight(article);
@@ -106,7 +108,7 @@ export default async function InsightDetail({ params }: { params: Promise<{ slug
       {worksheet && <aside className="resource-takeaway"><h2>Use the worksheet</h2><p>Download a starting worksheet for the process in this guide. Open the CSV in your spreadsheet app, adapt it to your team, and keep private job information in your own storage. These are operating templates, not PhotoTrackly product exports.</p><a href={`/worksheets/${worksheet.file}.csv`} download>{worksheet.label} (CSV)</a></aside>}
       {article.sources?.length ? <aside className="resource-takeaway" aria-label="Sources and further reading"><h2>Sources and further reading</h2><p>The links below are primary vendor materials, checked for this guide{refreshed ? ' in December 2026' : ' against the recorded editorial sources'}. They describe vendor-published capabilities, not independently tested performance. PhotoTrackly is in development.</p><ul>{article.sources.map(source => <li key={source.url}><a href={source.url} rel="noopener noreferrer">{source.label}</a></li>)}</ul></aside> : null}
       <aside className="resource-takeaway"><h2>Takeaway</h2><p>{article.closing}</p></aside>
-      <div className="in-related"><h2>Continue with a practical tool</h2>{article.related.map(link => <Link key={link.href} href={link.href}>{link.label}<span aria-hidden="true">↗</span></Link>)}</div>
+      <div className="in-related"><h2>Continue with a practical tool</h2>{(calculatorLink ? [calculatorLink, ...article.related] : article.related).map(link => <Link key={link.href} href={link.href}>{link.label}<span aria-hidden="true">↗</span></Link>)}</div>
     </article>
     <section className="seo-wrap in-more"><p className="rf-eyebrow">MORE FROM PHOTOTRACKLY</p><h2>Keep exploring</h2>
       <p><Link href={`/insights#${topicFor(article)?.id || "operations"}`}>Browse this topic</Link> · <Link href="/insights">All insights</Link> · <Link href="/resources">Free property-media templates</Link></p>
