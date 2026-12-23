@@ -25,7 +25,7 @@ export default function StudioCapacityPlanner() {
     if (number(value) !== number(stages[i][field]) && calculate(next, requested)) trackCalculatorEngagement('capacity');
   }
   return <section className={styles.planner} aria-labelledby="planner-heading">
-    <h2 id="planner-heading">Plan next week's work</h2>
+    <h2 id="planner-heading">Plan next week&apos;s work</h2>
     <p>Replace the fictional example with your own totals. All calculations run in your browser; the calculator does not submit or store input values.</p>
     <label className={styles.requested}>New jobs requested<input type="number" min="0" max="100000" step="1" value={requested} onChange={e => updateRequested(e.target.value)} /></label>
     <div className={styles.stages}>{stages.map((s, i) => <fieldset key={s.name}><legend>{s.name}</legend>
