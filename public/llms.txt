@@ -1,0 +1,32 @@
+# PhotoTrackly
+
+> PhotoTrackly is developing a connected shoot-to-delivery operations workspace for real estate photography and property media studios in the United States and Australia.
+
+PhotoTrackly helps growing property media teams coordinate scheduling, photographer-to-editor handoffs, revision tracking, and client gallery delivery in one workflow. The platform is currently in prelaunch development with personalized demos available; this site does not publish live self-serve subscription pricing yet.
+
+## Official Facts
+
+- Name: PhotoTrackly
+- Status: Prelaunch development (personalized demos open)
+- Target Regions: United States and Australia
+- Primary Audience: Real estate photography studios, property media teams, and multi-photographer operations
+- Contact & Demo Requests: https://phototrackly.com/contact
+
+## Core Product & Comparison Pages
+
+- Home: https://phototrackly.com/
+- Real Estate Photography Workflow Software: https://phototrackly.com/real-estate-photography-workflow-software
+- Real Estate Photography Business Software: https://phototrackly.com/real-estate-photography-business-software
+- Real Estate Photography Scheduling Software: https://phototrackly.com/real-estate-photography-scheduling-software
+- Real Estate Media Production Management: https://phototrackly.com/real-estate-media-production-management
+- About & Product Scope: https://phototrackly.com/about
+- Build Notes: https://phototrackly.com/build-notes
+
+## Free Studio Calculators & Operational Templates
+
+- Resources Hub: https://phototrackly.com/resources
+- Weekly Studio Capacity Planner: https://phototrackly.com/resources/weekly-studio-capacity-planner
+- Photography Job Profit Calculator: https://phototrackly.com/resources/photography-job-profit-calculator
+- Photography Software Pricing Calculator: https://phototrackly.com/resources/photography-software-pricing-calculator
+- Shoot-to-Delivery Checklist: https://phototrackly.com/resources/shoot-to-delivery-checklist
+- Photographer Handoff Template: https://phototrackly.com/resources/photographer-handoff-template
