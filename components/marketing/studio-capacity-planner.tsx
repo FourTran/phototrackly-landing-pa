@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { trackCalculatorEngagement } from '@/lib/analytics';
 import { planCapacity } from '@/lib/studio-capacity';
 import styles from './studio-capacity-planner.module.css';
 const initial = [
@@ -12,14 +13,21 @@ const hours = (v: number) => new Intl.NumberFormat('en-US', { maximumFractionDig
 export default function StudioCapacityPlanner() {
   const [requested, setRequested] = useState('30');
   const [stages, setStages] = useState(initial);
-  const plan = planCapacity(stages.map(s => ({ name: s.name, available: number(s.available), carryover: number(s.carryover), minutesPerJob: number(s.minutesPerJob) })), number(requested));
+  const calculate = (nextStages: typeof stages, nextRequested: string) => planCapacity(nextStages.map(s => ({ name: s.name, available: number(s.available), carryover: number(s.carryover), minutesPerJob: number(s.minutesPerJob) })), number(nextRequested));
+  const plan = calculate(stages, requested);
+  function updateRequested(value: string) {
+    setRequested(value);
+    if (number(value) !== number(requested) && calculate(stages, value)) trackCalculatorEngagement('capacity');
+  }
   function update(i: number, field: 'available' | 'carryover' | 'minutesPerJob', value: string) {
-    setStages(previous => previous.map((s, j) => j === i ? { ...s, [field]: value } : s));
+    const next = stages.map((s, j) => j === i ? { ...s, [field]: value } : s);
+    setStages(next);
+    if (number(value) !== number(stages[i][field]) && calculate(next, requested)) trackCalculatorEngagement('capacity');
   }
   return <section className={styles.planner} aria-labelledby="planner-heading">
-    <h2 id="planner-heading">Plan next week's work</h2>
+    <h2 id="planner-heading">Plan next week&apos;s work</h2>
     <p>Replace the fictional example with your own totals. All calculations run in your browser; the calculator does not submit or store input values.</p>
-    <label className={styles.requested}>New jobs requested<input type="number" min="0" max="100000" step="1" value={requested} onChange={e => setRequested(e.target.value)} /></label>
+    <label className={styles.requested}>New jobs requested<input type="number" min="0" max="100000" step="1" value={requested} onChange={e => updateRequested(e.target.value)} /></label>
     <div className={styles.stages}>{stages.map((s, i) => <fieldset key={s.name}><legend>{s.name}</legend>
       <label>Available productive hours<input type="number" min="0" max="100000" step="any" value={s.available} onChange={e => update(i, 'available', e.target.value)} /></label>
       <label>Committed or carryover hours<input type="number" min="0" max="100000" step="any" value={s.carryover} onChange={e => update(i, 'carryover', e.target.value)} /></label>
