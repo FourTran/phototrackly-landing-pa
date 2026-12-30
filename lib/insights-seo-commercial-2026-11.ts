@@ -189,6 +189,7 @@ export const seoCommercialInsights: Insight[] = [
         heading: 'Define who owns every handoff',
         paragraphs: [
           'The coordinator owns the accuracy of the brief before the photographer travels. The photographer confirms capture or records an exception. The production coordinator checks that expected source files arrived. The editor hands back identifiable versions. The reviewer records approval or a specific correction. The delivery owner checks the recipient-facing package.',
+          'Treat a scheduler change as the beginning of a handoff. Tonomo’s scheduler, for example, lets a coordinator move a shoot to another photographer, while removing a shoot from the calendar leaves the order in place. After a change, read the affected services back to the photographer and ask the editor to accept the revised intake time.',
           'These roles can be performed by the same person in a small studio. The point is that responsibility changes explicitly and a finished task has observable evidence.',
         ],
         table: { headers: ['Stage', 'Next owner', 'Evidence'], rows: [
@@ -202,6 +203,8 @@ export const seoCommercialInsights: Insight[] = [
         heading: 'Run a short exception-first production review',
         paragraphs: [
           'Start the daily review with jobs due soon and jobs missing an owner. Ask which input prevents the next action rather than calling a generic status meeting. Assign a decision deadline whenever a blocker cannot be resolved immediately.',
+          'Consider a fictional Tuesday job due at 4 p.m. At noon, the replacement photographer has uploaded the interiors, but the editor is still waiting for the exterior set. At 12:10 the coordinator asks the photographer to confirm whether the exteriors were captured. The editor accepts the interiors immediately. The coordinator keeps the exterior decision until a readable set arrives or the agent approves an alternative.',
+          'At 12:30 the coordinator checks the exterior set against the brief. If it opens and covers the agreed views, the editor acknowledges receipt and gives the reviewer a first-proof time. If it is missing, the coordinator owns the reshoot decision and calls the agent before the delivery promise is at risk. Under the old single “uploaded” status, both people could spend the afternoon waiting for the other.',
           'For example, if the photos are approved but the floor plan needs a label correction, do not mark the entire order completed. Record the revision owner, next review time and whether the client has agreed to partial delivery.',
         ],
         bullets: ['Due soon: are all required services approved?', 'Blocked: what input or decision is missing?', 'Unowned: who will take the next action?', 'Changed: who must acknowledge the updated brief?'],
@@ -214,7 +217,8 @@ export const seoCommercialInsights: Insight[] = [
         ],
       },
     ],
-    closing: 'A reliable team workflow lets anyone answering a client question identify what happens next, who owns it and what is ready for delivery.',
+    closing: 'Bring an anonymized job with one late file set to a PhotoTrackly demo. Ask the team to walk through who owns the missing capture, what the editor can start and when someone should contact the agent. You can also request a callback.',
+    sources: [{ label: 'Tonomo — how scheduling changes affect assignments and orders', url: 'https://support.tonomo.io/articles/2633542653-how-do-i-use-the-scheduler' }],
     related: [
       { href: '/insights/schedule-multiple-property-photographers', label: 'Schedule several property photographers' },
       { href: '/insights/property-media-job-triage', label: 'Run a property job board triage' },
