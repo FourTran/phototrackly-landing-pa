@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${origin}/insights/${article.slug}`,
       lastModified: new Date(Math.max(
         articleNavigationUpdated.getTime(),
+        article.slug === 'manage-real-estate-photographers-editors-jobs' ? Date.parse('2026-12-30') : 0,
         article.slug === 'evaluate-property-media-workflow-software' ? buyingGuideUpdated.getTime() : 0,
         article.slug === 'tonomo-alternatives-real-estate-photography' ? Date.parse('2026-12-16') : 0,
         article.slug === 'real-estate-photography-software-pricing-models' ? Date.parse('2026-12-17') : 0,

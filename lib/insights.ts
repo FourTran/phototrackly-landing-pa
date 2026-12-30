@@ -1,3 +1,4 @@
+import { externalPartnerHandoff } from './insights-external-partner-handoff';
 import { duplicateOrderReconciliationDraft } from './insights-duplicate-order-reconciliation-draft';
 import { multiUnitJobIdentityDraft } from './insights-multi-unit-job-identity-draft';
 import { listingAgentHandoffDraft } from './insights-listing-agent-handoff-draft';
@@ -1553,6 +1554,7 @@ export const insights: Insight[] = [
   ...published([listingAgentHandoffDraft], '2026-12-21'),
   ...published([multiUnitJobIdentityDraft], '2026-12-22'),
   ...published([duplicateOrderReconciliationDraft], '2026-12-23'),
+  externalPartnerHandoff,
 ];
 export const insightSlugs = insights.map(article => article.slug);
 export function getInsight(slug: string) { return insights.find(article => article.slug === slug); }
